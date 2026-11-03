@@ -21,7 +21,8 @@ docs/specs/          # 能力地图与各模块 spec
 docs/decisions/      # ADR
 docs/knowledge/      # 领域调研与评测方法笔记
 docker-compose.yml   # Neo4j 容器 (7474 HTTP / 7687 bolt)
-pyproject.toml       # uv 依赖声明
+mise.toml            # Python 工具版本
+pyproject.toml       # uv 依赖与 pytest 配置
 tests/               # pytest, 全部离线 (不连 Neo4j, 不调 LLM)
 CONSTRAINTS.md       # 质量契约, 含可执行阈值
 ```
@@ -36,7 +37,8 @@ CONSTRAINTS.md       # 质量契约, 含可执行阈值
 
 ```bash
 docker-compose up -d          # 启动 Neo4j (neo4j / password123)
-uv sync                        # 安装依赖 (Python 3.10, 见 .python-version)
+mise install                   # 安装 mise.toml 固定的 Python
+uv sync                        # 按 pyproject.toml 安装依赖, uv.lock 不纳入版本控制
 uv run pytest tests/ -q        # 跑测试 (全离线, 218 个约 34 秒)
 uv run python -m benchmarks.runner   # 跑 fixture 评测, 打印 recall 表格
 uv run python benchmarks/repo_eval.py /path/to/repo  # 真实仓库: 解析率与残差

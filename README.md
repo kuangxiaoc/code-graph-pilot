@@ -113,7 +113,7 @@ grounding_recall   = |claimed ∩ retrieved| / |retrieved|
 ## 快速开始
 
 ### 前置要求
-Python 3.10+ · Docker · [uv](https://github.com/astral-sh/uv)
+Python 3.12 (mise 管理) · Docker · [uv](https://github.com/astral-sh/uv)
 
 ### 1. 启动 Neo4j
 ```bash
@@ -124,6 +124,7 @@ docker-compose up -d
 
 ### 2. 安装依赖
 ```bash
+mise install
 uv sync
 ```
 
@@ -329,7 +330,7 @@ CONSTRAINTS.md        # 质量契约: 每条规则都点名了判定命令
 ## 开发约定
 
 - 提交用 Conventional Commits, 中文描述, 带作用域: `feat(core): ...`
-- Python 3.10, uv 管理, 4 空格缩进, docstring 用中文
+- Python 3.12 (mise 管版本, uv 管依赖), 4 空格缩进, docstring 用中文
 - 改动后必跑: `uv run pytest tests/ -q` 与 `uv run python -m benchmarks.runner`
 - **不得为让测试通过而放宽 `CONSTRAINTS.md` 或本体形状**
 - 详见 [AGENTS.md](AGENTS.md)
