@@ -3,7 +3,7 @@
 - 状态: B1-B3 已完成；B4 24-run 探索性执行与结果审计已完成，完整 B4 条件仍未满足
 - 日期: 2026-11-29
 - 上位决策: `docs/decisions/0006-sandbox-coding-agent-harness.md`
-- 工具边界: `docs/decisions/0007-graph-context-tool-boundary.md`
+- 工具边界: `docs/decisions/0008-mcp-graph-context-transport.md`
 - 目标: 在固定 Coding Agent、任务和执行边界下，验证图上下文工具的接口、公平性、
   可观测性和探索性系统效果。
 
@@ -182,10 +182,10 @@ CALLS=1.0, INHERITS=0.8, BELONGS_TO=0.6, IMPORTS=0.3, DEFINED_IN=0.1
 - 两种方法 schema、预算、渲染和排序确定性一致；
 - benchmark 同时包含 PPR 有利、持平和不利案例。
 
-### B2: 宿主机工具
+### B2: MCP 工具
 
 - 三臂工具列表可机械区分；
-- 图调用由宿主机执行，容器仍无网络、凭据和宿主挂载；
+- 图调用由宿主机 MCP stdio client/server 执行，容器仍无网络、凭据和宿主挂载；
 - 混合 bash/图调用和错误 observation 有轨迹；
 - Gate A 回归测试仍通过。
 
@@ -238,7 +238,7 @@ criteria；这些缺口不能被事后补写为冻结证据。`$24` 是 24 × `$
 
 - Agent 容器使用 `--network none`；
 - 不挂载 Docker socket、SSH key、项目 `.env`、模型密钥或图数据库凭据；
-- 图网关由宿主机运行器持有；
+- MCP server 由宿主机运行器启动，图快照和检索实现不进入 Agent 容器；
 - 图快照和查询预算不暴露给容器；
 - 目标仓库代码只做 AST 解析，不 import 或执行；
 - 路径越界、快照 hash 不匹配或源码漂移时拒绝输出；

@@ -1,0 +1,33 @@
+{
+  "arm": "ppr",
+  "mcp": {
+    "graph_calls": 2,
+    "seed_statuses": [
+      "matched",
+      "matched"
+    ],
+    "server_module": "codegraph_agent.mcp_server",
+    "startup_ms": 460.115,
+    "tool_call_counts": {
+      "bash": 48,
+      "codegraph_context": 2
+    },
+    "tool_name": "codegraph_context",
+    "tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+    "transport": "mcp-stdio"
+  },
+  "patch_sha256": "b99a6c9e41e76051d3f31e4b79dbf77c8e07fce89aea43a6ea3d20f0eff499ce",
+  "run_id": "gate-b-requests-5414-ppr-001",
+  "secret_leak_detected": false,
+  "status": "pass",
+  "steps": 51,
+  "task_id": "psf__requests-5414",
+  "tests_passed": true,
+  "trace_sha256": "9c078719078a80a76bf3249b86a4a9500d322647e64c489fdcd6858299412b70",
+  "verification": {
+    "patch_apply_returncode": 0,
+    "test_patch_apply_returncode": 0,
+    "test_returncode": 0
+  },
+  "wall_time_seconds": 196.197
+}

@@ -5,6 +5,7 @@ description = "Gate A control plane for a sandboxed mini-SWE-agent run"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "mcp==2.3.0",
     "mini-swe-agent==2.4.6",
     "pydantic>=2.11,<3",
     "python-dotenv>=1.1,<2",
@@ -19,6 +20,7 @@ dev = [
 
 [project.scripts]
 codegraph-agent = "codegraph_agent.cli:main"
+codegraph-mcp = "codegraph_agent.mcp_server:main"
 
 [build-system]
 requires = ["hatchling"]

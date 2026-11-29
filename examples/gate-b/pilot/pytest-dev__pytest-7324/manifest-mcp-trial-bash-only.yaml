@@ -1,0 +1,30 @@
+schema_version: 1
+run_id: mcp-trial-pytest-dev--pytest-7324-bash-only
+task:
+  id: pytest-dev__pytest-7324
+  repo_url: https://github.com/pytest-dev/pytest.git
+  base_commit: 19ad5889353c7f5f2b65cc2acd346b7a9e95dfcd
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.pytest-dev__pytest-7324@sha256:3959b25fa61782831da06d9f529b678bf875c1a979799f6c8c5780affa1e175c
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_command: python -m pytest -q 'testing/test_mark_expression.py::test_valid_idents[True]'
+    'testing/test_mark_expression.py::test_valid_idents[False]' 'testing/test_mark_expression.py::test_valid_idents[None]'
+  protected_paths:
+  - testing/test_mark_expression.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: bash_only

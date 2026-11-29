@@ -1,10 +1,11 @@
 # ADR 0007: 图上下文工具采用宿主机内存网关
 
-- 状态: 接受
+- 状态: 部分被 ADR 0008 取代（MCP 传输边界改为 stdio）
 - 日期: 2026-11-29
 - 上位决策: `docs/decisions/0006-sandbox-coding-agent-harness.md`
 - 细化 Gate B: `docs/specs/SPEC-gate-b-retrieval.md`
 - 取代: ADR 0006 中“图检索经 MCP 适配层暴露”的初步表述
+- 后续: `docs/decisions/0008-mcp-graph-context-transport.md`
 
 ## Context
 

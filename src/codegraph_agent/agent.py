@@ -3,12 +3,15 @@ from __future__ import annotations
 import hashlib
 import json
 import time
-from typing import Any
+from typing import Any, Protocol
 
 from minisweagent.agents.default import AgentConfig, DefaultAgent
 
-from codegraph_agent.graph_gateway import GraphContextGateway
 from codegraph_agent.tool_protocol import MAX_GRAPH_CALLS_PER_RUN
+
+
+class GraphContextExecutor(Protocol):
+    def execute(self, action: dict[str, Any]) -> dict[str, Any]: ...
 
 
 class ToolRoutingAgent(DefaultAgent):
@@ -17,7 +20,7 @@ class ToolRoutingAgent(DefaultAgent):
         model,
         env,
         *,
-        graph_gateway: GraphContextGateway | None = None,
+        graph_gateway: GraphContextExecutor | None = None,
         config_class: type = AgentConfig,
         **kwargs,
     ) -> None:
@@ -119,6 +122,10 @@ class ToolRoutingAgent(DefaultAgent):
             "seed_status": metadata.get("seed_status"),
             "truncated": metadata.get("truncated"),
             "error_type": metadata.get("error_type"),
+            "transport": metadata.get("transport"),
+            "mcp_tool_schema_sha256": metadata.get(
+                "mcp_tool_schema_sha256"
+            ),
         }
 
     def serialize(self, *extra_dicts) -> dict:

@@ -1,0 +1,781 @@
+{
+  "aggregate": {
+    "bash_only": {
+      "api_calls": 283,
+      "completion_tokens": 60347,
+      "graph_calls": 0,
+      "matched": 0,
+      "no_seed": 0,
+      "passed": 4,
+      "prompt_tokens": 4411552,
+      "runs": 6,
+      "runs_with_graph_calls": 0,
+      "steps_mean": 47.167,
+      "steps_median": 52.0,
+      "steps_sum": 283,
+      "total_tokens": 4471899,
+      "wall_mean_seconds": 180.791,
+      "wall_median_seconds": 164.967,
+      "wall_sum_seconds": 1084.746
+    },
+    "ppr": {
+      "api_calls": 279,
+      "completion_tokens": 51449,
+      "graph_calls": 5,
+      "matched": 4,
+      "no_seed": 1,
+      "passed": 4,
+      "prompt_tokens": 4292103,
+      "runs": 6,
+      "runs_with_graph_calls": 5,
+      "steps_mean": 46.5,
+      "steps_median": 54.0,
+      "steps_sum": 279,
+      "total_tokens": 4343552,
+      "wall_mean_seconds": 161.019,
+      "wall_median_seconds": 159.49,
+      "wall_sum_seconds": 966.115
+    }
+  },
+  "all_mcp_runs_same_listed_schema": true,
+  "all_mcp_runs_same_model_schema": true,
+  "all_mcp_runs_used_transport": true,
+  "all_mcp_runs_with_calls_used_mcp": true,
+  "expected_runs": 12,
+  "graph_errors": 0,
+  "mcp_listed_tool_schema_hashes": [
+    "e207ff966028a9b216c31e894248772d9ec5d880b33aabd1e616d38a993fc219"
+  ],
+  "mcp_model_tool_schema_hashes": [
+    "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58"
+  ],
+  "mcp_tool_schema_hashes": [
+    "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58"
+  ],
+  "mcp_version": "2.3.0",
+  "observed_runs": 12,
+  "paired": {
+    "astropy__astropy-7166": {
+      "bash_only": {
+        "passed": true,
+        "run_id": "mcp-trial-astropy--astropy-7166-bash-only",
+        "steps": 44,
+        "wall_time_seconds": 134.484
+      },
+      "ppr": {
+        "passed": true,
+        "run_id": "mcp-trial-astropy--astropy-7166-ppr",
+        "steps": 34,
+        "wall_time_seconds": 101.984
+      }
+    },
+    "mwaskom__seaborn-3069": {
+      "bash_only": {
+        "passed": false,
+        "run_id": "mcp-trial-mwaskom--seaborn-3069-bash-only",
+        "steps": 60,
+        "wall_time_seconds": 166.176
+      },
+      "ppr": {
+        "passed": false,
+        "run_id": "mcp-trial-mwaskom--seaborn-3069-ppr",
+        "steps": 60,
+        "wall_time_seconds": 195.467
+      }
+    },
+    "psf__requests-2931": {
+      "bash_only": {
+        "passed": true,
+        "run_id": "mcp-trial-psf--requests-2931-bash-only",
+        "steps": 60,
+        "wall_time_seconds": 297.254
+      },
+      "ppr": {
+        "passed": true,
+        "run_id": "mcp-trial-psf--requests-2931-ppr",
+        "steps": 48,
+        "wall_time_seconds": 137.332
+      }
+    },
+    "pydata__xarray-6461": {
+      "bash_only": {
+        "passed": false,
+        "run_id": "mcp-trial-pydata--xarray-6461-bash-only",
+        "steps": 34,
+        "wall_time_seconds": 163.759
+      },
+      "ppr": {
+        "passed": true,
+        "run_id": "mcp-trial-pydata--xarray-6461-ppr",
+        "steps": 60,
+        "wall_time_seconds": 300.684
+      }
+    },
+    "pytest-dev__pytest-7324": {
+      "bash_only": {
+        "passed": true,
+        "run_id": "mcp-trial-pytest-dev--pytest-7324-bash-only",
+        "steps": 60,
+        "wall_time_seconds": 258.82
+      },
+      "ppr": {
+        "passed": false,
+        "run_id": "mcp-trial-pytest-dev--pytest-7324-ppr",
+        "steps": 60,
+        "wall_time_seconds": 181.648
+      }
+    },
+    "scikit-learn__scikit-learn-14141": {
+      "bash_only": {
+        "passed": true,
+        "run_id": "mcp-trial-scikit-learn--scikit-learn-14141-bash-only",
+        "steps": 25,
+        "wall_time_seconds": 64.253
+      },
+      "ppr": {
+        "passed": true,
+        "run_id": "mcp-trial-scikit-learn--scikit-learn-14141-ppr",
+        "steps": 17,
+        "wall_time_seconds": 49.0
+      }
+    }
+  },
+  "paired_outcomes": {
+    "bash_only": [
+      "pytest-dev__pytest-7324"
+    ],
+    "both_pass": [
+      "scikit-learn__scikit-learn-14141",
+      "psf__requests-2931",
+      "astropy__astropy-7166"
+    ],
+    "neither": [
+      "mwaskom__seaborn-3069"
+    ],
+    "ppr_only": [
+      "pydata__xarray-6461"
+    ]
+  },
+  "runs": [
+    {
+      "api_calls": 25,
+      "arm": "bash_only",
+      "failure_message": "",
+      "failure_stage": null,
+      "finished_at": "2026-11-29T12:32:20.630887+00:00",
+      "graph_calls": 0,
+      "graph_events": [],
+      "graph_seed_statuses": [],
+      "graph_transport": null,
+      "graph_transports": [],
+      "listed_tool_schema_sha256": null,
+      "mcp_schema_hashes": [],
+      "model_tool_schema_sha256": null,
+      "patch_sha256": "11476aa67b90601866f79d3ef1f9b65169005c6ad10fb22c2247989547e7baec",
+      "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+      "run_id": "mcp-trial-scikit-learn--scikit-learn-14141-bash-only",
+      "secret_leak_detected": false,
+      "started_at": "2026-11-29T12:31:16.369767+00:00",
+      "status": "pass",
+      "steps": 25,
+      "task_id": "scikit-learn__scikit-learn-14141",
+      "tests_passed": true,
+      "tokens": {
+        "cached_tokens": 0,
+        "completion_tokens": 2569,
+        "prompt_tokens": 118646,
+        "reasoning_tokens": 0,
+        "total_tokens": 121215,
+        "usage_count": 25
+      },
+      "tool_call_counts": {
+        "bash": 23
+      },
+      "trace_sha256": "b2a2b80acf88289be1a670bc424563e08e020555ec1190d092bdb1f067d69cdd",
+      "verification": {
+        "patch_apply_returncode": 0,
+        "test_patch_apply_returncode": 0,
+        "test_returncode": 0
+      },
+      "wall_time_seconds": 64.253
+    },
+    {
+      "api_calls": 60,
+      "arm": "ppr",
+      "failure_message": "",
+      "failure_stage": null,
+      "finished_at": "2026-11-29T12:37:30.098981+00:00",
+      "graph_calls": 1,
+      "graph_events": [
+        {
+          "argument_bytes": 54,
+          "argument_sha256": "ed9de97069321c96244d46cabc4474d60536eacc0a06e8efba2a0be308dee85e",
+          "elapsed_ms": 61.927,
+          "error_type": null,
+          "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+          "method": "ppr",
+          "output_bytes": 189,
+          "output_sha256": "0dff33fe5bbf5867e5b61a76af551fa866f40c7c784666fd338bee3dd5f656c8",
+          "returncode": 0,
+          "seed_status": "no_seed",
+          "snapshot_sha256": "24034fe7deb5766b34b5f89138b054b6ca2ebceb0e9228957178f83bf4665924",
+          "transport": "mcp-stdio",
+          "truncated": false
+        }
+      ],
+      "graph_seed_statuses": [
+        "no_seed"
+      ],
+      "graph_transport": "mcp-stdio",
+      "graph_transports": [
+        "mcp-stdio"
+      ],
+      "listed_tool_schema_sha256": "e207ff966028a9b216c31e894248772d9ec5d880b33aabd1e616d38a993fc219",
+      "mcp_schema_hashes": [
+        "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58"
+      ],
+      "model_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+      "patch_sha256": "6147150b01100a4e3f5447b29e8412e408cf63913a55cb368177dec22b92ee1d",
+      "repo_url": "https://github.com/pydata/xarray.git",
+      "run_id": "mcp-trial-pydata--xarray-6461-ppr",
+      "secret_leak_detected": false,
+      "started_at": "2026-11-29T12:32:29.406257+00:00",
+      "status": "pass",
+      "steps": 60,
+      "task_id": "pydata__xarray-6461",
+      "tests_passed": true,
+      "tokens": {
+        "cached_tokens": 0,
+        "completion_tokens": 16805,
+        "prompt_tokens": 840606,
+        "reasoning_tokens": 0,
+        "total_tokens": 857411,
+        "usage_count": 60
+      },
+      "tool_call_counts": {
+        "bash": 59,
+        "codegraph_context": 1
+      },
+      "trace_sha256": "cac0fa19e578e984dd8c9baf6aceb7c49752e0683182b141abe4e8677734c704",
+      "verification": {
+        "patch_apply_returncode": 0,
+        "test_patch_apply_returncode": 0,
+        "test_returncode": 0
+      },
+      "wall_time_seconds": 300.684
+    },
+    {
+      "api_calls": 48,
+      "arm": "ppr",
+      "failure_message": "",
+      "failure_stage": null,
+      "finished_at": "2026-11-29T12:43:45.737498+00:00",
+      "graph_calls": 1,
+      "graph_events": [
+        {
+          "argument_bytes": 16,
+          "argument_sha256": "1339e66b7659db0621f0fbd1e73f4907f2aa33dfbbcb37774bec6d6268ab933e",
+          "elapsed_ms": 168.0,
+          "error_type": null,
+          "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+          "method": "ppr",
+          "output_bytes": 10493,
+          "output_sha256": "84e56b5b9c2f141a9fd628ccebde55444c2459b67426eedda657b73bf40b1b51",
+          "returncode": 0,
+          "seed_status": "matched",
+          "snapshot_sha256": "12af30485562f2c50faed0efdd2982518717411b5d30a328a4a0f0c99cd071f5",
+          "transport": "mcp-stdio",
+          "truncated": true
+        }
+      ],
+      "graph_seed_statuses": [
+        "matched"
+      ],
+      "graph_transport": "mcp-stdio",
+      "graph_transports": [
+        "mcp-stdio"
+      ],
+      "listed_tool_schema_sha256": "e207ff966028a9b216c31e894248772d9ec5d880b33aabd1e616d38a993fc219",
+      "mcp_schema_hashes": [
+        "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58"
+      ],
+      "model_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+      "patch_sha256": "d4c4b1198c1ede2244cf3ad92c1b0724918deb4f7bbb4173d00249c85cd6165d",
+      "repo_url": "https://github.com/psf/requests.git",
+      "run_id": "mcp-trial-psf--requests-2931-ppr",
+      "secret_leak_detected": false,
+      "started_at": "2026-11-29T12:41:28.399027+00:00",
+      "status": "pass",
+      "steps": 48,
+      "task_id": "psf__requests-2931",
+      "tests_passed": true,
+      "tokens": {
+        "cached_tokens": 0,
+        "completion_tokens": 7437,
+        "prompt_tokens": 676939,
+        "reasoning_tokens": 0,
+        "total_tokens": 684376,
+        "usage_count": 48
+      },
+      "tool_call_counts": {
+        "bash": 46,
+        "codegraph_context": 1
+      },
+      "trace_sha256": "36ef2eafc1a052827800ba9ad25f870038cfe0b0f5d834b5911b786e0684b1c1",
+      "verification": {
+        "patch_apply_returncode": 0,
+        "test_patch_apply_returncode": 0,
+        "test_returncode": 0
+      },
+      "wall_time_seconds": 137.332
+    },
+    {
+      "api_calls": 60,
+      "arm": "ppr",
+      "failure_message": "verification test command failed with exit code 1",
+      "failure_stage": "verification",
+      "finished_at": "2026-11-29T12:46:52.412304+00:00",
+      "graph_calls": 1,
+      "graph_events": [
+        {
+          "argument_bytes": 49,
+          "argument_sha256": "8223db7ecd5057141b7489f8ddb514bf9caee2fd562487a1a3eed2ca25c31e9f",
+          "elapsed_ms": 733.292,
+          "error_type": null,
+          "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+          "method": "ppr",
+          "output_bytes": 11157,
+          "output_sha256": "dcec71ae8e591c4e359bca03953ac2716aaf3cb6900c4c28f9553ee67ec47c17",
+          "returncode": 0,
+          "seed_status": "matched",
+          "snapshot_sha256": "677ffcf94157d17a9f8f84ea0d36f22a2f7da8e61460ec0dbf7294e94de0a7c3",
+          "transport": "mcp-stdio",
+          "truncated": false
+        }
+      ],
+      "graph_seed_statuses": [
+        "matched"
+      ],
+      "graph_transport": "mcp-stdio",
+      "graph_transports": [
+        "mcp-stdio"
+      ],
+      "listed_tool_schema_sha256": "e207ff966028a9b216c31e894248772d9ec5d880b33aabd1e616d38a993fc219",
+      "mcp_schema_hashes": [
+        "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58"
+      ],
+      "model_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+      "patch_sha256": "2e29cc0281b5d4c0146d36edfdd292398b5cc84ac56ecc3711f36e647f51e0ee",
+      "repo_url": "https://github.com/pytest-dev/pytest.git",
+      "run_id": "mcp-trial-pytest-dev--pytest-7324-ppr",
+      "secret_leak_detected": false,
+      "started_at": "2026-11-29T12:43:50.756797+00:00",
+      "status": "fail",
+      "steps": 60,
+      "task_id": "pytest-dev__pytest-7324",
+      "tests_passed": false,
+      "tokens": {
+        "cached_tokens": 0,
+        "completion_tokens": 10377,
+        "prompt_tokens": 983210,
+        "reasoning_tokens": 0,
+        "total_tokens": 993587,
+        "usage_count": 60
+      },
+      "tool_call_counts": {
+        "bash": 58,
+        "codegraph_context": 1
+      },
+      "trace_sha256": "ae444adac07d82f7c112b1b35f4e6158d74e5c8d1be83254c69db8f2ce83095f",
+      "verification": {
+        "patch_apply_returncode": 0,
+        "test_patch_apply_returncode": 0,
+        "test_returncode": 1
+      },
+      "wall_time_seconds": 181.648
+    },
+    {
+      "api_calls": 34,
+      "arm": "ppr",
+      "failure_message": "",
+      "failure_stage": null,
+      "finished_at": "2026-11-29T12:49:14.216381+00:00",
+      "graph_calls": 1,
+      "graph_events": [
+        {
+          "argument_bytes": 46,
+          "argument_sha256": "c86e8c67a05a6fdb18cb199fe9cd7b77b26cc1b7568e9a6210861aad9fcd13a6",
+          "elapsed_ms": 2728.79,
+          "error_type": null,
+          "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+          "method": "ppr",
+          "output_bytes": 12044,
+          "output_sha256": "3673042fe5c0ccf64451e2441d73efafb32cd4757a1c4f69fc5d808e89f05873",
+          "returncode": 0,
+          "seed_status": "matched",
+          "snapshot_sha256": "44b7d63c89bf7390ed2c5621c4481b9988cf78d495cc4b215f03e035a85505bf",
+          "transport": "mcp-stdio",
+          "truncated": true
+        }
+      ],
+      "graph_seed_statuses": [
+        "matched"
+      ],
+      "graph_transport": "mcp-stdio",
+      "graph_transports": [
+        "mcp-stdio"
+      ],
+      "listed_tool_schema_sha256": "e207ff966028a9b216c31e894248772d9ec5d880b33aabd1e616d38a993fc219",
+      "mcp_schema_hashes": [
+        "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58"
+      ],
+      "model_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+      "patch_sha256": "2e9edb62f0dda9a0244d78ce77f3a234f2fd59a1c01052f94b271c295b78b4b3",
+      "repo_url": "https://github.com/astropy/astropy.git",
+      "run_id": "mcp-trial-astropy--astropy-7166-ppr",
+      "secret_leak_detected": false,
+      "started_at": "2026-11-29T12:47:30.977675+00:00",
+      "status": "pass",
+      "steps": 34,
+      "task_id": "astropy__astropy-7166",
+      "tests_passed": true,
+      "tokens": {
+        "cached_tokens": 0,
+        "completion_tokens": 5342,
+        "prompt_tokens": 366101,
+        "reasoning_tokens": 0,
+        "total_tokens": 371443,
+        "usage_count": 34
+      },
+      "tool_call_counts": {
+        "bash": 31,
+        "codegraph_context": 1
+      },
+      "trace_sha256": "1310921bfab46ec0566586fba79220e38ece9daa8e2e78a9a26a256f499647a1",
+      "verification": {
+        "patch_apply_returncode": 0,
+        "test_patch_apply_returncode": 0,
+        "test_returncode": 0
+      },
+      "wall_time_seconds": 101.984
+    },
+    {
+      "api_calls": 60,
+      "arm": "bash_only",
+      "failure_message": "",
+      "failure_stage": null,
+      "finished_at": "2026-11-29T12:53:34.100354+00:00",
+      "graph_calls": 0,
+      "graph_events": [],
+      "graph_seed_statuses": [],
+      "graph_transport": null,
+      "graph_transports": [],
+      "listed_tool_schema_sha256": null,
+      "mcp_schema_hashes": [],
+      "model_tool_schema_sha256": null,
+      "patch_sha256": "591cb352d4907fbf6bf00f78f9748f3ba019864828b5ad7c37ae136b4bfbeedd",
+      "repo_url": "https://github.com/pytest-dev/pytest.git",
+      "run_id": "mcp-trial-pytest-dev--pytest-7324-bash-only",
+      "secret_leak_detected": false,
+      "started_at": "2026-11-29T12:49:15.263752+00:00",
+      "status": "pass",
+      "steps": 60,
+      "task_id": "pytest-dev__pytest-7324",
+      "tests_passed": true,
+      "tokens": {
+        "cached_tokens": 0,
+        "completion_tokens": 15704,
+        "prompt_tokens": 1025851,
+        "reasoning_tokens": 0,
+        "total_tokens": 1041555,
+        "usage_count": 60
+      },
+      "tool_call_counts": {
+        "bash": 60
+      },
+      "trace_sha256": "1e2e0ffab4b60668c37e48926bd1701f8d758f401d1111fd7748ef32ac08bbce",
+      "verification": {
+        "patch_apply_returncode": 0,
+        "test_patch_apply_returncode": 0,
+        "test_returncode": 0
+      },
+      "wall_time_seconds": 258.82
+    },
+    {
+      "api_calls": 60,
+      "arm": "ppr",
+      "failure_message": "agent produced an empty patch",
+      "failure_stage": "patch",
+      "finished_at": "2026-11-29T12:56:51.330624+00:00",
+      "graph_calls": 0,
+      "graph_events": [],
+      "graph_seed_statuses": [],
+      "graph_transport": "mcp-stdio",
+      "graph_transports": [],
+      "listed_tool_schema_sha256": "e207ff966028a9b216c31e894248772d9ec5d880b33aabd1e616d38a993fc219",
+      "mcp_schema_hashes": [],
+      "model_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+      "patch_sha256": "",
+      "repo_url": "https://github.com/mwaskom/seaborn.git",
+      "run_id": "mcp-trial-mwaskom--seaborn-3069-ppr",
+      "secret_leak_detected": false,
+      "started_at": "2026-11-29T12:53:35.438230+00:00",
+      "status": "fail",
+      "steps": 60,
+      "task_id": "mwaskom__seaborn-3069",
+      "tests_passed": false,
+      "tokens": {
+        "cached_tokens": 0,
+        "completion_tokens": 9582,
+        "prompt_tokens": 1309346,
+        "reasoning_tokens": 0,
+        "total_tokens": 1318928,
+        "usage_count": 60
+      },
+      "tool_call_counts": {
+        "bash": 60
+      },
+      "trace_sha256": "108d8b23a5374527ed3c5ed1250c92e223c6d6831e339a15efa6d343b0d33a13",
+      "verification": {
+        "patch_apply_returncode": null,
+        "test_patch_apply_returncode": null,
+        "test_returncode": null
+      },
+      "wall_time_seconds": 195.467
+    },
+    {
+      "api_calls": 17,
+      "arm": "ppr",
+      "failure_message": "",
+      "failure_stage": null,
+      "finished_at": "2026-11-29T12:57:41.699317+00:00",
+      "graph_calls": 1,
+      "graph_events": [
+        {
+          "argument_bytes": 22,
+          "argument_sha256": "6e619c133f16a1db6739662707f7d4d978aaad6f26b00225d0c4e1e583f077a3",
+          "elapsed_ms": 2045.684,
+          "error_type": null,
+          "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+          "method": "ppr",
+          "output_bytes": 10393,
+          "output_sha256": "5554cb917b9913d4a49e88ccea70dd46091224dd643c0701e809faab42b39ac6",
+          "returncode": 0,
+          "seed_status": "matched",
+          "snapshot_sha256": "285264971c22e53cea8ba29d4503b13c962a54f3b802741b875fb72e97f43602",
+          "transport": "mcp-stdio",
+          "truncated": true
+        }
+      ],
+      "graph_seed_statuses": [
+        "matched"
+      ],
+      "graph_transport": "mcp-stdio",
+      "graph_transports": [
+        "mcp-stdio"
+      ],
+      "listed_tool_schema_sha256": "e207ff966028a9b216c31e894248772d9ec5d880b33aabd1e616d38a993fc219",
+      "mcp_schema_hashes": [
+        "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58"
+      ],
+      "model_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+      "patch_sha256": "11476aa67b90601866f79d3ef1f9b65169005c6ad10fb22c2247989547e7baec",
+      "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+      "run_id": "mcp-trial-scikit-learn--scikit-learn-14141-ppr",
+      "secret_leak_detected": false,
+      "started_at": "2026-11-29T12:56:52.696155+00:00",
+      "status": "pass",
+      "steps": 17,
+      "task_id": "scikit-learn__scikit-learn-14141",
+      "tests_passed": true,
+      "tokens": {
+        "cached_tokens": 0,
+        "completion_tokens": 1906,
+        "prompt_tokens": 115901,
+        "reasoning_tokens": 0,
+        "total_tokens": 117807,
+        "usage_count": 17
+      },
+      "tool_call_counts": {
+        "bash": 14,
+        "codegraph_context": 1
+      },
+      "trace_sha256": "ab1a3abf8445b856a2a41d41c256e4cb97797d462dab8883d4babf8f068abc76",
+      "verification": {
+        "patch_apply_returncode": 0,
+        "test_patch_apply_returncode": 0,
+        "test_returncode": 0
+      },
+      "wall_time_seconds": 49.0
+    },
+    {
+      "api_calls": 60,
+      "arm": "bash_only",
+      "failure_message": "agent produced an empty patch",
+      "failure_stage": "patch",
+      "finished_at": "2026-11-29T13:00:28.942736+00:00",
+      "graph_calls": 0,
+      "graph_events": [],
+      "graph_seed_statuses": [],
+      "graph_transport": null,
+      "graph_transports": [],
+      "listed_tool_schema_sha256": null,
+      "mcp_schema_hashes": [],
+      "model_tool_schema_sha256": null,
+      "patch_sha256": "",
+      "repo_url": "https://github.com/mwaskom/seaborn.git",
+      "run_id": "mcp-trial-mwaskom--seaborn-3069-bash-only",
+      "secret_leak_detected": false,
+      "started_at": "2026-11-29T12:57:42.749545+00:00",
+      "status": "fail",
+      "steps": 60,
+      "task_id": "mwaskom__seaborn-3069",
+      "tests_passed": false,
+      "tokens": {
+        "cached_tokens": 0,
+        "completion_tokens": 6889,
+        "prompt_tokens": 1044237,
+        "reasoning_tokens": 0,
+        "total_tokens": 1051126,
+        "usage_count": 60
+      },
+      "tool_call_counts": {
+        "bash": 60
+      },
+      "trace_sha256": "c6aa4d397ba780da8b084b2234fcdce4ee4ae71ce5077a69be11e811e47c3a76",
+      "verification": {
+        "patch_apply_returncode": null,
+        "test_patch_apply_returncode": null,
+        "test_returncode": null
+      },
+      "wall_time_seconds": 166.176
+    },
+    {
+      "api_calls": 60,
+      "arm": "bash_only",
+      "failure_message": "",
+      "failure_stage": null,
+      "finished_at": "2026-11-29T13:05:27.519361+00:00",
+      "graph_calls": 0,
+      "graph_events": [],
+      "graph_seed_statuses": [],
+      "graph_transport": null,
+      "graph_transports": [],
+      "listed_tool_schema_sha256": null,
+      "mcp_schema_hashes": [],
+      "model_tool_schema_sha256": null,
+      "patch_sha256": "d4c4b1198c1ede2244cf3ad92c1b0724918deb4f7bbb4173d00249c85cd6165d",
+      "repo_url": "https://github.com/psf/requests.git",
+      "run_id": "mcp-trial-psf--requests-2931-bash-only",
+      "secret_leak_detected": false,
+      "started_at": "2026-11-29T13:00:30.252116+00:00",
+      "status": "pass",
+      "steps": 60,
+      "task_id": "psf__requests-2931",
+      "tests_passed": true,
+      "tokens": {
+        "cached_tokens": 0,
+        "completion_tokens": 18566,
+        "prompt_tokens": 1237665,
+        "reasoning_tokens": 0,
+        "total_tokens": 1256231,
+        "usage_count": 60
+      },
+      "tool_call_counts": {
+        "bash": 61
+      },
+      "trace_sha256": "8b26b178f68378e0f83bb027a0cce02040fed154b904faa120b063e78dd79321",
+      "verification": {
+        "patch_apply_returncode": 0,
+        "test_patch_apply_returncode": 0,
+        "test_returncode": 0
+      },
+      "wall_time_seconds": 297.254
+    },
+    {
+      "api_calls": 34,
+      "arm": "bash_only",
+      "failure_message": "verification test command failed with exit code 1",
+      "failure_stage": "verification",
+      "finished_at": "2026-11-29T13:08:13.025176+00:00",
+      "graph_calls": 0,
+      "graph_events": [],
+      "graph_seed_statuses": [],
+      "graph_transport": null,
+      "graph_transports": [],
+      "listed_tool_schema_sha256": null,
+      "mcp_schema_hashes": [],
+      "model_tool_schema_sha256": null,
+      "patch_sha256": "f8054581ddbb3f8dbad33dcf4a9d120d36c00f8126c62a3a73a3042c73c289fb",
+      "repo_url": "https://github.com/pydata/xarray.git",
+      "run_id": "mcp-trial-pydata--xarray-6461-bash-only",
+      "secret_leak_detected": false,
+      "started_at": "2026-11-29T13:05:29.260935+00:00",
+      "status": "fail",
+      "steps": 34,
+      "task_id": "pydata__xarray-6461",
+      "tests_passed": false,
+      "tokens": {
+        "cached_tokens": 0,
+        "completion_tokens": 8216,
+        "prompt_tokens": 474426,
+        "reasoning_tokens": 0,
+        "total_tokens": 482642,
+        "usage_count": 34
+      },
+      "tool_call_counts": {
+        "bash": 33
+      },
+      "trace_sha256": "495cf54699c78c13c4ef2976bea0c3944048830a593359d2d6255b7a74d4d7f2",
+      "verification": {
+        "patch_apply_returncode": 0,
+        "test_patch_apply_returncode": 0,
+        "test_returncode": 1
+      },
+      "wall_time_seconds": 163.759
+    },
+    {
+      "api_calls": 44,
+      "arm": "bash_only",
+      "failure_message": "",
+      "failure_stage": null,
+      "finished_at": "2026-11-29T13:10:28.677164+00:00",
+      "graph_calls": 0,
+      "graph_events": [],
+      "graph_seed_statuses": [],
+      "graph_transport": null,
+      "graph_transports": [],
+      "listed_tool_schema_sha256": null,
+      "mcp_schema_hashes": [],
+      "model_tool_schema_sha256": null,
+      "patch_sha256": "87005a4d43ea0fdadfa18054afabcbfc86c1f9f16e5c300ec6fae8351cda96df",
+      "repo_url": "https://github.com/astropy/astropy.git",
+      "run_id": "mcp-trial-astropy--astropy-7166-bash-only",
+      "secret_leak_detected": false,
+      "started_at": "2026-11-29T13:08:14.187328+00:00",
+      "status": "pass",
+      "steps": 44,
+      "task_id": "astropy__astropy-7166",
+      "tests_passed": true,
+      "tokens": {
+        "cached_tokens": 0,
+        "completion_tokens": 8403,
+        "prompt_tokens": 510727,
+        "reasoning_tokens": 0,
+        "total_tokens": 519130,
+        "usage_count": 44
+      },
+      "tool_call_counts": {
+        "bash": 41
+      },
+      "trace_sha256": "571db3aa4077888e29ead85da080b791140a7864c6134c3b9fed75c46b78efdb",
+      "verification": {
+        "patch_apply_returncode": 0,
+        "test_patch_apply_returncode": 0,
+        "test_returncode": 0
+      },
+      "wall_time_seconds": 134.484
+    }
+  ],
+  "secret_leaks": 0
+}

@@ -14,6 +14,7 @@ from codegraph_agent.manifest import (
     ManifestError,
     load_manifest,
 )
+from codegraph_agent.mcp_client import MCPGraphContextClient
 from codegraph_agent.runner import run_gate_a
 from codegraph_agent.runtime_config import (
     build_mini_config,
@@ -137,34 +138,64 @@ def _validate_gate_b(manifests: list[LoadedManifest]) -> dict:
     if build_tool_contract(arms["ppr"]) != graph_contract:
         raise ValueError("one_hop and ppr tool schemas differ")
 
-    return {
-        "status": "validated-gate-b",
-        "arms": {
-            arm: {
-                "run_id": manifest.run_id,
-                "tools": [
-                    item["function"]["name"]
-                    for item in build_tool_contract(manifest)["definitions"]
-                ],
-                "graph_snapshot_sha256": (
-                    manifest.experiment.graph.snapshot_sha256
-                    if manifest.experiment.graph is not None
-                    else None
-                ),
-                "graph_budget": (
-                    {
-                        "max_nodes": manifest.experiment.graph.max_nodes,
-                        "max_lines": manifest.experiment.graph.max_lines,
-                        "max_bytes": manifest.experiment.graph.max_bytes,
-                    }
-                    if manifest.experiment.graph is not None
-                    else None
-                ),
-            }
-            for arm, manifest in sorted(arms.items())
-        },
-        "shared_graph_contract_sha256": graph_contract["sha256"],
-    }
+    clients: dict[str, MCPGraphContextClient] = {}
+    try:
+        for arm in ("one_hop", "ppr"):
+            clients[arm] = MCPGraphContextClient.from_manifest(arms[arm])
+            clients[arm].start()
+        schema_hashes = {
+            arm: clients[arm].metadata["tool_schema_sha256"]
+            for arm in clients
+        }
+        if len(set(schema_hashes.values())) != 1:
+            raise ValueError("MCP graph tool schemas differ between arms")
+        return {
+            "status": "validated-gate-b",
+            "arms": {
+                arm: {
+                    "run_id": manifest.run_id,
+                    "tools": [
+                        item["function"]["name"]
+                        for item in build_tool_contract(manifest)[
+                            "definitions"
+                        ]
+                    ],
+                    "graph_snapshot_sha256": (
+                        manifest.experiment.graph.snapshot_sha256
+                        if manifest.experiment.graph is not None
+                        else None
+                    ),
+                    "graph_budget": (
+                        {
+                            "max_nodes": manifest.experiment.graph.max_nodes,
+                            "max_lines": manifest.experiment.graph.max_lines,
+                            "max_bytes": manifest.experiment.graph.max_bytes,
+                        }
+                        if manifest.experiment.graph is not None
+                        else None
+                    ),
+                    "mcp_transport": (
+                        "mcp-stdio" if arm in clients else None
+                    ),
+                    "mcp_version": (
+                        clients[arm].metadata["mcp_version"]
+                        if arm in clients
+                        else None
+                    ),
+                    "mcp_tool_schema_sha256": schema_hashes.get(arm),
+                    "mcp_listed_tool_schema_sha256": (
+                        clients[arm].metadata["listed_tool_schema_sha256"]
+                        if arm in clients
+                        else None
+                    ),
+                }
+                for arm, manifest in sorted(arms.items())
+            },
+            "shared_graph_contract_sha256": graph_contract["sha256"],
+        }
+    finally:
+        for client in clients.values():
+            client.stop()
 
 
 def main(argv: Sequence[str] | None = None) -> int:

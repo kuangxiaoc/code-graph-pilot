@@ -1,0 +1,30 @@
+schema_version: 1
+run_id: mcp-trial-mwaskom--seaborn-3069-bash-only
+task:
+  id: mwaskom__seaborn-3069
+  repo_url: https://github.com/mwaskom/seaborn.git
+  base_commit: 54cab15bdacfaa05a88fbc5502a5b322d99f148e
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.mwaskom__seaborn-3069@sha256:293cd30a89ac038f8aaffcc0ac021d3d798f93e552f15b80b86fa0d99cb95879
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_command: python -m pytest -q tests/_core/test_plot.py::TestScaling::test_nominal_x_axis_tweaks
+    tests/_core/test_plot.py::TestScaling::test_nominal_y_axis_tweaks
+  protected_paths:
+  - tests/_core/test_plot.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: bash_only

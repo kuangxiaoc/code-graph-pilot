@@ -21,8 +21,8 @@ from codegraph_agent.artifacts import (
     sha256_file,
     write_json,
 )
-from codegraph_agent.graph_gateway import GraphContextGateway
 from codegraph_agent.manifest import LoadedManifest
+from codegraph_agent.mcp_client import MCPGraphContextClient
 from codegraph_agent.model_proxy import ModelProxyServer
 from codegraph_agent.runtime_config import build_mini_config
 
@@ -374,13 +374,16 @@ def run_gate_a(
     stage = "environment"
 
     try:
-        graph_gateway: GraphContextGateway | None = None
+        graph_gateway: MCPGraphContextClient | None = None
         if (
             manifest.experiment is not None
             and manifest.experiment.arm != "bash_only"
         ):
-            graph_gateway = GraphContextGateway.from_manifest(manifest)
+            stage = "mcp"
+            graph_gateway = MCPGraphContextClient.from_manifest(manifest)
+            graph_gateway.start()
 
+        stage = "environment"
         proxy = ModelProxyServer(
             upstream_base_url=upstream_base_url,
             upstream_api_key=upstream_api_key,
@@ -430,12 +433,16 @@ def run_gate_a(
             agent.run(manifest.task.prompt)
         except Exception as exc:
             raw_trace = _serialize_trace(agent)
+            if graph_gateway is not None:
+                raw_trace["graph_transport"] = graph_gateway.metadata
             raise GateARunError(
                 "agent",
                 f"{type(exc).__name__}: {exc}",
             ) from exc
 
         raw_trace = _serialize_trace(agent)
+        if graph_gateway is not None:
+            raw_trace["graph_transport"] = graph_gateway.metadata
         if _contains_secret(raw_trace, upstream_api_key):
             secret_leak_detected = True
             raise GateARunError(
@@ -509,6 +516,7 @@ def run_gate_a(
         failure_message = f"{type(exc).__name__}: {exc}"
     finally:
         cleanup_errors: list[str] = []
+        mcp_cleanup_failed = False
         for environment in (agent_environment, verification_environment):
             if environment is None:
                 continue
@@ -521,10 +529,18 @@ def run_gate_a(
                 proxy.stop()
             except Exception as exc:
                 cleanup_errors.append(f"{type(exc).__name__}: {exc}")
+        if graph_gateway is not None:
+            try:
+                graph_gateway.stop()
+            except Exception as exc:
+                mcp_cleanup_failed = True
+                cleanup_errors.append(f"{type(exc).__name__}: {exc}")
         if cleanup_errors:
             status = "fail"
             if failure_stage is None:
-                failure_stage = "environment"
+                failure_stage = (
+                    "mcp" if mcp_cleanup_failed else "environment"
+                )
             failure_message = "; ".join(
                 part
                 for part in [failure_message, *cleanup_errors]
@@ -551,6 +567,15 @@ def run_gate_a(
     }
     if manifest.experiment is not None:
         result["arm"] = manifest.experiment.arm
+        if graph_gateway is not None:
+            result["graph_transport"] = "mcp-stdio"
+            result["mcp_version"] = graph_gateway.metadata["mcp_version"]
+            result["mcp_tool_schema_sha256"] = (
+                graph_gateway.metadata["tool_schema_sha256"]
+            )
+            result["mcp_listed_tool_schema_sha256"] = (
+                graph_gateway.metadata["listed_tool_schema_sha256"]
+            )
     _write_artifacts(
         run_dir=run_dir,
         manifest=manifest,
