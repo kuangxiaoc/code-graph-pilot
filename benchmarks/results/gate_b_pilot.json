@@ -1,0 +1,1600 @@
+{
+  "schema_version": "gate-b4-summary/v1",
+  "benchmark": "gate_b_pilot",
+  "date": "2026-11-29",
+  "status": "exploratory_execution_complete",
+  "scope": {
+    "design": "fixed_6_task_exploratory_pilot",
+    "tasks": 6,
+    "repositories": 6,
+    "arms": [
+      "one_hop",
+      "ppr"
+    ],
+    "repetitions_per_task_arm": 2,
+    "scheduled_runs": 24,
+    "run_order_seed": 20261129,
+    "supported_comparison": "one_hop_vs_ppr",
+    "unsupported_comparisons": [
+      "bash_only_vs_ppr",
+      "formal_H2_tool_increment",
+      "swe_bench_population_inference",
+      "statistical_significance"
+    ]
+  },
+  "provenance": {
+    "pilot_manifest_path": "examples/gate-b/pilot/manifest.yaml",
+    "pilot_manifest_sha256": "01c753ca4ecbff9a5bad9eb6b29cfe7af356dae9e19527b3ed20b162dcbfbc73",
+    "source_json_path": "examples/gate-b/pilot/source.json",
+    "source_json_sha256": "054205bbf7793350743ba3bf7ad54837e1e9b1fef4b5fde17a6f4b8a695c90b5",
+    "dataset": {
+      "mirror": "harrywang/swe-bench-verified",
+      "version": 1,
+      "rows": 500,
+      "csv_sha256": "272d695f1b67beea4b7834019b22ff4a58d7a88df834da48a7a8c8d1b2ec96d7",
+      "selection_spec_sha256": "38ebaeef39f400781a029538e8559e1e3badba577107c3de54b9947c7a12d641"
+    },
+    "pilot_directory_was_untracked_before_first_model_run": true,
+    "selection_script_available_for_byte_identical_rerun": false,
+    "quantitative_kill_criteria_frozen": false,
+    "pre_model_selection_filtered_on_both_arms_returning_gold_file": true,
+    "base_commit_cross_checked_against_image_heads": true
+  },
+  "budget": {
+    "configured_runs": 24,
+    "per_run_cost_limit_usd": 1.0,
+    "configured_total_cap_usd": 24.0,
+    "actual_billed_cost_usd": null,
+    "billing_note": "The model service does not expose billed cost to this runner; the cap is enforced by 24 scheduled runs and the per-run configured limit."
+  },
+  "denominator": {
+    "scheduled_runs": 24,
+    "run_directories_found": 24,
+    "artifact_complete_runs": 24,
+    "verification_passed": 15,
+    "verification_failed": 5,
+    "verification_not_run": 4,
+    "verification_unknown": 0,
+    "primary_pass_rate": 0.625
+  },
+  "checks": {
+    "scheduled_runs": 24,
+    "run_directories_found": 24,
+    "missing_run_dirs": [],
+    "extra_run_dirs": [],
+    "artifact_complete_runs": 24,
+    "all_manifest_hashes_match": true,
+    "all_patch_artifacts_consistent": true,
+    "all_usage_complete": true,
+    "all_secret_leaks_false": true,
+    "all_containers_network_none": true,
+    "all_containers_drop_all_caps": true,
+    "all_containers_no_new_privileges": true,
+    "all_containers_forward_no_env": true,
+    "all_graph_tool_schema_hashes_match": true,
+    "all_task_pair_inputs_comparable": true,
+    "note": "All 24 run directories copy the frozen manifest; raw runs/ remain gitignored.",
+    "all_test_patch_apply_returncodes_zero": true,
+    "all_patch_apply_returncodes_zero": true,
+    "task_markdown_normalized_hashes_match": true,
+    "task_markdown_raw_crlf_hash_mismatches": 12,
+    "resources_start_times_follow_frozen_order": true,
+    "containers_remaining_after_audit": 0,
+    "agent_processes_remaining_after_audit": 0,
+    "temporary_model_credentials_removed": true
+  },
+  "runs": [
+    {
+      "sequence": 1,
+      "run_id": "gate-b4-psf--requests-2931-ppr-r1",
+      "instance_id": "psf__requests-2931",
+      "arm": "ppr",
+      "repeat": 1,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "02ebeb3ada83cb17420233fcda76eec6af9901d543d6f3de6e5bd1dea357d073",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 36,
+        "wall_time_seconds": 79.505,
+        "api_calls": 36,
+        "prompt_tokens": 353344,
+        "completion_tokens": 4063,
+        "total_tokens": 357407,
+        "usage_responses": 36,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 34,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "matched": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 1,
+        "graph_output_bytes": 10493
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "80e184e7173a7c2f9c0a7e08affda603a6d7331ca0165dbb993bc0ce78acf52b",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 2,
+      "run_id": "gate-b4-pytest-dev--pytest-7324-ppr-r2",
+      "instance_id": "pytest-dev__pytest-7324",
+      "arm": "ppr",
+      "repeat": 2,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "b8ed55d2b82fd39691f64fe91f1405a37563f2a4df140169c16526062eaac53d",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 60,
+        "wall_time_seconds": 243.456,
+        "api_calls": 60,
+        "prompt_tokens": 1297855,
+        "completion_tokens": 17839,
+        "total_tokens": 1315694,
+        "usage_responses": 60,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 59,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "no_seed": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 189
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "97c85df7300818d83721e52a57737728af44b31ab61cef5e6a514f39ba4c6421",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 3,
+      "run_id": "gate-b4-pydata--xarray-6461-one-hop-r1",
+      "instance_id": "pydata__xarray-6461",
+      "arm": "one_hop",
+      "repeat": 1,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "39b710ca1fb3e916a54cca8a19c56882f3b1b3f7226c8cc79137d1a2b6ae1d8a",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 57,
+        "wall_time_seconds": 251.175,
+        "api_calls": 57,
+        "prompt_tokens": 1136032,
+        "completion_tokens": 14951,
+        "total_tokens": 1150983,
+        "usage_responses": 57,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 55,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "no_seed": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 193
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "ebed4b4970c65aa5fa0d78b6fed4c62adf82f02fe2d92d6a756bd7d7f3bfd09f",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 4,
+      "run_id": "gate-b4-pytest-dev--pytest-7324-one-hop-r1",
+      "instance_id": "pytest-dev__pytest-7324",
+      "arm": "one_hop",
+      "repeat": 1,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "7f2fc3b283608f24231bc9987143e94f5fb5b289bfa263fca245d1550bf78b74",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "fail",
+      "verification_outcome": "failed",
+      "primary_outcome": "non_pass",
+      "failure_stage": "verification",
+      "failure_message": "verification test command failed with exit code 1",
+      "metrics": {
+        "steps": 60,
+        "wall_time_seconds": 241.336,
+        "api_calls": 60,
+        "prompt_tokens": 1143809,
+        "completion_tokens": 17826,
+        "total_tokens": 1161635,
+        "usage_responses": 60,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 59,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "matched": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 7077
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 1
+      },
+      "patch_sha256": "9eafb016a71e3f53cbb165e8068987ef0445e7f0e1b0f2b105ffd8ebb62bd407",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 5,
+      "run_id": "gate-b4-astropy--astropy-7166-ppr-r2",
+      "instance_id": "astropy__astropy-7166",
+      "arm": "ppr",
+      "repeat": 2,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "28beddc07ab01a3b6985b6ce7736c2b0008648b0d903530793000a9b6b6c0e8c",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 23,
+        "wall_time_seconds": 76.152,
+        "api_calls": 23,
+        "prompt_tokens": 234451,
+        "completion_tokens": 4495,
+        "total_tokens": 238946,
+        "usage_responses": 23,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 22,
+        "graph_calls": 0,
+        "graph_invocation_status": "not_invoked",
+        "graph_seed_status_counts": {},
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 0
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "e487e6c9810b4666aa64b70eb841d0d4103b9ec753cc6cb8ae386fbc2b56a4e2",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 6,
+      "run_id": "gate-b4-psf--requests-2931-one-hop-r1",
+      "instance_id": "psf__requests-2931",
+      "arm": "one_hop",
+      "repeat": 1,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "244048a3cd79dee5d019afa00d86cfd6f462ad1083d14d4b39a585eca4834e81",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 59,
+        "wall_time_seconds": 174.684,
+        "api_calls": 59,
+        "prompt_tokens": 952407,
+        "completion_tokens": 10748,
+        "total_tokens": 963155,
+        "usage_responses": 59,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 57,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "matched": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 1,
+        "graph_output_bytes": 10717
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "fcfe776b4e9c770c3321b7ecdd8064110cc9fd7aa9520854861a6f8b8d752777",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 7,
+      "run_id": "gate-b4-scikit-learn--scikit-learn-14141-ppr-r1",
+      "instance_id": "scikit-learn__scikit-learn-14141",
+      "arm": "ppr",
+      "repeat": 1,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "c886dadf25939e621dba9299c79d9a5889912c8cdf96a41aff206d475eaf00af",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 18,
+        "wall_time_seconds": 48.059,
+        "api_calls": 18,
+        "prompt_tokens": 155652,
+        "completion_tokens": 1889,
+        "total_tokens": 157541,
+        "usage_responses": 18,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 16,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "matched": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 1,
+        "graph_output_bytes": 10393
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "11476aa67b90601866f79d3ef1f9b65169005c6ad10fb22c2247989547e7baec",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 8,
+      "run_id": "gate-b4-astropy--astropy-7166-ppr-r1",
+      "instance_id": "astropy__astropy-7166",
+      "arm": "ppr",
+      "repeat": 1,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "39815d749e1ce372e5601d5600953dd28d1d8e8a5cbb15152f2c792e5da3dc4e",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "fail",
+      "verification_outcome": "failed",
+      "primary_outcome": "non_pass",
+      "failure_stage": "verification",
+      "failure_message": "verification test command failed with exit code 1",
+      "metrics": {
+        "steps": 39,
+        "wall_time_seconds": 125.898,
+        "api_calls": 39,
+        "prompt_tokens": 391106,
+        "completion_tokens": 8053,
+        "total_tokens": 399159,
+        "usage_responses": 39,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 37,
+        "graph_calls": 0,
+        "graph_invocation_status": "not_invoked",
+        "graph_seed_status_counts": {},
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 0
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 1
+      },
+      "patch_sha256": "0e768cf3ece6f1cdad6476238ef1dc3073ec68eea6a2b92e660526379afdc5f4",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 9,
+      "run_id": "gate-b4-pydata--xarray-6461-one-hop-r2",
+      "instance_id": "pydata__xarray-6461",
+      "arm": "one_hop",
+      "repeat": 2,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "b9ae39b56c11f275dd92dbe34581589fa573f357181efb65169f023ebb277e8f",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 54,
+        "wall_time_seconds": 197.11,
+        "api_calls": 54,
+        "prompt_tokens": 627358,
+        "completion_tokens": 9036,
+        "total_tokens": 636394,
+        "usage_responses": 54,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 53,
+        "graph_calls": 0,
+        "graph_invocation_status": "not_invoked",
+        "graph_seed_status_counts": {},
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 0
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "ebed4b4970c65aa5fa0d78b6fed4c62adf82f02fe2d92d6a756bd7d7f3bfd09f",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 10,
+      "run_id": "gate-b4-mwaskom--seaborn-3069-ppr-r1",
+      "instance_id": "mwaskom__seaborn-3069",
+      "arm": "ppr",
+      "repeat": 1,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "5a6bd2f975ae5d46aed2f5b857115399e57bbd3c1df1c0b26ef541a304e98343",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 60,
+        "wall_time_seconds": 218.641,
+        "api_calls": 60,
+        "prompt_tokens": 1241233,
+        "completion_tokens": 12982,
+        "total_tokens": 1254215,
+        "usage_responses": 60,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 59,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "no_seed": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 189
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "d67d45e187483379e56303ff5c9ed6323cc3f7e6a73fb86cebc497cb0acc0519",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 11,
+      "run_id": "gate-b4-psf--requests-2931-ppr-r2",
+      "instance_id": "psf__requests-2931",
+      "arm": "ppr",
+      "repeat": 2,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "96127cd2b0567e6b13871387cefcbf2daf1e0f449ef4a09554431cd9580d401a",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 48,
+        "wall_time_seconds": 183.105,
+        "api_calls": 48,
+        "prompt_tokens": 968725,
+        "completion_tokens": 11733,
+        "total_tokens": 980458,
+        "usage_responses": 48,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 45,
+        "graph_calls": 2,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "matched": 2
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 2,
+        "graph_output_bytes": 20381
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "d4c4b1198c1ede2244cf3ad92c1b0724918deb4f7bbb4173d00249c85cd6165d",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 12,
+      "run_id": "gate-b4-pydata--xarray-6461-ppr-r1",
+      "instance_id": "pydata__xarray-6461",
+      "arm": "ppr",
+      "repeat": 1,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "1050fd99adb8348c42864ff5d42a4b7f0d2d22272442527360ce7a351712b922",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 44,
+        "wall_time_seconds": 140.46,
+        "api_calls": 44,
+        "prompt_tokens": 571942,
+        "completion_tokens": 6907,
+        "total_tokens": 578849,
+        "usage_responses": 44,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 41,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "no_seed": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 189
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "72a890aaf28cc0861fce2b0b7b56ab96aeca8f217d19e8aec3495f40eb80f334",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 13,
+      "run_id": "gate-b4-scikit-learn--scikit-learn-14141-ppr-r2",
+      "instance_id": "scikit-learn__scikit-learn-14141",
+      "arm": "ppr",
+      "repeat": 2,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "253d4fc7272590363342e510f3a53c699eae37158657c036ca401af6d5118a9a",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 13,
+        "wall_time_seconds": 44.731,
+        "api_calls": 13,
+        "prompt_tokens": 92781,
+        "completion_tokens": 1950,
+        "total_tokens": 94731,
+        "usage_responses": 13,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 11,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "matched": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 1,
+        "graph_output_bytes": 10393
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "87492f68fca7dbd335efa8c185dd242dfd3e4017089fab9dfe789a919959b5cf",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 14,
+      "run_id": "gate-b4-pytest-dev--pytest-7324-ppr-r1",
+      "instance_id": "pytest-dev__pytest-7324",
+      "arm": "ppr",
+      "repeat": 1,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "a067b2dc4886a34f38a0fd018c29053925df522c51d8de99aa480bf01f5e3cfa",
+        "manifest_matches_schedule": true,
+        "patch_expected": false,
+        "patch_present": false,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "fail",
+      "verification_outcome": "not_run",
+      "primary_outcome": "non_pass",
+      "failure_stage": "patch",
+      "failure_message": "agent produced an empty patch",
+      "metrics": {
+        "steps": 60,
+        "wall_time_seconds": 205.307,
+        "api_calls": 60,
+        "prompt_tokens": 1103939,
+        "completion_tokens": 11942,
+        "total_tokens": 1115881,
+        "usage_responses": 60,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 59,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "matched": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 1,
+        "graph_output_bytes": 12222
+      },
+      "verification": {
+        "apply_returncode": null,
+        "test_patch_returncode": null,
+        "test_returncode": null
+      },
+      "patch_sha256": null,
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 15,
+      "run_id": "gate-b4-mwaskom--seaborn-3069-ppr-r2",
+      "instance_id": "mwaskom__seaborn-3069",
+      "arm": "ppr",
+      "repeat": 2,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "38ae9f1e56ea9f67db4fe5f0a9d2fe17e46b365c09e1d8d25cdfd792f4c11c06",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "fail",
+      "verification_outcome": "failed",
+      "primary_outcome": "non_pass",
+      "failure_stage": "verification",
+      "failure_message": "verification test command failed with exit code 1",
+      "metrics": {
+        "steps": 60,
+        "wall_time_seconds": 181.618,
+        "api_calls": 60,
+        "prompt_tokens": 1281741,
+        "completion_tokens": 9693,
+        "total_tokens": 1291434,
+        "usage_responses": 60,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 60,
+        "graph_calls": 0,
+        "graph_invocation_status": "not_invoked",
+        "graph_seed_status_counts": {},
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 0
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 1
+      },
+      "patch_sha256": "6a86d07307fb67d02fef599f39f8502a19af7f779121176d1ec17a3bcede213c",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 16,
+      "run_id": "gate-b4-pydata--xarray-6461-ppr-r2",
+      "instance_id": "pydata__xarray-6461",
+      "arm": "ppr",
+      "repeat": 2,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "d4c9870687126183d6d6ba018c0490c930cc688a66bbbcb2786e633eca15af8e",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "fail",
+      "verification_outcome": "failed",
+      "primary_outcome": "non_pass",
+      "failure_stage": "verification",
+      "failure_message": "verification test command failed with exit code 1",
+      "metrics": {
+        "steps": 60,
+        "wall_time_seconds": 214.209,
+        "api_calls": 60,
+        "prompt_tokens": 1158189,
+        "completion_tokens": 9935,
+        "total_tokens": 1168124,
+        "usage_responses": 60,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 58,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "no_seed": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 189
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 1
+      },
+      "patch_sha256": "c6c9b1997ccc16145c7b266cb9f13c96ce15360fe7e5a2c380c0a98c5ea934cc",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 17,
+      "run_id": "gate-b4-scikit-learn--scikit-learn-14141-one-hop-r1",
+      "instance_id": "scikit-learn__scikit-learn-14141",
+      "arm": "one_hop",
+      "repeat": 1,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "3df94cba76f14622e5fb7b98ffd325e951447c49ef2a0b405f8d1f5fc84ded31",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 16,
+        "wall_time_seconds": 52.394,
+        "api_calls": 16,
+        "prompt_tokens": 89875,
+        "completion_tokens": 1855,
+        "total_tokens": 91730,
+        "usage_responses": 16,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 11,
+        "graph_calls": 3,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "matched": 1,
+          "no_seed": 2
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 4172
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "11476aa67b90601866f79d3ef1f9b65169005c6ad10fb22c2247989547e7baec",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 18,
+      "run_id": "gate-b4-astropy--astropy-7166-one-hop-r1",
+      "instance_id": "astropy__astropy-7166",
+      "arm": "one_hop",
+      "repeat": 1,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "7bb8e1c1f3806b07d4e23b8b70113f0eaaf86748a9299bcf53f4e730855a1548",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 26,
+        "wall_time_seconds": 71.635,
+        "api_calls": 26,
+        "prompt_tokens": 232980,
+        "completion_tokens": 3616,
+        "total_tokens": 236596,
+        "usage_responses": 26,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 24,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "matched": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 1,
+        "graph_output_bytes": 12207
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "e487e6c9810b4666aa64b70eb841d0d4103b9ec753cc6cb8ae386fbc2b56a4e2",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 19,
+      "run_id": "gate-b4-mwaskom--seaborn-3069-one-hop-r2",
+      "instance_id": "mwaskom__seaborn-3069",
+      "arm": "one_hop",
+      "repeat": 2,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "9683863396c8cd2c3402ef597e76986c4b86beb16e8bf9457097b35d8b5d287f",
+        "manifest_matches_schedule": true,
+        "patch_expected": false,
+        "patch_present": false,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "fail",
+      "verification_outcome": "not_run",
+      "primary_outcome": "non_pass",
+      "failure_stage": "patch",
+      "failure_message": "agent produced an empty patch",
+      "metrics": {
+        "steps": 60,
+        "wall_time_seconds": 182.719,
+        "api_calls": 60,
+        "prompt_tokens": 1489411,
+        "completion_tokens": 8583,
+        "total_tokens": 1497994,
+        "usage_responses": 60,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 60,
+        "graph_calls": 0,
+        "graph_invocation_status": "not_invoked",
+        "graph_seed_status_counts": {},
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 0
+      },
+      "verification": {
+        "apply_returncode": null,
+        "test_patch_returncode": null,
+        "test_returncode": null
+      },
+      "patch_sha256": null,
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 20,
+      "run_id": "gate-b4-psf--requests-2931-one-hop-r2",
+      "instance_id": "psf__requests-2931",
+      "arm": "one_hop",
+      "repeat": 2,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "06eaf3711424863fd1fb871dbe2e039921241d3d6934cb8cdd843527627cb5ed",
+        "manifest_matches_schedule": true,
+        "patch_expected": false,
+        "patch_present": false,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "fail",
+      "verification_outcome": "not_run",
+      "primary_outcome": "non_pass",
+      "failure_stage": "patch",
+      "failure_message": "agent produced an empty patch",
+      "metrics": {
+        "steps": 60,
+        "wall_time_seconds": 183.828,
+        "api_calls": 60,
+        "prompt_tokens": 958815,
+        "completion_tokens": 11798,
+        "total_tokens": 970613,
+        "usage_responses": 60,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 59,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "matched": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 1,
+        "graph_output_bytes": 10717
+      },
+      "verification": {
+        "apply_returncode": null,
+        "test_patch_returncode": null,
+        "test_returncode": null
+      },
+      "patch_sha256": null,
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 21,
+      "run_id": "gate-b4-pytest-dev--pytest-7324-one-hop-r2",
+      "instance_id": "pytest-dev__pytest-7324",
+      "arm": "one_hop",
+      "repeat": 2,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "6e4c89a8abd4161593c6e06517b44a022a50cb3ee095c6f9727e4941c5b92097",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "fail",
+      "verification_outcome": "failed",
+      "primary_outcome": "non_pass",
+      "failure_stage": "verification",
+      "failure_message": "verification test command failed with exit code 1",
+      "metrics": {
+        "steps": 60,
+        "wall_time_seconds": 231.936,
+        "api_calls": 60,
+        "prompt_tokens": 1101713,
+        "completion_tokens": 14038,
+        "total_tokens": 1115751,
+        "usage_responses": 60,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 59,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "matched": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 7077
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 1
+      },
+      "patch_sha256": "1e79c812696e419a3ad48ef5fe48db846686baaadf8f220fdb49e6c8559ab7f9",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 22,
+      "run_id": "gate-b4-scikit-learn--scikit-learn-14141-one-hop-r2",
+      "instance_id": "scikit-learn__scikit-learn-14141",
+      "arm": "one_hop",
+      "repeat": 2,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "4518b09442dd495807a5c6ba27548d01f280bb474fc55580e6878465a9d09d56",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 11,
+        "wall_time_seconds": 34.423,
+        "api_calls": 11,
+        "prompt_tokens": 54639,
+        "completion_tokens": 1443,
+        "total_tokens": 56082,
+        "usage_responses": 11,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 9,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "matched": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 3786
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "a23e036751c6c6460b474c878284cfbb1ad1e962bd345663e25f3ee9fec15961",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 23,
+      "run_id": "gate-b4-astropy--astropy-7166-one-hop-r2",
+      "instance_id": "astropy__astropy-7166",
+      "arm": "one_hop",
+      "repeat": 2,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "602e29636f6aee64927597d535cbf4896355a1476301d2d1680cd908d7638f9b",
+        "manifest_matches_schedule": true,
+        "patch_expected": true,
+        "patch_present": true,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "pass",
+      "verification_outcome": "passed",
+      "primary_outcome": "pass",
+      "failure_stage": null,
+      "failure_message": "",
+      "metrics": {
+        "steps": 55,
+        "wall_time_seconds": 279.843,
+        "api_calls": 55,
+        "prompt_tokens": 1292435,
+        "completion_tokens": 21673,
+        "total_tokens": 1314108,
+        "usage_responses": 55,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 53,
+        "graph_calls": 0,
+        "graph_invocation_status": "not_invoked",
+        "graph_seed_status_counts": {},
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 0
+      },
+      "verification": {
+        "apply_returncode": 0,
+        "test_patch_returncode": 0,
+        "test_returncode": 0
+      },
+      "patch_sha256": "c1c9793a963d8a68bf5f2c5d5c02870707f2661d59d7f7ebdcc8717a9fefab1e",
+      "secret_leak_detected": false
+    },
+    {
+      "sequence": 24,
+      "run_id": "gate-b4-mwaskom--seaborn-3069-one-hop-r1",
+      "instance_id": "mwaskom__seaborn-3069",
+      "arm": "one_hop",
+      "repeat": 1,
+      "artifact_state": "complete",
+      "artifacts": {
+        "missing_files": [],
+        "invalid_json": [],
+        "manifest_sha256": "f6e8aafcde45f95daffb5aee8fed7ade099ea1177f102007ac1eaa0318cebfb3",
+        "manifest_matches_schedule": true,
+        "patch_expected": false,
+        "patch_present": false,
+        "patch_hash_consistent": true
+      },
+      "runner_status": "fail",
+      "verification_outcome": "not_run",
+      "primary_outcome": "non_pass",
+      "failure_stage": "patch",
+      "failure_message": "agent produced an empty patch",
+      "metrics": {
+        "steps": 60,
+        "wall_time_seconds": 171.32,
+        "api_calls": 60,
+        "prompt_tokens": 1239865,
+        "completion_tokens": 9143,
+        "total_tokens": 1249008,
+        "usage_responses": 60,
+        "token_usage_complete": true,
+        "configured_cost_limit_usd": 1.0,
+        "reported_instance_cost_usd": 0.0,
+        "billed_cost_usd": null
+      },
+      "tools": {
+        "bash_calls": 59,
+        "graph_calls": 1,
+        "graph_invocation_status": "invoked",
+        "graph_seed_status_counts": {
+          "no_seed": 1
+        },
+        "graph_error_count": 0,
+        "graph_error_types": {},
+        "graph_truncated_count": 0,
+        "graph_output_bytes": 193
+      },
+      "verification": {
+        "apply_returncode": null,
+        "test_patch_returncode": null,
+        "test_returncode": null
+      },
+      "patch_sha256": null,
+      "secret_leak_detected": false
+    }
+  ],
+  "task_pairs": [
+    {
+      "instance_id": "astropy__astropy-7166",
+      "replicates": [
+        {
+          "repeat": 1,
+          "one_hop": "passed",
+          "ppr": "failed"
+        },
+        {
+          "repeat": 2,
+          "one_hop": "passed",
+          "ppr": "passed"
+        }
+      ],
+      "one_hop_passes": 2,
+      "ppr_passes": 1,
+      "delta_ppr_minus_one_hop": -1,
+      "direction": "one_hop_higher",
+      "inputs_comparable": true,
+      "mismatch_fields": []
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3069",
+      "replicates": [
+        {
+          "repeat": 1,
+          "one_hop": "not_run",
+          "ppr": "passed"
+        },
+        {
+          "repeat": 2,
+          "one_hop": "not_run",
+          "ppr": "failed"
+        }
+      ],
+      "one_hop_passes": 0,
+      "ppr_passes": 1,
+      "delta_ppr_minus_one_hop": 1,
+      "direction": "ppr_higher",
+      "inputs_comparable": true,
+      "mismatch_fields": []
+    },
+    {
+      "instance_id": "psf__requests-2931",
+      "replicates": [
+        {
+          "repeat": 1,
+          "one_hop": "passed",
+          "ppr": "passed"
+        },
+        {
+          "repeat": 2,
+          "one_hop": "not_run",
+          "ppr": "passed"
+        }
+      ],
+      "one_hop_passes": 1,
+      "ppr_passes": 2,
+      "delta_ppr_minus_one_hop": 1,
+      "direction": "ppr_higher",
+      "inputs_comparable": true,
+      "mismatch_fields": []
+    },
+    {
+      "instance_id": "pydata__xarray-6461",
+      "replicates": [
+        {
+          "repeat": 1,
+          "one_hop": "passed",
+          "ppr": "passed"
+        },
+        {
+          "repeat": 2,
+          "one_hop": "passed",
+          "ppr": "failed"
+        }
+      ],
+      "one_hop_passes": 2,
+      "ppr_passes": 1,
+      "delta_ppr_minus_one_hop": -1,
+      "direction": "one_hop_higher",
+      "inputs_comparable": true,
+      "mismatch_fields": []
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7324",
+      "replicates": [
+        {
+          "repeat": 1,
+          "one_hop": "failed",
+          "ppr": "not_run"
+        },
+        {
+          "repeat": 2,
+          "one_hop": "failed",
+          "ppr": "passed"
+        }
+      ],
+      "one_hop_passes": 0,
+      "ppr_passes": 1,
+      "delta_ppr_minus_one_hop": 1,
+      "direction": "ppr_higher",
+      "inputs_comparable": true,
+      "mismatch_fields": []
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-14141",
+      "replicates": [
+        {
+          "repeat": 1,
+          "one_hop": "passed",
+          "ppr": "passed"
+        },
+        {
+          "repeat": 2,
+          "one_hop": "passed",
+          "ppr": "passed"
+        }
+      ],
+      "one_hop_passes": 2,
+      "ppr_passes": 2,
+      "delta_ppr_minus_one_hop": 0,
+      "direction": "equal",
+      "inputs_comparable": true,
+      "mismatch_fields": []
+    }
+  ],
+  "arms": [
+    {
+      "arm": "one_hop",
+      "scheduled_runs": 12,
+      "verification_passed": 7,
+      "verification_failed": 2,
+      "verification_not_run": 3,
+      "verification_unknown": 0,
+      "primary_pass_rate": 0.5833333333333334,
+      "failure_stage_counts": {
+        "verification": 2,
+        "patch": 3
+      },
+      "graph_tool_invoked_runs": 9,
+      "graph_tool_not_invoked_runs": 3,
+      "graph_calls_total": 11,
+      "graph_no_seed_events": 4,
+      "graph_matched_events": 7,
+      "graph_error_events": 0,
+      "graph_truncated_events": 3,
+      "graph_output_bytes_total": 56139,
+      "bash_calls_total": 558,
+      "steps_median": 58.0,
+      "wall_time_seconds_median": 183.2735,
+      "api_calls_total": 578,
+      "tokens_total": 10444049,
+      "usage_complete_runs": 12
+    },
+    {
+      "arm": "ppr",
+      "scheduled_runs": 12,
+      "verification_passed": 8,
+      "verification_failed": 3,
+      "verification_not_run": 1,
+      "verification_unknown": 0,
+      "primary_pass_rate": 0.6666666666666666,
+      "failure_stage_counts": {
+        "verification": 3,
+        "patch": 1
+      },
+      "graph_tool_invoked_runs": 9,
+      "graph_tool_not_invoked_runs": 3,
+      "graph_calls_total": 10,
+      "graph_no_seed_events": 4,
+      "graph_matched_events": 6,
+      "graph_error_events": 0,
+      "graph_truncated_events": 6,
+      "graph_output_bytes_total": 64638,
+      "bash_calls_total": 501,
+      "steps_median": 46.0,
+      "wall_time_seconds_median": 161.039,
+      "api_calls_total": 521,
+      "tokens_total": 8952439,
+      "usage_complete_runs": 12
+    }
+  ],
+  "pair_outcome_counts": {
+    "one_hop_only": 2,
+    "both_passed": 5,
+    "ppr_only": 3,
+    "neither_passed": 2
+  },
+  "interpretation": {
+    "inferential_status": "exploratory_only",
+    "statistical_significance": "not_assessed",
+    "independent_task_units": 6,
+    "reason_codes": [
+      "fewer_than_8_tasks",
+      "fixed_convenience_sample",
+      "preflight_filtered_on_both_arm_gold_file_coverage",
+      "repeated_runs_are_not_independent_tasks",
+      "two_repetitions_insufficient",
+      "no_preregistered_significance_test"
+    ],
+    "decision": "await_user_at_checkpoint_b4"
+  },
+  "execution": {
+    "runner_completion_marker_emitted": false,
+    "note": "The SSH control session disconnected before B4_MATRIX_COMPLETE. The unfinished scheduled manifest entries were resumed individually; no completed run was rerun. Matrix completion was verified from the 24 frozen artifact directories.",
+    "raw_run_artifacts_tracked": false,
+    "raw_run_artifacts_location": "runs/ (gitignored)"
+  },
+  "aggregate_metrics": {
+    "wall_time_seconds_total": 3833.544,
+    "steps_total": 1099,
+    "api_calls_total": 1099,
+    "prompt_tokens_total": 19170297,
+    "completion_tokens_total": 226191,
+    "total_tokens_total": 19396488,
+    "bash_calls_total": 1059,
+    "graph_calls_total": 21,
+    "graph_matched_events_total": 13,
+    "graph_no_seed_events_total": 8,
+    "graph_error_events_total": 0,
+    "graph_truncated_events_total": 9,
+    "graph_output_bytes_total": 120777,
+    "runs_reaching_60_steps": 10,
+    "format_error_runs": 4
+  }
+}

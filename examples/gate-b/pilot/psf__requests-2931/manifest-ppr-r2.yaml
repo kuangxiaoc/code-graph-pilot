@@ -1,0 +1,36 @@
+schema_version: 1
+run_id: gate-b4-psf--requests-2931-ppr-r2
+task:
+  id: psf__requests-2931
+  repo_url: https://github.com/psf/requests.git
+  base_commit: 5f7a3a74aab1625c2bb65f643197ee885e3da576
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.psf__requests-2931@sha256:99b2aa0435b2818c2c301cdfb927ce2a348d6647d9a21a3a7942038168e6278a
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_command: python -m pytest -q test_requests.py::TestRequests::test_binary_put
+  protected_paths:
+  - test_requests.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: ppr
+  graph:
+    snapshot_file: snapshot.json
+    snapshot_sha256: 12af30485562f2c50faed0efdd2982518717411b5d30a328a4a0f0c99cd071f5
+    source_root: ../../../../source/psf__requests-2931
+    max_nodes: 12
+    max_lines: 240
+    max_bytes: 24000

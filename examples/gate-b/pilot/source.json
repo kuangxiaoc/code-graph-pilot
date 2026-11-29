@@ -1,0 +1,58 @@
+{
+  "csv_sha256": "272d695f1b67beea4b7834019b22ff4a58d7a88df834da48a7a8c8d1b2ec96d7",
+  "mirror": "harrywang/swe-bench-verified",
+  "mirror_last_updated": "2024-08-20T16:32:32.797Z",
+  "mirror_platform": "kaggle",
+  "mirror_total_bytes": 7900736,
+  "mirror_version": 1,
+  "official_dataset": "princeton-nlp/SWE-bench_Verified",
+  "official_split": "test",
+  "rows": 500,
+  "schema_version": 1,
+  "selection": {
+    "candidate_source": "fixed SWE-bench Verified CSV snapshot",
+    "excluded": [
+      {
+        "instance_id": "pallets__flask-5014",
+        "reason": "no_seed; repository has no other Verified task"
+      },
+      {
+        "instance_id": "pylint-dev__pylint-4970",
+        "reason": "no_seed; remaining candidates had no controlled seed set"
+      },
+      {
+        "instance_id": "sphinx-doc__sphinx-9367",
+        "reason": "no_seed on the reviewed shortest candidate"
+      },
+      {
+        "instance_id": "matplotlib__matplotlib-24627",
+        "reason": "seed matched but neither arm returned gold file in preflight"
+      }
+    ],
+    "final_instances": [
+      "mwaskom__seaborn-3069",
+      "psf__requests-2931",
+      "pytest-dev__pytest-7324",
+      "astropy__astropy-7166",
+      "pydata__xarray-6461",
+      "scikit-learn__scikit-learn-14141"
+    ],
+    "optimization_scope": "pre_model_interface_eligibility",
+    "rule": [
+      "exclude the B3 task psf__requests-5414",
+      "review at most one task per repository",
+      "sort candidates by issue UTF-8 bytes plus test_patch UTF-8 bytes ascending",
+      "require at least one identifier seed from the complete issue",
+      "require one_hop and ppr preflight contexts to contain the gold patch files",
+      "replace only pre-model ineligible candidates; retain every selected task after model runs begin"
+    ],
+    "schema_version": 1
+  },
+  "selection_spec_sha256": "38ebaeef39f400781a029538e8559e1e3badba577107c3de54b9947c7a12d641",
+  "verified_provenance_check": {
+    "instance_id": "psf__requests-5414",
+    "issue_sha256": "08faa0ea47836476b5f4b3709c06a00569996ccc654011299f9c8587cd7007ba",
+    "matches_committed_gate_a_artifacts": true,
+    "test_patch_sha256": "46e0fcf881a426fb44dcd64c29be1f1d81113fcbfffe658404fc6298bc028a53"
+  }
+}

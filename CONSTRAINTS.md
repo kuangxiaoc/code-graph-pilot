@@ -28,6 +28,10 @@ Gate A 已由 `docs/specs/SPEC-coding-agent-gate-a.md` 的 A1-A7 验收。当前
 
 少于 8 个任务的 B4 pilot 只能标记为探索性，不得发表显著性声明。
 
+2026-11-29 已执行一次 6 任务、24-run 的 `one_hop`/`ppr` 探索性 pilot，结果见
+`docs/knowledge/gate-b-results.md`。该执行没有 `bash_only` 对照，选择脚本和量化
+kill criteria 也未满足冻结要求，因此不关闭完整 B4，也不能形成 H2 或显著性结论。
+
 ## Security invariants
 
 - Agent 容器不得读取宿主机凭据、项目 `.env`、Docker socket 或 SSH key；

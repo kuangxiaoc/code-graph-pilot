@@ -1,6 +1,6 @@
 # SPEC: Gate B 图上下文工具
 
-- 状态: B1 离线检索、B2 宿主机工具协议与 B3 单任务 smoke 已完成；等待 B4 预算批准
+- 状态: B1-B3 已完成；B4 24-run 探索性执行与结果审计已完成，完整 B4 条件仍未满足
 - 日期: 2026-11-29
 - 上位决策: `docs/decisions/0006-sandbox-coding-agent-harness.md`
 - 工具边界: `docs/decisions/0007-graph-context-tool-boundary.md`
@@ -223,6 +223,16 @@ test patch apply 和测试命令返回码均为 0，且没有遗留 Agent 或验
 - 所有预注册 run 出现在主表；
 - 不利、持平、失败和工具未使用案例全部报告；
 - 用户审阅后再决定扩大、调整或停止 PPR 路线。
+
+当前证据：6 个任务、6 个仓库、`one_hop`/`ppr` 两臂、每臂 2 次，共 24 个 run
+已全部保留。独立验证通过 15 个、验证失败 5 个、验证前失败 4 个；24 份 artifacts
+的 manifest hash、patch 一致性、token usage 和安全字段已审计。完整逐 run 结果见
+[`gate-b-results.md`](../knowledge/gate-b-results.md)。
+
+本轮没有 `bash_only`，不能形成正式 H2 的图工具相对纯 bash 增量结论。pilot 在主
+模型运行前尚未纳入 Git，最终选择没有可重跑的选择脚本，且没有预注册量化 kill
+criteria；这些缺口不能被事后补写为冻结证据。`$24` 是 24 × `$1` 的配置上限，
+供应商没有返回实际账单。少于 8 个任务的限制仍然有效。
 
 ## 安全不变量
 

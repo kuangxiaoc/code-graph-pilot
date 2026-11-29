@@ -386,7 +386,8 @@ commit、输入文件 hash、节点/边数量和 snapshot hash 写入版本化�
 - [x] one-hop/PPR 返回同 schema、同预算。
 - [x] 无容器网络、凭据或宿主挂载回归。
 - [x] 人工确认工具确实被模型选择，或记录“未被选择”作为结果。
-- [ ] 用户批准任务数、重复次数和总预算后，才能进入 Gate B4。
+- [x] 用户批准 6 个任务、每任务每臂 2 次和 `$24` 配置上限后进入 Gate B4。
+- [ ] 量化 kill criteria 未单独冻结；不得在结果出来之后补写成预注册规则。
 
 ### Phase 4: Pre-registered Pilot
 
@@ -397,15 +398,16 @@ commit、输入文件 hash、节点/边数量和 snapshot hash 写入版本化�
 
 **Acceptance criteria:**
 
-- [ ] 记录 dataset revision、过滤脚本 hash 和最终 6 个 instance id。
-- [ ] 纳入/排除条件只看任务元数据，不看本次模型结果。
-- [ ] 所有最终纳入任务都保留，不允许运行后按无种子或失败删除。
-- [ ] 每任务每臂预注册 2 次重复，运行顺序按固定 seed 随机化。
+- [ ] 已记录 dataset revision、选择规范 hash 和最终 6 个 instance id；过滤脚本
+  hash 因为脚本未提交而缺失。
+- [ ] 纳入了种子和两臂 gold-file preflight，超出“只看任务元数据”的原过滤边界。
+- [x] 所有最终纳入任务都保留，没有运行后按无种子或失败删除。
+- [x] 每任务每臂预注册 2 次重复，运行顺序按 seed `20261129` 固定。
 
 **Verification:**
 
-- [ ] 重跑选择脚本得到逐字节相同的 manifest。
-- [ ] 人工审查样本分布和排除记录。
+- [ ] 无法重跑选择脚本得到逐字节相同 manifest；`source.json` 仅保留选择规范。
+- [x] 人工审查确认 6 个任务对应 6 个仓库，排除记录完整。
 
 **Dependencies:** Checkpoint B3
 
@@ -424,16 +426,17 @@ commit、输入文件 hash、节点/边数量和 snapshot hash 写入版本化�
 
 **Acceptance criteria:**
 
-- [ ] 每个 run 使用全新 Agent 和验证容器。
-- [ ] 失败、超时和格式错误都保留在分母中。
-- [ ] 缓存和模型服务异常单独标记，不冒充方法差异。
-- [ ] 总预算达到预设上限时停止，已运行样本保留。
+- [x] 24 个 run 各自使用新的 Agent 容器和验证容器。
+- [x] 失败、空 patch 和验证错误全部保留在 `/24` 分母中。
+- [ ] SSH 控制连接中断和 LiteLLM 成本表拉取超时已记录；供应商账单异常仍不可见。
+- [ ] `$24` 配置上限已执行，但服务未返回实际计费，无法证明实际账单上限。
 
 **Verification:**
 
-- [ ] run matrix 的数量和 manifest hash 与预注册一致。
-- [ ] 所有 run 有 result、trace、patch、verification 和资源记录。
-- [ ] 汇总命令可从原始结果重建表格。
+- [x] 24 个 run directory 和 manifest hash 均与预注册 `run_order` 一致。
+- [x] 所有 run 有 result、trace、verification 和资源记录；4 个空 patch run 的
+  patch 缺失与 `failure_stage=patch` 一致。
+- [ ] 未提交可从原始结果逐字节重建报告的生成脚本；结果 JSON 已由一次性聚合生成。
 
 **Dependencies:** Task 10
 
@@ -452,16 +455,16 @@ commit、输入文件 hash、节点/边数量和 snapshot hash 写入版本化�
 
 **Acceptance criteria:**
 
-- [ ] 报告主终点与预注册协议一致，附所有 run 和失败。
-- [ ] 6 个任务的结果明确标记为探索性，不声称统计显著。
-- [ ] 同时报告 PPR 有利、持平、不利和工具未使用的情况。
+- [x] 报告主终点与预注册协议一致，附全部 24 个 run 和失败分类。
+- [x] 6 个任务的结果明确标记为探索性，不声称统计显著。
+- [x] 同时报告 PPR 有利、持平、不利和工具未使用的情况。
 - [ ] ADR 记录继续或停止的具体证据，不把探索性结果写成泛化结论。
 
 **Verification:**
 
-- [ ] `uv run pytest tests/test_gate_b_report.py -q`
-- [ ] 从原始 `runs/` 重跑报告并比较输出 hash。
-- [ ] 人工验收后提交实验结果。
+- [ ] `tests/test_gate_b_report.py` 不存在；按用户要求不主动新增测试。
+- [ ] 没有可重跑的正式报告脚本，因此未做输出 hash 比较。
+- [ ] 人工决定扩大、调整或停止 PPR 路线。
 
 **Dependencies:** Task 11
 
@@ -476,8 +479,8 @@ commit、输入文件 hash、节点/边数量和 snapshot hash 写入版本化�
 
 ### Checkpoint B4: Decision
 
-- [ ] 所有预注册任务都有结果或明确基础设施失败。
-- [ ] 报告不使用事后筛选后的分母。
+- [x] 所有 24 个预注册 run 都有结果或明确的验证前失败。
+- [x] 报告分母固定为 24，没有因结果不利替换或删除 run。
 - [ ] 用户审阅结果后才决定扩展任务集或进入论文实验。
 
 ## Risks and Mitigations
@@ -497,13 +500,15 @@ commit、输入文件 hash、节点/边数量和 snapshot hash 写入版本化�
 
 ## Open Questions
 
-1. Gate B4 是否把 `bash_only` 纳入 6 任务主矩阵，还是只用它做 H2 的小样本诊断？
-   当前建议先完成 one-hop/PPR 的 H1 主矩阵，H2 单独决策。
-2. 6 个任务的仓库分布和单仓最大占比，需要 Task 10 的候选清单生成后确认。
-3. 模型 API 的 token 账单能否稳定返回；若不能，使用 trace 中 usage 并明确缺失口径。
+1. 扩展实验是否至少覆盖 8 个任务，并加入 `bash_only` 作为正式 H2 对照？
+2. 空 patch 和 60-step exhaustion 应通过任务样本、提示、步数预算还是模型选择修正？
+3. 模型 API 的 token usage 已完整返回，但供应商账单成本仍不可得；扩大实验前是否
+   需要独立账务证据？
 4. Neo4j 是否在 Gate C 之前恢复为交互式展示后端；Gate B 不依赖它。
 
 ## Immediate Next Action
 
-人工审查本计划后，从 Task 1 和 Phase 1 开始。Phase 1 全离线，不产生模型 API
-费用；到 Checkpoint B3 再单独决定是否在 `ssh lab` 上执行三条真实 smoke。
+在 Checkpoint B4 人工审阅
+[`gate-b-results.md`](../docs/knowledge/gate-b-results.md)，决定扩大任务集、调整
+空 patch/预算问题、或停止 PPR 路线。任何扩大实验都必须在运行前冻结新样本、
+`bash_only` 边界、重复次数、预算和量化 kill criteria。

@@ -1,0 +1,412 @@
+schema_version: 1
+status: frozen_pre_model
+dataset:
+  official: princeton-nlp/SWE-bench_Verified
+  mirror: harrywang/swe-bench-verified
+  mirror_version: 1
+  csv_sha256: 272d695f1b67beea4b7834019b22ff4a58d7a88df834da48a7a8c8d1b2ec96d7
+  selection_spec_sha256: 38ebaeef39f400781a029538e8559e1e3badba577107c3de54b9947c7a12d641
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+graph_budget:
+  max_nodes: 12
+  max_lines: 240
+  max_bytes: 24000
+budget:
+  runs: 24
+  per_run_cost_limit_usd: 1.0
+  total_cost_cap_usd: 24.0
+  source_limit_note: The model service does not expose billed cost to this runner; the cap is enforced by 24 scheduled runs and the per-run configured limit.
+repetitions: 2
+arms:
+- one_hop
+- ppr
+run_order_seed: 20261129
+failure_policy: Each scheduled run executes once. Infrastructure, tool, and verification failures remain in the denominator; no replacement run and no post hoc task removal.
+tasks:
+- instance_id: mwaskom__seaborn-3069
+  repo: mwaskom/seaborn
+  repo_url: https://github.com/mwaskom/seaborn.git
+  base_commit: 54cab15bdacfaa05a88fbc5502a5b322d99f148e
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.mwaskom__seaborn-3069@sha256:293cd30a89ac038f8aaffcc0ac021d3d798f93e552f15b80b86fa0d99cb95879
+  issue_sha256: b4a740a9732a5a98844ec9a5f6e4b95f660b9baa33f7b696a478f428bf3dd2b4
+  test_patch_sha256: 803d1a61b7ead9a5a445af41a94de488c5a2eb1a038b8ca53dc7ce620baaa7af
+  snapshot_sha256: 24399f541728eb2e2aa866755077a3fb0cdcacdf44a97f254e9517410faa9ef7
+  graph:
+    files: 150
+    nodes: 3349
+    edges: 11619
+    residual_files: 0
+  seed_uids:
+  - seaborn._core.plot:Plotter._finalize_figure
+  gold_files:
+  - seaborn/_core/plot.py
+  fail_to_pass:
+  - tests/_core/test_plot.py::TestScaling::test_nominal_x_axis_tweaks
+  - tests/_core/test_plot.py::TestScaling::test_nominal_y_axis_tweaks
+  protected_paths:
+  - tests/_core/test_plot.py
+  preflight:
+    one_hop:
+      seed_status: matched
+      returns_gold_file: true
+      output_bytes: 9192
+      truncated: true
+    ppr:
+      seed_status: matched
+      returns_gold_file: true
+      output_bytes: 9186
+      truncated: true
+- instance_id: psf__requests-2931
+  repo: psf/requests
+  repo_url: https://github.com/psf/requests.git
+  base_commit: 5f7a3a74aab1625c2bb65f643197ee885e3da576
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.psf__requests-2931@sha256:99b2aa0435b2818c2c301cdfb927ce2a348d6647d9a21a3a7942038168e6278a
+  issue_sha256: c36c337f6c5d918e8d193684510213e2eaed8633e575b819757674cca0d980fd
+  test_patch_sha256: 65b4e814631a631933cbeffa4bc9316c55a90bceeaabf6d08de988c9e9e4ffc7
+  snapshot_sha256: 12af30485562f2c50faed0efdd2982518717411b5d30a328a4a0f0c99cd071f5
+  graph:
+    files: 84
+    nodes: 1250
+    edges: 3157
+    residual_files: 0
+  seed_uids:
+  - requests.utils:to_native_string
+  gold_files:
+  - requests/models.py
+  fail_to_pass:
+  - test_requests.py::TestRequests::test_binary_put
+  protected_paths:
+  - test_requests.py
+  preflight:
+    one_hop:
+      seed_status: matched
+      returns_gold_file: true
+      output_bytes: 8983
+      truncated: true
+    ppr:
+      seed_status: matched
+      returns_gold_file: true
+      output_bytes: 8916
+      truncated: true
+- instance_id: pytest-dev__pytest-7324
+  repo: pytest-dev/pytest
+  repo_url: https://github.com/pytest-dev/pytest.git
+  base_commit: 19ad5889353c7f5f2b65cc2acd346b7a9e95dfcd
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.pytest-dev__pytest-7324@sha256:3959b25fa61782831da06d9f529b678bf875c1a979799f6c8c5780affa1e175c
+  issue_sha256: cff01da91865168d70e84e97b1032e234a53094cd23fd48f3cc29e9fb86ac233
+  test_patch_sha256: 75381f070c03d283a7cd948f1b6ac247e50d63554c6cce8955cd5191398fe2ab
+  snapshot_sha256: 677ffcf94157d17a9f8f84ea0d36f22a2f7da8e61460ec0dbf7294e94de0a7c3
+  graph:
+    files: 213
+    nodes: 5871
+    edges: 12772
+    residual_files: 0
+  seed_uids:
+  - src._pytest.mark.expression:Expression.compile
+  gold_files:
+  - src/_pytest/mark/expression.py
+  fail_to_pass:
+  - testing/test_mark_expression.py::test_valid_idents[True]
+  - testing/test_mark_expression.py::test_valid_idents[False]
+  - testing/test_mark_expression.py::test_valid_idents[None]
+  protected_paths:
+  - testing/test_mark_expression.py
+  preflight:
+    one_hop:
+      seed_status: matched
+      returns_gold_file: true
+      output_bytes: 5594
+      truncated: false
+    ppr:
+      seed_status: matched
+      returns_gold_file: true
+      output_bytes: 8388
+      truncated: false
+- instance_id: astropy__astropy-7166
+  repo: astropy/astropy
+  repo_url: https://github.com/astropy/astropy.git
+  base_commit: 26d147868f8a891a6009a25cd6a8576d2e1bd747
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.astropy__astropy-7166@sha256:93b10f4911a42061dc319ebc757fe48a969173fafe37633ba9377e2475c55389
+  issue_sha256: 70c79d6da0284ce81f9e951dbab5c77d94bf8a27cd156f54169b424d75d11e43
+  test_patch_sha256: b86ae285f129f2941e27ff5f3229511c58199ae4a9e93b2d32e05dd4c2766dd7
+  snapshot_sha256: 44b7d63c89bf7390ed2c5621c4481b9988cf78d495cc4b215f03e035a85505bf
+  graph:
+    files: 753
+    nodes: 15768
+    edges: 47980
+    residual_files: 0
+  seed_uids:
+  - astropy.utils.misc:InheritDocstrings
+  gold_files:
+  - astropy/utils/misc.py
+  fail_to_pass:
+  - astropy/utils/tests/test_misc.py::test_inherit_docstrings
+  protected_paths:
+  - astropy/utils/tests/test_misc.py
+  preflight:
+    one_hop:
+      seed_status: matched
+      returns_gold_file: true
+      output_bytes: 10423
+      truncated: true
+    ppr:
+      seed_status: matched
+      returns_gold_file: true
+      output_bytes: 10248
+      truncated: true
+- instance_id: pydata__xarray-6461
+  repo: pydata/xarray
+  repo_url: https://github.com/pydata/xarray.git
+  base_commit: 851dadeb0338403e5021c3fbe80cbc9127ee672d
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.pydata__xarray-6461@sha256:e03dda146e139ee399e1d5974ac4986ec370a9c382fe6b426ca1dd96c54de161
+  issue_sha256: 7a2557fe446aeacf08dc7dbe29873fd78239897fd5a2f00c574b547b107de726
+  test_patch_sha256: 3de04a73e4226b0a72f3f1d42def8bc6190068e2267a90ab16bc02203686f806
+  snapshot_sha256: 24034fe7deb5766b34b5f89138b054b6ca2ebceb0e9228957178f83bf4665924
+  graph:
+    files: 165
+    nodes: 7104
+    edges: 26029
+    residual_files: 0
+  seed_uids:
+  - xarray.core.computation:apply_ufunc
+  - xarray.core.computation:where
+  - xarray.core.dataarray:DataArray
+  - xarray.core.dataset:Dataset
+  - xarray.core.duck_array_ops:where
+  - xarray.core.common:DataWithCoords.where
+  - xarray.core.groupby:GroupBy.where
+  - xarray.core.variable:Variable.where
+  - xarray.tests.test_formatting_html:dataarray
+  - xarray.tests.test_formatting_html:dataset
+  - xarray.tests.test_groupby:dataset
+  gold_files:
+  - xarray/core/computation.py
+  fail_to_pass:
+  - xarray/tests/test_computation.py::test_where_attrs
+  protected_paths:
+  - xarray/tests/test_computation.py
+  preflight:
+    one_hop:
+      seed_status: matched
+      returns_gold_file: true
+      output_bytes: 10924
+      truncated: true
+    ppr:
+      seed_status: matched
+      returns_gold_file: true
+      output_bytes: 10924
+      truncated: true
+- instance_id: scikit-learn__scikit-learn-14141
+  repo: scikit-learn/scikit-learn
+  repo_url: https://github.com/scikit-learn/scikit-learn.git
+  base_commit: 3d997697fdd166eff428ea9fd35734b6a8ba113e
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.scikit-learn__scikit-learn-14141@sha256:9e67f09f3ca83c9aca015bf8aae67353283c170c33fdaeeffdad8cbb0e3729b7
+  issue_sha256: d7ebed2ea76e894ada60802cd35b6b85be16898861489cad218a9c8c706a1d60
+  test_patch_sha256: 24c7e9c541cbffcca07fc6970fb26e84627095875b9603a586f8b77d1a05c2ff
+  snapshot_sha256: 285264971c22e53cea8ba29d4503b13c962a54f3b802741b875fb72e97f43602
+  graph:
+    files: 725
+    nodes: 9795
+    edges: 39408
+    residual_files: 0
+  seed_uids:
+  - sklearn.utils._show_versions:show_versions
+  gold_files:
+  - sklearn/utils/_show_versions.py
+  fail_to_pass:
+  - sklearn/utils/tests/test_show_versions.py::test_get_deps_info
+  protected_paths:
+  - sklearn/utils/tests/test_show_versions.py
+  preflight:
+    one_hop:
+      seed_status: matched
+      returns_gold_file: true
+      output_bytes: 2504
+      truncated: false
+    ppr:
+      seed_status: matched
+      returns_gold_file: true
+      output_bytes: 7730
+      truncated: true
+run_order:
+- sequence: 1
+  run_id: gate-b4-psf--requests-2931-ppr-r1
+  instance_id: psf__requests-2931
+  arm: ppr
+  repeat: 1
+  manifest: psf__requests-2931/manifest-ppr-r1.yaml
+  manifest_sha256: 02ebeb3ada83cb17420233fcda76eec6af9901d543d6f3de6e5bd1dea357d073
+- sequence: 2
+  run_id: gate-b4-pytest-dev--pytest-7324-ppr-r2
+  instance_id: pytest-dev__pytest-7324
+  arm: ppr
+  repeat: 2
+  manifest: pytest-dev__pytest-7324/manifest-ppr-r2.yaml
+  manifest_sha256: b8ed55d2b82fd39691f64fe91f1405a37563f2a4df140169c16526062eaac53d
+- sequence: 3
+  run_id: gate-b4-pydata--xarray-6461-one-hop-r1
+  instance_id: pydata__xarray-6461
+  arm: one_hop
+  repeat: 1
+  manifest: pydata__xarray-6461/manifest-one-hop-r1.yaml
+  manifest_sha256: 39b710ca1fb3e916a54cca8a19c56882f3b1b3f7226c8cc79137d1a2b6ae1d8a
+- sequence: 4
+  run_id: gate-b4-pytest-dev--pytest-7324-one-hop-r1
+  instance_id: pytest-dev__pytest-7324
+  arm: one_hop
+  repeat: 1
+  manifest: pytest-dev__pytest-7324/manifest-one-hop-r1.yaml
+  manifest_sha256: 7f2fc3b283608f24231bc9987143e94f5fb5b289bfa263fca245d1550bf78b74
+- sequence: 5
+  run_id: gate-b4-astropy--astropy-7166-ppr-r2
+  instance_id: astropy__astropy-7166
+  arm: ppr
+  repeat: 2
+  manifest: astropy__astropy-7166/manifest-ppr-r2.yaml
+  manifest_sha256: 28beddc07ab01a3b6985b6ce7736c2b0008648b0d903530793000a9b6b6c0e8c
+- sequence: 6
+  run_id: gate-b4-psf--requests-2931-one-hop-r1
+  instance_id: psf__requests-2931
+  arm: one_hop
+  repeat: 1
+  manifest: psf__requests-2931/manifest-one-hop-r1.yaml
+  manifest_sha256: 244048a3cd79dee5d019afa00d86cfd6f462ad1083d14d4b39a585eca4834e81
+- sequence: 7
+  run_id: gate-b4-scikit-learn--scikit-learn-14141-ppr-r1
+  instance_id: scikit-learn__scikit-learn-14141
+  arm: ppr
+  repeat: 1
+  manifest: scikit-learn__scikit-learn-14141/manifest-ppr-r1.yaml
+  manifest_sha256: c886dadf25939e621dba9299c79d9a5889912c8cdf96a41aff206d475eaf00af
+- sequence: 8
+  run_id: gate-b4-astropy--astropy-7166-ppr-r1
+  instance_id: astropy__astropy-7166
+  arm: ppr
+  repeat: 1
+  manifest: astropy__astropy-7166/manifest-ppr-r1.yaml
+  manifest_sha256: 39815d749e1ce372e5601d5600953dd28d1d8e8a5cbb15152f2c792e5da3dc4e
+- sequence: 9
+  run_id: gate-b4-pydata--xarray-6461-one-hop-r2
+  instance_id: pydata__xarray-6461
+  arm: one_hop
+  repeat: 2
+  manifest: pydata__xarray-6461/manifest-one-hop-r2.yaml
+  manifest_sha256: b9ae39b56c11f275dd92dbe34581589fa573f357181efb65169f023ebb277e8f
+- sequence: 10
+  run_id: gate-b4-mwaskom--seaborn-3069-ppr-r1
+  instance_id: mwaskom__seaborn-3069
+  arm: ppr
+  repeat: 1
+  manifest: mwaskom__seaborn-3069/manifest-ppr-r1.yaml
+  manifest_sha256: 5a6bd2f975ae5d46aed2f5b857115399e57bbd3c1df1c0b26ef541a304e98343
+- sequence: 11
+  run_id: gate-b4-psf--requests-2931-ppr-r2
+  instance_id: psf__requests-2931
+  arm: ppr
+  repeat: 2
+  manifest: psf__requests-2931/manifest-ppr-r2.yaml
+  manifest_sha256: 96127cd2b0567e6b13871387cefcbf2daf1e0f449ef4a09554431cd9580d401a
+- sequence: 12
+  run_id: gate-b4-pydata--xarray-6461-ppr-r1
+  instance_id: pydata__xarray-6461
+  arm: ppr
+  repeat: 1
+  manifest: pydata__xarray-6461/manifest-ppr-r1.yaml
+  manifest_sha256: 1050fd99adb8348c42864ff5d42a4b7f0d2d22272442527360ce7a351712b922
+- sequence: 13
+  run_id: gate-b4-scikit-learn--scikit-learn-14141-ppr-r2
+  instance_id: scikit-learn__scikit-learn-14141
+  arm: ppr
+  repeat: 2
+  manifest: scikit-learn__scikit-learn-14141/manifest-ppr-r2.yaml
+  manifest_sha256: 253d4fc7272590363342e510f3a53c699eae37158657c036ca401af6d5118a9a
+- sequence: 14
+  run_id: gate-b4-pytest-dev--pytest-7324-ppr-r1
+  instance_id: pytest-dev__pytest-7324
+  arm: ppr
+  repeat: 1
+  manifest: pytest-dev__pytest-7324/manifest-ppr-r1.yaml
+  manifest_sha256: a067b2dc4886a34f38a0fd018c29053925df522c51d8de99aa480bf01f5e3cfa
+- sequence: 15
+  run_id: gate-b4-mwaskom--seaborn-3069-ppr-r2
+  instance_id: mwaskom__seaborn-3069
+  arm: ppr
+  repeat: 2
+  manifest: mwaskom__seaborn-3069/manifest-ppr-r2.yaml
+  manifest_sha256: 38ae9f1e56ea9f67db4fe5f0a9d2fe17e46b365c09e1d8d25cdfd792f4c11c06
+- sequence: 16
+  run_id: gate-b4-pydata--xarray-6461-ppr-r2
+  instance_id: pydata__xarray-6461
+  arm: ppr
+  repeat: 2
+  manifest: pydata__xarray-6461/manifest-ppr-r2.yaml
+  manifest_sha256: d4c9870687126183d6d6ba018c0490c930cc688a66bbbcb2786e633eca15af8e
+- sequence: 17
+  run_id: gate-b4-scikit-learn--scikit-learn-14141-one-hop-r1
+  instance_id: scikit-learn__scikit-learn-14141
+  arm: one_hop
+  repeat: 1
+  manifest: scikit-learn__scikit-learn-14141/manifest-one-hop-r1.yaml
+  manifest_sha256: 3df94cba76f14622e5fb7b98ffd325e951447c49ef2a0b405f8d1f5fc84ded31
+- sequence: 18
+  run_id: gate-b4-astropy--astropy-7166-one-hop-r1
+  instance_id: astropy__astropy-7166
+  arm: one_hop
+  repeat: 1
+  manifest: astropy__astropy-7166/manifest-one-hop-r1.yaml
+  manifest_sha256: 7bb8e1c1f3806b07d4e23b8b70113f0eaaf86748a9299bcf53f4e730855a1548
+- sequence: 19
+  run_id: gate-b4-mwaskom--seaborn-3069-one-hop-r2
+  instance_id: mwaskom__seaborn-3069
+  arm: one_hop
+  repeat: 2
+  manifest: mwaskom__seaborn-3069/manifest-one-hop-r2.yaml
+  manifest_sha256: 9683863396c8cd2c3402ef597e76986c4b86beb16e8bf9457097b35d8b5d287f
+- sequence: 20
+  run_id: gate-b4-psf--requests-2931-one-hop-r2
+  instance_id: psf__requests-2931
+  arm: one_hop
+  repeat: 2
+  manifest: psf__requests-2931/manifest-one-hop-r2.yaml
+  manifest_sha256: 06eaf3711424863fd1fb871dbe2e039921241d3d6934cb8cdd843527627cb5ed
+- sequence: 21
+  run_id: gate-b4-pytest-dev--pytest-7324-one-hop-r2
+  instance_id: pytest-dev__pytest-7324
+  arm: one_hop
+  repeat: 2
+  manifest: pytest-dev__pytest-7324/manifest-one-hop-r2.yaml
+  manifest_sha256: 6e4c89a8abd4161593c6e06517b44a022a50cb3ee095c6f9727e4941c5b92097
+- sequence: 22
+  run_id: gate-b4-scikit-learn--scikit-learn-14141-one-hop-r2
+  instance_id: scikit-learn__scikit-learn-14141
+  arm: one_hop
+  repeat: 2
+  manifest: scikit-learn__scikit-learn-14141/manifest-one-hop-r2.yaml
+  manifest_sha256: 4518b09442dd495807a5c6ba27548d01f280bb474fc55580e6878465a9d09d56
+- sequence: 23
+  run_id: gate-b4-astropy--astropy-7166-one-hop-r2
+  instance_id: astropy__astropy-7166
+  arm: one_hop
+  repeat: 2
+  manifest: astropy__astropy-7166/manifest-one-hop-r2.yaml
+  manifest_sha256: 602e29636f6aee64927597d535cbf4896355a1476301d2d1680cd908d7638f9b
+- sequence: 24
+  run_id: gate-b4-mwaskom--seaborn-3069-one-hop-r1
+  instance_id: mwaskom__seaborn-3069
+  arm: one_hop
+  repeat: 1
+  manifest: mwaskom__seaborn-3069/manifest-one-hop-r1.yaml
+  manifest_sha256: f6e8aafcde45f95daffb5aee8fed7ade099ea1177f102007ac1eaa0318cebfb3

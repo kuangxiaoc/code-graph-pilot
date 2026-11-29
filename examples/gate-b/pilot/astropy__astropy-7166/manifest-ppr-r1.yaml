@@ -1,0 +1,36 @@
+schema_version: 1
+run_id: gate-b4-astropy--astropy-7166-ppr-r1
+task:
+  id: astropy__astropy-7166
+  repo_url: https://github.com/astropy/astropy.git
+  base_commit: 26d147868f8a891a6009a25cd6a8576d2e1bd747
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.astropy__astropy-7166@sha256:93b10f4911a42061dc319ebc757fe48a969173fafe37633ba9377e2475c55389
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_command: python -m pytest -q astropy/utils/tests/test_misc.py::test_inherit_docstrings
+  protected_paths:
+  - astropy/utils/tests/test_misc.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: ppr
+  graph:
+    snapshot_file: snapshot.json
+    snapshot_sha256: 44b7d63c89bf7390ed2c5621c4481b9988cf78d495cc4b215f03e035a85505bf
+    source_root: ../../../../source/astropy__astropy-7166
+    max_nodes: 12
+    max_lines: 240
+    max_bytes: 24000
