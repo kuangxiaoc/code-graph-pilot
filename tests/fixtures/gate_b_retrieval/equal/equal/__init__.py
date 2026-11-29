@@ -1,0 +1,1 @@
+"""Isolated-node scenario."""

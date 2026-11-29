@@ -17,15 +17,15 @@ recall 和轨迹指标作为历史基线保存在归档中，不再是主目录�
 
 ## Active acceptance gate
 
-Gate A 的唯一验收来源是
-`docs/specs/SPEC-coding-agent-gate-a.md` 中的 A1-A7。开始实现后，应把每项检查
-映射为可执行命令或可机械检查的产物，再按仓库约束补入门禁表。
+Gate A 已由 `docs/specs/SPEC-coding-agent-gate-a.md` 的 A1-A7 验收。当前门禁来源
+是 `docs/specs/SPEC-gate-b-retrieval.md`：
 
-在 A1-A7 被映射成命令前：
+- B1 只验证离线图、one-hop、PPR、预算和确定性；
+- B2 只接入宿主机工具，不改变 Agent 容器隔离边界；
+- B3 是固定任务上的三臂接口 smoke，不用于推断 PPR 效果；
+- B4 开跑前必须冻结样本、重复次数、总预算和停止规则，并取得用户批准。
 
-- 可以开发和调试；
-- 不得宣称 Gate A 已通过；
-- 不得开始 Gate B 或正式 PPR 实验。
+少于 8 个任务的 B4 pilot 只能标记为探索性，不得发表显著性声明。
 
 ## Security invariants
 

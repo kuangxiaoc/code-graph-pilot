@@ -9,6 +9,8 @@
   不进入仓库；Git 历史继续作为远端可追溯来源。
 - 当前主线决策：[ADR 0006](docs/decisions/0006-sandbox-coding-agent-harness.md)。
 - 首个实施目标：[Coding Agent Gate A 规格](docs/specs/SPEC-coding-agent-gate-a.md)。
+- Gate B 工具边界：[ADR 0007](docs/decisions/0007-graph-context-tool-boundary.md)。
+- Gate B 实验协议：[图上下文工具规格](docs/specs/SPEC-gate-b-retrieval.md)。
 - 主运行时采用 `mini-SWE-agent` 和 SWE-bench。
 - Gate A 首个固定模型采用百炼北京地域的
   `qwen3.7-flash-2026-07-15`。
@@ -20,8 +22,9 @@
 ## 下一步
 
 单实例 Gate A 已完成：Agent 在禁网容器中生成 patch，独立验证容器执行官方测试
-得到 `7 passed`。下一步先整理 Gate A 验收记录，再单独设计 Gate B 的任务集、
-PPR 工具接入、重复次数、预算和 kill criteria；当前还不能报告 PPR 效果。
+得到 `7 passed`。Gate B 已冻结 `bash_only`、`one_hop`、`ppr` 三臂和宿主机内存
+图网关。当前先完成 B1 离线检索验收，再进入 B2 工具接入；正式任务集、重复次数、
+预算和 kill criteria 仍需在 B4 单独批准，当前不能报告 PPR 效果。
 
 本机归档内容用于历史追溯和按需迁移，不是当前活动代码，也不是仓库交付内容。
 
@@ -30,7 +33,9 @@ PPR 工具接入、重复次数、预算和 kill criteria；当前还不能报�
 ```text
 archive/                          本机历史归档（Git 忽略）
 docs/decisions/0006-*             当前主决策
+docs/decisions/0007-*             Gate B 工具边界
 docs/specs/SPEC-coding-agent-*    当前实施规格
+docs/specs/SPEC-gate-b-*          Gate B 协议
 AGENTS.md                         开发规则
 CONSTRAINTS.md                    当前质量契约
 ```

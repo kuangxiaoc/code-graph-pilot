@@ -1,0 +1,209 @@
+# SPEC: Gate B 图上下文工具
+
+- 状态: B1 离线检索基线已实现并验证；B2 尚未开始
+- 日期: 2026-11-29
+- 上位决策: `docs/decisions/0006-sandbox-coding-agent-harness.md`
+- 工具边界: `docs/decisions/0007-graph-context-tool-boundary.md`
+- 目标: 在固定 Coding Agent、任务和执行边界下，验证图上下文工具的接口、公平性、
+  可观测性和探索性系统效果。
+
+## 非目标
+
+- 不用 B3 单任务 smoke 声称 PPR 有统计收益；
+- 不运行完整 SWE-bench 榜单；
+- 不比较多个模型；
+- 不引入 LangGraph、SWEGemma 或 ADK 竞赛栈；
+- 不让模型自行选择检索算法；
+- 不把离线上下文指标当作 issue 完成率。
+
+## 研究问题
+
+### H1: 检索方法
+
+固定候选图、issue、种子、源码 span、排序预算和文本渲染时，PPR 相对 one-hop 是否
+提高 gold file/symbol coverage，或提高 precision/F1？
+
+H1 的机制证据来自离线 fixture 和 ContextBench 类数据。它不等于端到端任务收益。
+
+### H2: 系统工具
+
+固定模型、任务、容器、提示、步数、成本和输出预算时，增加
+`codegraph_context(method=ppr)` 是否提高真实 Python issue 的独立验证通过率，或
+降低耗时和成本？
+
+H2 以官方测试的独立验证通过与否为主要终点。
+
+## 实验臂
+
+| arm | 模型可见工具 | 内部方法 | 用途 |
+| --- | --- | --- | --- |
+| `bash_only` | `bash` | 无 | H2 无图工具基线 |
+| `one_hop` | `bash` + `codegraph_context` | `one_hop` | H1 同槽位基线 |
+| `ppr` | `bash` + `codegraph_context` | `ppr` | H1 实验组，也是 H2 工具实验组 |
+
+对 H1，`one_hop` 与 `ppr` 之间只允许内部方法不同。对 H2，正式结论比较
+`bash_only` 与 `ppr`。不得交换或混用这两种比较。
+
+## 固定输入
+
+每次运行必须固定并记录：
+
+- SWE-bench task id、repo URL、base commit、issue hash；
+- Agent 镜像 digest 和 `mini-SWE-agent==2.4.6`；
+- 模型精确快照、推理参数和服务 base URL；
+- manifest、实验臂、系统/用户提示 hash 和工具 description hash；
+- 图快照路径、`snapshot_sha256`、schema version；
+- `max_nodes=12`、`max_lines=240`、`max_bytes=24000`；
+- 最大步数、成本、CPU、内存、进程数、命令超时和总超时；
+- 独立验证镜像、test patch hash 和测试命令。
+
+base commit、镜像、模型快照、任务或工具发生变化时必须生成新 `run_id`。
+
+## 工具协议
+
+模型可见参数只有 `query: string`。运行清单固定 `method` 和快照，模型不能查询
+其他 commit、路径或预算。
+
+成功 observation：
+
+```json
+{
+  "method": "one_hop | ppr",
+  "seed_status": "matched | no_seed",
+  "query_sha256": "<64 hex>",
+  "nodes": [
+    {
+      "uid": "module:qualname",
+      "file": "relative/path.py",
+      "symbol": "Class.method",
+      "score": 0.0,
+      "start_line": 1,
+      "end_line": 10,
+      "snippet": "..."
+    }
+  ],
+  "truncated": false,
+  "output_bytes": 0,
+  "estimated_tokens": 0
+}
+```
+
+工具错误包括 `invalid_query`、`snapshot_mismatch`、`source_drift`、
+`path_escape` 和 `internal_error`。错误作为 observation 返回，单次工具失败不能
+直接伪装成 Agent 的最终结论。
+
+## 检索契约
+
+### 种子
+
+只扫描 issue 的反引号代码、snake_case、CamelCase、点分名称和完整相对文件路径。
+候选按首次出现排序；同名节点全部保留。无匹配返回 `no_seed`，不做 fallback。
+
+### one-hop
+
+从种子开始，沿 `CALLS`、`IMPORTS`、`INHERITS`、`BELONGS_TO`、
+`DEFINED_IN` 双向扩展一跳。种子优先；同分按 `score desc, uid asc`。
+
+### PPR
+
+固定参数：
+
+```text
+alpha=0.85
+max_iter=100
+tol=1e-8
+```
+
+边权倍数：
+
+```text
+CALLS=1.0, INHERITS=0.8, BELONGS_TO=0.6, IMPORTS=0.3, DEFINED_IN=0.1
+```
+
+多 seed 的 personalization 按种子分数归一化。排序按 `score desc, uid asc`。
+重复查询必须产生相同排序和相同 UTF-8 bytes。
+
+### 渲染
+
+两种方法共用路径校验、文件 hash 校验、源码 span、行数/字节截断和 token 估算。
+只允许快照 `files` 中的相对 Python 路径，解析后必须位于绑定仓库根目录内。
+
+## 预注册终点
+
+### 主要终点
+
+- H1 离线：相同预算下的 file/symbol coverage 与 precision；同时报告 F1。
+- H2 任务：独立验证环境中的官方测试是否通过，即 `verification_passed` 布尔值。
+
+### 次要终点
+
+- Agent 步数；
+- wall time；
+- 模型调用次数和 token；
+- bash 与图工具调用次数；
+- 图 observation 输出字节与估计 token；
+- patch SHA-256；
+- `no_seed`、工具错误和截断次数。
+
+## 分母与失败处理
+
+以下结果均保留在预注册分母：
+
+- `no_seed`；
+- 工具错误或格式错误；
+- 没有生成 patch；
+- patch 无法应用；
+- 官方验证失败；
+- 达到步数、时间或成本上限。
+
+不得因结果不利、模型未调用图工具或测试失败而事后替换任务。基础设施错误必须保留
+原始记录；若允许重跑，其规则须在 B4 启动前冻结，旧 run 不删除。
+
+## 样本与解释边界
+
+- B1 只验证离线图与检索实现；
+- B3 只在 `psf__requests-5414` 各跑一次三个臂，用于接口 smoke；
+- B3 不计算效果量，不声称任何算法更好；
+- B4 默认 6 个任务，属于探索性 pilot；
+- 少于 8 个任务不得做显著性声明或推广到 SWE-bench 总体；
+- B4 的样本、重复次数、总预算和停止规则必须由用户单独批准。
+
+## 阶段门
+
+### B1: 离线检索
+
+- 图快照重复构建 hash 一致；
+- 语法错误进入残差；
+- 两种方法 schema、预算、渲染和排序确定性一致；
+- benchmark 同时包含 PPR 有利、持平和不利案例。
+
+### B2: 宿主机工具
+
+- 三臂工具列表可机械区分；
+- 图调用由宿主机执行，容器仍无网络、凭据和宿主挂载；
+- 混合 bash/图调用和错误 observation 有轨迹；
+- Gate A 回归测试仍通过。
+
+### B3: 单任务 smoke
+
+- 三个臂只改变规定字段；
+- 每个臂完成一次可审计 run；
+- 图工具失败路径可观察；
+- 不报告 PPR 优劣。
+
+### B4: 预注册 pilot
+
+- 任务、重复次数、随机顺序、预算和 kill criteria 已冻结；
+- 所有预注册 run 出现在主表；
+- 不利、持平、失败和工具未使用案例全部报告；
+- 用户审阅后再决定扩大、调整或停止 PPR 路线。
+
+## 安全不变量
+
+- Agent 容器使用 `--network none`；
+- 不挂载 Docker socket、SSH key、项目 `.env`、模型密钥或图数据库凭据；
+- 图网关由宿主机运行器持有；
+- 图快照和查询预算不暴露给容器；
+- 目标仓库代码只做 AST 解析，不 import 或执行；
+- 路径越界、快照 hash 不匹配或源码漂移时拒绝输出；
+- 最终 patch 仍由全新验证容器运行官方测试。

@@ -165,8 +165,10 @@ Gate A 通过后，Gate B 才可以在同一任务上加入检索条件：
 Gate B 仍只验证配对运行是否成立。任务扩展、重复次数、统计阈值和 kill criteria
 必须另写实验协议。
 
+工具边界、图快照格式和三臂协议已由
+`docs/decisions/0007-graph-context-tool-boundary.md` 与
+`docs/specs/SPEC-gate-b-retrieval.md` 固定。
+
 ## Open Questions
 
-1. Gate B 的任务集、重复次数、预算与统计方法。
-2. PPR 工具网关使用本地 socket、mTLS HTTP 还是其他受控接口。
-3. PPR 查询所需的图快照如何从任务 commit 生成并传递。
+1. B4 的任务集、重复次数、预算与统计方法。

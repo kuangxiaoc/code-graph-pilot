@@ -1,0 +1,190 @@
+{
+  "benchmark": "gate_b_retrieval",
+  "budget": {
+    "max_bytes": 24000,
+    "max_lines": 240,
+    "max_nodes": 12
+  },
+  "cases": [
+    {
+      "expected_relation": "ppr_better",
+      "gold_files": [
+        "chain/c.py",
+        "chain/d.py"
+      ],
+      "gold_symbols": [
+        "chain.c:step_c",
+        "chain.d:step_d"
+      ],
+      "id": "ppr_better",
+      "issue_sha256": "d974d863a5f40b30a63f10cb7e4346872fa51cff9961597c0c53df4fa025c8f1",
+      "methods": {
+        "one_hop": {
+          "estimated_tokens": 20,
+          "file_coverage": 0.0,
+          "file_precision": 0.0,
+          "output_bytes": 80,
+          "query_ms": 0.187,
+          "returned_files": [
+            "chain/a.py",
+            "chain/b.py"
+          ],
+          "returned_symbols": [
+            "chain.a:step_a",
+            "chain.b:step_b"
+          ],
+          "seed_status": "matched",
+          "symbol_coverage": 0.0,
+          "symbol_f1": 0.0,
+          "symbol_precision": 0.0,
+          "truncated": false
+        },
+        "ppr": {
+          "estimated_tokens": 40,
+          "file_coverage": 1.0,
+          "file_precision": 0.5,
+          "output_bytes": 159,
+          "query_ms": 0.7,
+          "returned_files": [
+            "chain/a.py",
+            "chain/b.py",
+            "chain/c.py",
+            "chain/d.py"
+          ],
+          "returned_symbols": [
+            "chain.a:step_a",
+            "chain.b:step_b",
+            "chain.c:step_c",
+            "chain.d:step_d"
+          ],
+          "seed_status": "matched",
+          "symbol_coverage": 1.0,
+          "symbol_f1": 0.666667,
+          "symbol_precision": 0.5,
+          "truncated": false
+        }
+      },
+      "observed_relation": "ppr_better",
+      "snapshot_sha256": "e2c99f55ddc4880f6e39e956a7cdc7b6acff25f0b2bab2ed84f2a0b294214fcb"
+    },
+    {
+      "expected_relation": "equal",
+      "gold_files": [
+        "equal/isolated.py"
+      ],
+      "gold_symbols": [
+        "equal.isolated:only_target"
+      ],
+      "id": "equal",
+      "issue_sha256": "5412cf6fa15701cc35edc7674e49570596770ded341a9a73787227f3f114cdf7",
+      "methods": {
+        "one_hop": {
+          "estimated_tokens": 11,
+          "file_coverage": 1.0,
+          "file_precision": 1.0,
+          "output_bytes": 42,
+          "query_ms": 0.085,
+          "returned_files": [
+            "equal/isolated.py"
+          ],
+          "returned_symbols": [
+            "equal.isolated:only_target"
+          ],
+          "seed_status": "matched",
+          "symbol_coverage": 1.0,
+          "symbol_f1": 1.0,
+          "symbol_precision": 1.0,
+          "truncated": false
+        },
+        "ppr": {
+          "estimated_tokens": 11,
+          "file_coverage": 1.0,
+          "file_precision": 1.0,
+          "output_bytes": 42,
+          "query_ms": 0.199,
+          "returned_files": [
+            "equal/isolated.py"
+          ],
+          "returned_symbols": [
+            "equal.isolated:only_target"
+          ],
+          "seed_status": "matched",
+          "symbol_coverage": 1.0,
+          "symbol_f1": 1.0,
+          "symbol_precision": 1.0,
+          "truncated": false
+        }
+      },
+      "observed_relation": "equal",
+      "snapshot_sha256": "99eb456041aa229ea9f973cb3247f4bf4c2bddac1ca767cdd91bbef63bbce699"
+    },
+    {
+      "expected_relation": "ppr_worse",
+      "gold_files": [
+        "worse/target.py"
+      ],
+      "gold_symbols": [
+        "worse.target:fix_me"
+      ],
+      "id": "ppr_worse",
+      "issue_sha256": "bac32ddff718bd2ffa5a477397718078b87921cbb0ae29a2df1b150356245bb2",
+      "methods": {
+        "one_hop": {
+          "estimated_tokens": 55,
+          "file_coverage": 1.0,
+          "file_precision": 0.333333,
+          "output_bytes": 214,
+          "query_ms": 0.186,
+          "returned_files": [
+            "worse/hub.py",
+            "worse/root.py",
+            "worse/target.py"
+          ],
+          "returned_symbols": [
+            "worse.hub:hub",
+            "worse.root:entry",
+            "worse.target:fix_me"
+          ],
+          "seed_status": "matched",
+          "symbol_coverage": 1.0,
+          "symbol_f1": 0.5,
+          "symbol_precision": 0.333333,
+          "truncated": false
+        },
+        "ppr": {
+          "estimated_tokens": 135,
+          "file_coverage": 1.0,
+          "file_precision": 0.25,
+          "output_bytes": 510,
+          "query_ms": 1.232,
+          "returned_files": [
+            "worse/hub.py",
+            "worse/leaves.py",
+            "worse/root.py",
+            "worse/target.py"
+          ],
+          "returned_symbols": [
+            "worse.hub:hub",
+            "worse.leaves:leaf_a",
+            "worse.leaves:leaf_b",
+            "worse.leaves:leaf_c",
+            "worse.leaves:leaf_d",
+            "worse.leaves:leaf_e",
+            "worse.leaves:leaf_f",
+            "worse.leaves:leaf_g",
+            "worse.leaves:leaf_h",
+            "worse.root:entry",
+            "worse.target:fix_me"
+          ],
+          "seed_status": "matched",
+          "symbol_coverage": 1.0,
+          "symbol_f1": 0.166667,
+          "symbol_precision": 0.090909,
+          "truncated": false
+        }
+      },
+      "observed_relation": "ppr_worse",
+      "snapshot_sha256": "e0707a88350d4350ede25604225eea65cf525c7a0306cd3131f7660d3e6d8966"
+    }
+  ]
+}

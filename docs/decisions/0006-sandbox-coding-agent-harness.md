@@ -30,7 +30,8 @@ shell、文件编辑、patch、测试和验证。
 - Agent 循环：`mini-SWE-agent`，固定到明确的 commit 或发行版本。
 - 任务与验证：SWE-bench 官方 harness，用于 SWE-bench 兼容任务的补丁应用和测试验证。
 - 隔离执行：一次性容器或虚拟机环境；Gate A 使用 Docker-compatible 环境。
-- 图检索：复用现有 CKG 查询能力，通过 MCP 适配层暴露给 Agent。
+- 图检索：复用现有 CKG 查询能力，通过受控工具网关暴露给 Agent；Gate B 的
+  内存快照和宿主机执行边界由 ADR 0007 固定。
 - 控制与记录：项目自己的任务清单、工具网关、运行清单和轨迹汇总。
 
 项目自建的是控制面、工具边界、PPR 适配和结果记录。通用的 Agent 循环、
@@ -169,15 +170,16 @@ OpenHands 提供更完整的 workspace、工具和事件设施，适合后续平
 - 若 PPR 没有增量，可按后续 kill criteria 停止扩展或调整应用定位。
 - 旧 CKG 原型、既有测试、fixture、trace 文档和 ADR 均保留。
 
-## 尚未定案
+## 后续待定
 
-- 工具网关的传输方式，以及 PPR 查询所需的图快照打包方案。
 - Gate B 和正式实验的任务清单、样本数、重复次数、预算、统计方法和 kill criteria。
-- 沙箱机制的最终安全基线；Gate A 的 Docker 方案必须先通过安全验收。
+  B1 的接口与离线检索协议见 `docs/specs/SPEC-gate-b-retrieval.md`。
 
 ## 相关
 
 - `docs/specs/SPEC-coding-agent-gate-a.md`
+- `docs/decisions/0007-graph-context-tool-boundary.md`
+- `docs/specs/SPEC-gate-b-retrieval.md`
 - `CONSTRAINTS.md`
 - 历史原型与旧 ADR：Git commit `b3ba14a`
 - 本机历史快照：`archive/2026-11-04-code-graph-pilot/`（`.gitignore` 排除）
