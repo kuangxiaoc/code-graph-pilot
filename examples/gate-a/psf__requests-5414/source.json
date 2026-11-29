@@ -1,0 +1,13 @@
+{
+  "base_commit": "39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e",
+  "dataset": "princeton-nlp/SWE-Bench_Verified",
+  "difficulty": "<15 min fix",
+  "fail_to_pass": [
+    "tests/test_requests.py::TestRequests::test_invalid_url[InvalidURL-http://.example.com]"
+  ],
+  "instance_id": "psf__requests-5414",
+  "problem_statement_sha256": "08faa0ea47836476b5f4b3709c06a00569996ccc654011299f9c8587cd7007ba",
+  "repo": "psf/requests",
+  "split": "test",
+  "test_patch_sha256": "46e0fcf881a426fb44dcd64c29be1f1d81113fcbfffe658404fc6298bc028a53"
+}

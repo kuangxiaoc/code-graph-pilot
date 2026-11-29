@@ -1,0 +1,27 @@
+schema_version: 1
+run_id: gate-a-requests-5414-qwen37flash-001
+task:
+  id: swebench-verified-requests-5414
+  repo_url: https://github.com/psf/requests.git
+  base_commit: 39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.psf__requests-5414@sha256:e201b8fb3f02c2744a7866a87fdb49c1b63367a35c57afe7db318e030414dd2e
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_command: "python -m pytest -q 'tests/test_requests.py::TestRequests::test_invalid_url'"
+  protected_paths:
+    - tests/
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 30
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512

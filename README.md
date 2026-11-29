@@ -10,12 +10,18 @@
 - 当前主线决策：[ADR 0006](docs/decisions/0006-sandbox-coding-agent-harness.md)。
 - 首个实施目标：[Coding Agent Gate A 规格](docs/specs/SPEC-coding-agent-gate-a.md)。
 - 主运行时采用 `mini-SWE-agent` 和 SWE-bench。
+- Gate A 首个固定模型采用百炼北京地域的
+  `qwen3.7-flash-2026-07-15`。
 - 新运行链路不使用 LangGraph、SWEGemma 或 ADK 竞赛栈。
+- 首个 Gate A 切片已固定为 SWE-bench Verified 的 `psf__requests-5414`，
+  最终验收清单和证据见
+  [`examples/gate-a/psf__requests-5414/README.md`](examples/gate-a/psf__requests-5414/README.md)。
 
 ## 下一步
 
-当前没有进入主目录的新实现代码。Gate A 开始时需要先冻结一个任务、一个模型、
-一个仓库快照和一个执行镜像，然后完成隔离执行、patch、独立验证和轨迹闭环。
+单实例 Gate A 已完成：Agent 在禁网容器中生成 patch，独立验证容器执行官方测试
+得到 `7 passed`。下一步先整理 Gate A 验收记录，再单独设计 Gate B 的任务集、
+PPR 工具接入、重复次数、预算和 kill criteria；当前还不能报告 PPR 效果。
 
 本机归档内容用于历史追溯和按需迁移，不是当前活动代码，也不是仓库交付内容。
 

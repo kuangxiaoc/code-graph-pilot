@@ -1,6 +1,6 @@
 # SPEC: Coding Agent Gate A 纵向切片
 
-- 状态: 草案
+- 状态: 单实例纵向切片已通过（2026-11-29）
 - 日期: 2026-11-29
 - 上位决策: `docs/decisions/0006-sandbox-coding-agent-harness.md`
 - 目标: 用一个固定任务证明 Coding Agent 可以在受控环境中完成读取、修改、生成
@@ -125,6 +125,24 @@ secret_leak_detected: <boolean>
 
 Gate A 的“可重跑”指运行流程和产物结构可重复，不要求模型输出逐 token 相同。
 
+## 当前验收证据
+
+最终固定清单：
+`examples/gate-a/psf__requests-5414/manifest-v4.yaml`
+
+| 编号 | run 004 证据 |
+| --- | --- |
+| A1 | 仓库、base commit、镜像 digest、模型快照和 `mini-SWE-agent==2.4.6` 均已固定；prompt 与官方 test patch 记录 hash |
+| A2 | Agent 在禁网容器中完成 29 次工具调用并导出非空源码 patch |
+| A3 | 无宿主挂载、Docker socket 或图数据库凭据；Docker 使用 `--network none`、`--cap-drop ALL` 和 `no-new-privileges` |
+| A4 | Agent 容器销毁后启动第二个全新容器；应用 patch 和官方 test patch，测试结果为 `7 passed` |
+| A5 | `trace.json` 保存 58 条消息、模型与工具配置、29 次模型调用和 `Submitted` 结束状态 |
+| A6 | `patch_sha256`、测试结果、耗时、步数、资源限制和失败阶段字段完整 |
+| A7 | 001 到 004 使用独立 run，记录了预算失败、中间实现缺陷修复和最终通过，没有覆盖旧结果 |
+
+完整运行记录与边界见
+`examples/gate-a/psf__requests-5414/README.md`。
+
 ## 停止条件
 
 出现以下任一情况，Gate A 失败：
@@ -149,8 +167,6 @@ Gate B 仍只验证配对运行是否成立。任务扩展、重复次数、统�
 
 ## Open Questions
 
-1. 首个 Gate A 任务从 SWE-bench Verified 还是仓库内可控 issue 选择。
-2. `mini-SWE-agent` 固定到哪个 commit，以及如何接入项目模型代理。
-3. Docker 安全基线的具体参数和额外隔离手段。
-4. 工具网关使用本地 socket、mTLS HTTP 还是其他受控接口。
-5. PPR 查询所需的图快照如何从任务 commit 生成并传递。
+1. Gate B 的任务集、重复次数、预算与统计方法。
+2. PPR 工具网关使用本地 socket、mTLS HTTP 还是其他受控接口。
+3. PPR 查询所需的图快照如何从任务 commit 生成并传递。

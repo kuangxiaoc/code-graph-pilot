@@ -1,6 +1,6 @@
 # ADR 0006: 以 mini-SWE-agent 和 SWE-bench 构建受控 Coding Agent 基线
 
-- 状态: 条件接受（方向接受，Gate A 通过前不进入正式实验）
+- 状态: 接受（Gate A 单实例纵向切片已通过，尚未进入正式统计实验）
 - 初次决策: 2026-11-28
 - 最近修订: 2026-11-29
 - 影响模块: `project-scope`, `coding-agent-runtime`, `sandbox`, `retrieval`, `eval-harness`
@@ -91,6 +91,27 @@ H1 可以通过 ContextBench 或现有离线 fixture 验证。H2 使用可执行
 Gate A 和新 Coding Agent 运行链路不依赖 LangGraph。旧 LangGraph 四节点分析原型
 继续作为 ADR 0005 所述的历史样机保留，不承担新的 Agent 循环。
 
+### 7. Gate A 首个模型固定为 Qwen3.7 Flash
+
+Gate A 使用阿里云百炼北京地域的
+`qwen3.7-flash-2026-07-15`。该精确快照在 2026-11-29 核对时支持 Function Calling
+和结构化输出，上下文长度为 1M，适合 `mini-SWE-agent` 的工具循环。
+
+选择它作为首个固定模型的原因是成本足以支持成对重复实验，同时保留 Flash 级别
+模型可能出现的失败空间。Gate A 不比较模型；模型只是受控输入。若预检或首个
+真实任务表明工具调用无法稳定运行，则生成新的运行清单并记录替代模型，不能覆盖
+原运行结果。
+
+### 8. Gate A 首个纵向切片
+
+Gate A 首个固定任务采用 SWE-bench Verified 的 `psf__requests-5414`，最终运行清单为
+`examples/gate-a/psf__requests-5414/manifest-v4.yaml`。run
+`gate-a-requests-5414-qwen37flash-004` 在 60 步预算内完成源码修改，Agent 容器销毁
+后由独立验证容器应用 patch 和官方 test patch，结果为 `7 passed`。
+
+这次运行只证明最小闭环可用，不构成 SWE-bench 分数或 PPR 收益证据。运行历史、
+hash、A1-A7 证据映射和已知边界记录在该目下的 `README.md`。
+
 ## 运行记录
 
 至少记录：
@@ -150,8 +171,6 @@ OpenHands 提供更完整的 workspace、工具和事件设施，适合后续平
 
 ## 尚未定案
 
-- 具体模型提供方、模型名称、版本和推理参数。
-- Gate A 使用的首个仓库、issue、base commit、容器镜像和测试命令。
 - 工具网关的传输方式，以及 PPR 查询所需的图快照打包方案。
 - Gate B 和正式实验的任务清单、样本数、重复次数、预算、统计方法和 kill criteria。
 - 沙箱机制的最终安全基线；Gate A 的 Docker 方案必须先通过安全验收。

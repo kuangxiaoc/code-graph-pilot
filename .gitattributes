@@ -1,0 +1,2 @@
+# 保留 SWE-bench 原始 CRLF 字节，以便 issue hash 可复现。
+examples/gate-a/psf__requests-5414/issue.md binary
