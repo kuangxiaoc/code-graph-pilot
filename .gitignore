@@ -97,5 +97,8 @@ opencode.json
 traces/
 runs/
 
+# Gate B 临时任务源码 (按固定 image/commit 在宿主机准备)
+source/
+
 # 本地历史资产归档，不作为仓库交付内容
 archive/

@@ -1,0 +1,98 @@
+{
+  "benchmark": "gate_b_smoke",
+  "date": "2026-11-29",
+  "scope": "single_task_interface_smoke",
+  "inference_limit": "One run per arm cannot establish a PPR effect or statistical difference.",
+  "task": {
+    "instance_id": "psf__requests-5414",
+    "base_commit": "39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e",
+    "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.psf__requests-5414@sha256:e201b8fb3f02c2744a7866a87fdb49c1b63367a35c57afe7db318e030414dd2e",
+    "model_id": "qwen3.7-flash-2026-07-15"
+  },
+  "graph": {
+    "snapshot_sha256": "2e524c95c00c8b7b335a055dd2ec7ceffd0f546b133bf0ae5daaaccf9d6ea682",
+    "files": 35,
+    "nodes": 977,
+    "edges": 2510,
+    "residual_files": 0,
+    "seeds": [
+      "requests.exceptions:InvalidURL"
+    ],
+    "one_hop_contains_requests_models_py": true,
+    "ppr_contains_requests_models_py": true
+  },
+  "contract": {
+    "shared_graph_tool_sha256": "d637cf54aeaca1b96493eb75079b2f19f7c70e9f24edcc69aed680241079df45",
+    "max_nodes": 12,
+    "max_lines": 240,
+    "max_bytes": 24000
+  },
+  "runs": [
+    {
+      "arm": "bash_only",
+      "run_id": "gate-b-requests-5414-bash-only-001",
+      "status": "pass",
+      "tests_passed": true,
+      "steps": 45,
+      "wall_time_seconds": 111.185,
+      "tool_calls": {
+        "bash": 43,
+        "codegraph_context": 0
+      },
+      "graph_calls": 0,
+      "graph_output_bytes": 0,
+      "graph_errors": 0,
+      "patch_sha256": "7b9257af5935a433f7f9f30b03cc6d0e39f4b7da57873bcbc3ac2b7a2d889717",
+      "secret_leak_detected": false
+    },
+    {
+      "arm": "one_hop",
+      "run_id": "gate-b-requests-5414-one-hop-001",
+      "status": "pass",
+      "tests_passed": true,
+      "steps": 57,
+      "wall_time_seconds": 170.588,
+      "tool_calls": {
+        "bash": 54,
+        "codegraph_context": 2
+      },
+      "graph_calls": 2,
+      "graph_output_bytes": 21255,
+      "graph_errors": 0,
+      "graph_seed_statuses": [
+        "matched",
+        "matched"
+      ],
+      "patch_sha256": "11eb5c653a922d35ca637fae1d89a1ff828347dfb2053e5b55ec5a489c28fbd4",
+      "secret_leak_detected": false
+    },
+    {
+      "arm": "ppr",
+      "run_id": "gate-b-requests-5414-ppr-001",
+      "status": "pass",
+      "tests_passed": true,
+      "steps": 49,
+      "wall_time_seconds": 112.67,
+      "tool_calls": {
+        "bash": 47,
+        "codegraph_context": 1
+      },
+      "graph_calls": 1,
+      "graph_output_bytes": 10777,
+      "graph_errors": 0,
+      "graph_seed_statuses": [
+        "matched"
+      ],
+      "patch_sha256": "93438ccce3dc1d7193c16100a0df43170b4c61fa2992c15bd3d8a1f98f601fee",
+      "secret_leak_detected": false
+    }
+  ],
+  "checks": {
+    "all_independent_verifications_passed": true,
+    "all_secret_leaks_false": true,
+    "remaining_agent_or_verification_containers": 0,
+    "bash_only_exposed_only_bash": true,
+    "one_hop_and_ppr_exposed_identical_graph_contract": true,
+    "model_selected_graph_tool_in_both_graph_arms": true
+  }
+}

@@ -317,7 +317,7 @@ Personalized PageRank，并提供离线检索质量报告。
 - [x] Gate A 回归测试仍通过。
 - [x] 三个实验臂的 dry-run 生成可比较的配置。
 - [x] 配置检查证明容器无网络、无凭据、无宿主挂载。
-- [ ] 人工审查工具 description 和 observation schema。
+- [x] 人工审查工具 description 和 observation schema。
 
 ### Phase 3: Single-task Smoke
 
@@ -328,25 +328,25 @@ commit、输入文件 hash、节点/边数量和 snapshot hash 写入版本化�
 
 **Acceptance criteria:**
 
-- [ ] 快照来源与 Gate A manifest v4 完全一致。
-- [ ] 记录解析文件数、节点数、边数和残差文件数。
-- [ ] PPR 与 one-hop 都能从 issue 文本得到至少一个种子。
-- [ ] snapshot 不进入 Agent 容器。
+- [x] 快照来源与 Gate A manifest v4 完全一致。
+- [x] 记录解析文件数、节点数、边数和残差文件数。
+- [x] PPR 与 one-hop 都能从 issue 文本得到至少一个种子。
+- [x] snapshot 不进入 Agent 容器。
 
 **Verification:**
 
-- [ ] 连续两次构建得到相同 snapshot hash。
-- [ ] `codegraph_context` 查询返回固定任务的目标文件 `requests/models.py`。
-- [ ] 检查输出未包含 `.env` 或模型凭据。
+- [x] 连续两次构建得到相同 snapshot hash。
+- [x] `codegraph_context` 查询返回固定任务的目标文件 `requests/models.py`。
+- [x] 检查输出未包含 `.env` 或模型凭据。
 
 **Dependencies:** Task 7
 
-**Files likely touched:**
+**Files:**
 
-- `scripts/build_gate_b_snapshot.py`
+- `src/codegraph_agent/graph_index.py`
 - `examples/gate-b/psf__requests-5414/snapshot.json`
 - `examples/gate-b/psf__requests-5414/README.md`
-- `tests/test_gate_b_snapshot.py`
+- `tests/test_graph_index.py`
 
 **Estimated scope:** M
 
@@ -357,35 +357,35 @@ commit、输入文件 hash、节点/边数量和 snapshot hash 写入版本化�
 
 **Acceptance criteria:**
 
-- [ ] 三条 manifest 只有 `arm`、`run_id` 和必要的 method 字段不同。
-- [ ] `bash_only` 轨迹中无 codegraph 调用；`one_hop`/`ppr` 至少可被模型发现。
-- [ ] 图工具失败时结果标记明确阶段，不伪造任务失败原因。
-- [ ] report 同时列出成功、失败、步数、工具调用、输出字节和 patch hash。
-- [ ] 不以三条结果宣称 PPR 更好或更差。
+- [x] 三条 manifest 只有 `arm`、`run_id` 和必要的 method 字段不同。
+- [x] `bash_only` 轨迹中无 codegraph 调用；`one_hop`/`ppr` 至少可被模型发现。
+- [x] 图工具错误在协议检查中保留明确阶段；本次 live smoke 未触发图错误。
+- [x] report 同时列出成功、失败、步数、工具调用、输出字节和 patch hash。
+- [x] 不以三条结果宣称 PPR 更好或更差。
 
 **Verification:**
 
-- [ ] `uv run pytest tests/test_gate_b_smoke.py -q`
-- [ ] 在 `ssh lab` 上执行三条真实运行并拉回 `runs/`。
-- [ ] 检查三个运行均销毁容器且 `secret_leak_detected=false`。
+- [x] `uv run codegraph-agent validate-gate-b ...` 对三份 manifest 均返回 0。
+- [x] 在 `ssh lab` 上执行三条真实运行并拉回 `runs/`。
+- [x] 三个独立验证均为 `7 passed`，均销毁容器且 `secret_leak_detected=false`。
 
 **Dependencies:** Task 8
 
-**Files likely touched:**
+**Files:**
 
-- `benchmarks/gate_b_smoke.py`
 - `examples/gate-b/psf__requests-5414/`
-- `tests/test_gate_b_smoke.py`
+- `benchmarks/results/gate_b_smoke.json`
 - `docs/specs/SPEC-gate-b-retrieval.md`
+- `README.md`
 
 **Estimated scope:** M
 
 ### Checkpoint B3: Smoke Review
 
-- [ ] 三个实验臂的差异只有计划规定的字段。
-- [ ] one-hop/PPR 返回同 schema、同预算。
-- [ ] 无容器网络、凭据或宿主挂载回归。
-- [ ] 人工确认工具确实被模型选择，或记录“未被选择”作为结果。
+- [x] 三个实验臂的差异只有计划规定的字段。
+- [x] one-hop/PPR 返回同 schema、同预算。
+- [x] 无容器网络、凭据或宿主挂载回归。
+- [x] 人工确认工具确实被模型选择，或记录“未被选择”作为结果。
 - [ ] 用户批准任务数、重复次数和总预算后，才能进入 Gate B4。
 
 ### Phase 4: Pre-registered Pilot

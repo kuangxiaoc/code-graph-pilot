@@ -29,18 +29,18 @@
 - [x] Gate A 回归测试通过
 - [x] 三臂 dry-run 可比较
 - [x] 容器无网络、凭据和宿主挂载
-- [ ] 人工审查工具 description 与 observation
+- [x] 人工审查工具 description 与 observation
 
 ## Phase 3: Single-task Smoke
 
-- [ ] Task 8: 为固定任务构建并冻结图快照
-- [ ] Task 9: 执行三臂单任务 smoke
+- [x] Task 8: 为固定任务构建并冻结图快照
+- [x] Task 9: 执行三臂单任务 smoke
 
 ## Checkpoint B3
 
-- [ ] 三臂差异仅限规定字段
-- [ ] 图工具调用和失败路径有轨迹
-- [ ] 容器安全与 Secret 扫描通过
+- [x] 三臂差异仅限规定字段
+- [x] 图工具调用有轨迹；失败路径有协议检查
+- [x] 容器安全与 Secret 扫描通过
 - [ ] 用户批准 Gate B4 样本、重复次数和总预算
 
 ## Phase 4: Pre-registered Pilot

@@ -24,9 +24,10 @@
 单实例 Gate A 已完成：Agent 在禁网容器中生成 patch，独立验证容器执行官方测试
 得到 `7 passed`。Gate B 已冻结 `bash_only`、`one_hop`、`ppr` 三臂和宿主机内存
 图网关。B1 离线检索和 B2 工具协议已实现：`one_hop`/`ppr` 向模型暴露相同的
-`codegraph_context(query)`，bash 仍进入禁网容器，图查询由宿主机执行。下一步是
-用户审查 B2 后进入固定任务的 B3 smoke；正式任务集、重复次数、预算和 kill
-criteria 仍需在 B4 单独批准，当前不能报告 PPR 效果。
+`codegraph_context(query)`，bash 仍进入禁网容器，图查询由宿主机执行。B3 已在
+`psf__requests-5414` 上完成三臂各一次接口 smoke，三次独立验证均为 `7 passed`，
+且未检出 Secret 泄漏或遗留容器。下一步需用户批准 B4 的任务数、重复次数、总预算
+和 kill criteria 后才能运行预注册 pilot；当前不能报告 PPR 效果。
 
 本机归档内容用于历史追溯和按需迁移，不是当前活动代码，也不是仓库交付内容。
 

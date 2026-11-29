@@ -1,6 +1,6 @@
 # SPEC: Gate B 图上下文工具
 
-- 状态: B1 离线检索与 B2 宿主机工具协议已实现；等待 B2 人工检查
+- 状态: B1 离线检索、B2 宿主机工具协议与 B3 单任务 smoke 已完成；等待 B4 预算批准
 - 日期: 2026-11-29
 - 上位决策: `docs/decisions/0006-sandbox-coding-agent-harness.md`
 - 工具边界: `docs/decisions/0007-graph-context-tool-boundary.md`
@@ -199,6 +199,23 @@ JSON；三臂 dry-run 均保持 `--network none`，图工具契约 hash 为
 - 每个臂完成一次可审计 run；
 - 图工具失败路径可观察；
 - 不报告 PPR 优劣。
+
+当前证据：`bash_only`、`one_hop`、`ppr` 在 `psf__requests-5414` 各完成一次
+真实运行，完整记录见
+[`benchmarks/results/gate_b_smoke.json`](../../benchmarks/results/gate_b_smoke.json)。
+
+| arm | steps | wall time | bash calls | graph calls | graph bytes | 独立验证 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `bash_only` | 45 | 111.185s | 43 | 0 | 0 | `7 passed` |
+| `one_hop` | 57 | 170.588s | 54 | 2 | 21,255 | `7 passed` |
+| `ppr` | 49 | 112.670s | 47 | 1 | 10,777 | `7 passed` |
+
+三个运行均满足 `secret_leak_detected=false`，独立验证容器中的 patch apply、
+test patch apply 和测试命令返回码均为 0，且没有遗留 Agent 或验证容器。
+`bash_only` 未发生图调用；`one_hop`/`ppr` 均由模型实际选择图工具，所有调用的
+`seed_status=matched` 且无图错误，observation 未包含 `.env`、模型凭据或宿主源码路径。
+错误 observation 路径由 B2 协议检查覆盖，本次 live smoke 没有触发图工具错误。
+这些单次结果只证明接口、轨迹和独立验证链路可用，不能用于判断 PPR 优劣。
 
 ### B4: 预注册 pilot
 
