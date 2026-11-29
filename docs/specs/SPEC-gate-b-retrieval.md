@@ -1,6 +1,6 @@
 # SPEC: Gate B 图上下文工具
 
-- 状态: B1 离线检索基线已实现并验证；B2 尚未开始
+- 状态: B1 离线检索与 B2 宿主机工具协议已实现；等待 B2 人工检查
 - 日期: 2026-11-29
 - 上位决策: `docs/decisions/0006-sandbox-coding-agent-harness.md`
 - 工具边界: `docs/decisions/0007-graph-context-tool-boundary.md`
@@ -64,6 +64,10 @@ base commit、镜像、模型快照、任务或工具发生变化时必须生成
 模型可见参数只有 `query: string`。运行清单固定 `method` 和快照，模型不能查询
 其他 commit、路径或预算。
 
+单次响应最多 8 个工具调用，每个 run 最多 64 次图查询，query 最多 16,000 UTF-8
+字节。图 observation 完整传递 24,000 字节预算内的结果；bash observation 保持
+mini-SWE-agent 原有限制。
+
 成功 observation：
 
 ```json
@@ -88,9 +92,10 @@ base commit、镜像、模型快照、任务或工具发生变化时必须生成
 }
 ```
 
-工具错误包括 `invalid_query`、`snapshot_mismatch`、`source_drift`、
-`path_escape` 和 `internal_error`。错误作为 observation 返回，单次工具失败不能
-直接伪装成 Agent 的最终结论。
+工具错误包括 `invalid_action`、`invalid_query`、`source_drift`、
+`path_escape`、`retrieval_error`、`graph_call_budget_exceeded` 和
+`internal_error`。错误作为 observation 返回，单次工具失败不能直接伪装成 Agent
+的最终结论。
 
 ## 检索契约
 
@@ -183,6 +188,10 @@ CALLS=1.0, INHERITS=0.8, BELONGS_TO=0.6, IMPORTS=0.3, DEFINED_IN=0.1
 - 图调用由宿主机执行，容器仍无网络、凭据和宿主挂载；
 - 混合 bash/图调用和错误 observation 有轨迹；
 - Gate A 回归测试仍通过。
+
+当前证据：Gate A 回归为 `42 passed`；人工 mock 验证了混合双调用、未知工具和坏
+JSON；三臂 dry-run 均保持 `--network none`，图工具契约 hash 为
+`d637cf54aeaca1b96493eb75079b2f19f7c70e9f24edcc69aed680241079df45`。
 
 ### B3: 单任务 smoke
 

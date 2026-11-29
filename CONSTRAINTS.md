@@ -21,7 +21,8 @@ Gate A 已由 `docs/specs/SPEC-coding-agent-gate-a.md` 的 A1-A7 验收。当前
 是 `docs/specs/SPEC-gate-b-retrieval.md`：
 
 - B1 只验证离线图、one-hop、PPR、预算和确定性；
-- B2 只接入宿主机工具，不改变 Agent 容器隔离边界；
+- B2 的宿主机工具协议已实现，进入 B3 前仍需人工审查工具 description、
+  observation 和容器隔离配置；
 - B3 是固定任务上的三臂接口 smoke，不用于推断 PPR 效果；
 - B4 开跑前必须冻结样本、重复次数、总预算和停止规则，并取得用户批准。
 

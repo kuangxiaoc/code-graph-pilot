@@ -6,6 +6,11 @@ from minisweagent.config import get_config_from_spec
 
 from codegraph_agent.manifest import LoadedManifest
 
+_GRAPH_MODEL_CLASS = (
+    "codegraph_agent.model_tools.CodeGraphLitellmModel"
+)
+_GRAPH_AGENT_CLASS = "codegraph_agent.agent.ToolRoutingAgent"
+
 
 def secure_docker_run_args(manifest: LoadedManifest) -> list[str]:
     limits = manifest.limits
@@ -43,15 +48,41 @@ def build_mini_config(
     proxy_token: str,
 ) -> dict:
     base = get_config_from_spec("swebench.yaml")
+    experiment = manifest.experiment
+    include_codegraph = (
+        experiment is not None and experiment.arm != "bash_only"
+    )
+    model_config = {
+        "model_class": (
+            _GRAPH_MODEL_CLASS if experiment is not None else "litellm"
+        ),
+        "model_name": f"openai/{manifest.model.id}",
+        "cost_tracking": "ignore_errors",
+        "model_kwargs": {
+            "api_base": proxy_url.rstrip("/"),
+            "api_key": proxy_token,
+            "drop_params": True,
+            "parallel_tool_calls": True,
+            "reasoning_effort": manifest.model.reasoning_effort,
+            "timeout": manifest.limits.command_timeout_seconds,
+        },
+    }
+    if experiment is not None:
+        model_config["enable_codegraph"] = include_codegraph
+
+    agent_config: dict = {
+        "step_limit": manifest.limits.max_steps,
+        "cost_limit": manifest.limits.cost_limit_usd,
+        "wall_time_limit_seconds": manifest.limits.agent_timeout_seconds,
+        "output_path": None,
+    }
+    if experiment is not None:
+        agent_config["agent_class"] = _GRAPH_AGENT_CLASS
+
     return _merge(
         base,
         {
-            "agent": {
-                "step_limit": manifest.limits.max_steps,
-                "cost_limit": manifest.limits.cost_limit_usd,
-                "wall_time_limit_seconds": manifest.limits.agent_timeout_seconds,
-                "output_path": None,
-            },
+            "agent": agent_config,
             "environment": {
                 "environment_class": "docker",
                 "image": manifest.task.image,
@@ -64,18 +95,16 @@ def build_mini_config(
                 "run_args": secure_docker_run_args(manifest),
                 "forward_env": [],
             },
-            "model": {
-                "model_class": "litellm",
-                "model_name": f"openai/{manifest.model.id}",
-                "cost_tracking": "ignore_errors",
-                "model_kwargs": {
-                    "api_base": proxy_url.rstrip("/"),
-                    "api_key": proxy_token,
-                    "drop_params": True,
-                    "parallel_tool_calls": True,
-                    "reasoning_effort": manifest.model.reasoning_effort,
-                    "timeout": manifest.limits.command_timeout_seconds,
-                },
-            },
+            "model": model_config,
         },
     )
+
+
+def build_tool_contract(manifest: LoadedManifest) -> dict:
+    from codegraph_agent.tool_protocol import tool_contract
+
+    experiment = manifest.experiment
+    include_codegraph = (
+        experiment is not None and experiment.arm != "bash_only"
+    )
+    return tool_contract(include_codegraph)

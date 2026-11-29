@@ -23,8 +23,10 @@
 
 单实例 Gate A 已完成：Agent 在禁网容器中生成 patch，独立验证容器执行官方测试
 得到 `7 passed`。Gate B 已冻结 `bash_only`、`one_hop`、`ppr` 三臂和宿主机内存
-图网关。当前先完成 B1 离线检索验收，再进入 B2 工具接入；正式任务集、重复次数、
-预算和 kill criteria 仍需在 B4 单独批准，当前不能报告 PPR 效果。
+图网关。B1 离线检索和 B2 工具协议已实现：`one_hop`/`ppr` 向模型暴露相同的
+`codegraph_context(query)`，bash 仍进入禁网容器，图查询由宿主机执行。下一步是
+用户审查 B2 后进入固定任务的 B3 smoke；正式任务集、重复次数、预算和 kill
+criteria 仍需在 B4 单独批准，当前不能报告 PPR 效果。
 
 本机归档内容用于历史追溯和按需迁移，不是当前活动代码，也不是仓库交付内容。
 
@@ -36,6 +38,8 @@ docs/decisions/0006-*             当前主决策
 docs/decisions/0007-*             Gate B 工具边界
 docs/specs/SPEC-coding-agent-*    当前实施规格
 docs/specs/SPEC-gate-b-*          Gate B 协议
+src/codegraph_agent/agent.py       工具路由 Agent
+src/codegraph_agent/graph_gateway.py 宿主机图工具网关
 AGENTS.md                         开发规则
 CONSTRAINTS.md                    当前质量契约
 ```

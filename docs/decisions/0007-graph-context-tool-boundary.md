@@ -52,7 +52,11 @@ Gate B 首轮在运行器进程内增加一个薄适配层：
 与 `ppr` 必须使用相同的工具名称、description、JSON Schema 和 observation schema。
 
 工具查询上限为 16,000 UTF-8 字节且不得为空。默认输出预算固定为
-`max_nodes=12`、`max_lines=240`、`max_bytes=24000`。
+`max_nodes=12`、`max_lines=240`、`max_bytes=24000`。单次模型响应最多执行 8 个
+工具调用，每个 run 最多执行 64 次图查询。
+
+图 observation 使用独立模板完整传递受预算限制的图结果。bash observation 继续
+使用 mini-SWE-agent 原有的 10,000 字符保护，不把两种输出的长度策略混在一起。
 
 ### 3. 使用确定性 JSON 图快照
 

@@ -20,15 +20,15 @@
 
 ## Phase 2: Host-side Tool Integration
 
-- [ ] Task 5: 扩展模型工具协议
-- [ ] Task 6: 实现宿主机图工具网关与路由 Agent
-- [ ] Task 7: 把实验臂写入 manifest 和 CLI
+- [x] Task 5: 扩展模型工具协议
+- [x] Task 6: 实现宿主机图工具网关与路由 Agent
+- [x] Task 7: 把实验臂写入 manifest 和 CLI
 
 ## Checkpoint B2
 
-- [ ] Gate A 回归测试通过
-- [ ] 三臂 dry-run 可比较
-- [ ] 容器无网络、凭据和宿主挂载
+- [x] Gate A 回归测试通过
+- [x] 三臂 dry-run 可比较
+- [x] 容器无网络、凭据和宿主挂载
 - [ ] 人工审查工具 description 与 observation
 
 ## Phase 3: Single-task Smoke

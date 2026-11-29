@@ -14,12 +14,14 @@ from minisweagent.agents import get_agent
 from minisweagent.environments import get_environment
 from minisweagent.models import get_model
 
+from codegraph_agent.agent import ToolRoutingAgent
 from codegraph_agent.artifacts import (
     prepare_run_directory,
     redact,
     sha256_file,
     write_json,
 )
+from codegraph_agent.graph_gateway import GraphContextGateway
 from codegraph_agent.manifest import LoadedManifest
 from codegraph_agent.model_proxy import ModelProxyServer
 from codegraph_agent.runtime_config import build_mini_config
@@ -372,6 +374,13 @@ def run_gate_a(
     stage = "environment"
 
     try:
+        graph_gateway: GraphContextGateway | None = None
+        if (
+            manifest.experiment is not None
+            and manifest.experiment.arm != "bash_only"
+        ):
+            graph_gateway = GraphContextGateway.from_manifest(manifest)
+
         proxy = ModelProxyServer(
             upstream_base_url=upstream_base_url,
             upstream_api_key=upstream_api_key,
@@ -401,12 +410,22 @@ def run_gate_a(
 
         stage = "agent"
         model = get_model(config=config["model"])
-        agent = get_agent(
-            model,
-            agent_environment,
-            config["agent"],
-            default_type="default",
-        )
+        if graph_gateway is not None:
+            agent_config = dict(config["agent"])
+            agent_config.pop("agent_class", None)
+            agent = ToolRoutingAgent(
+                model,
+                agent_environment,
+                graph_gateway=graph_gateway,
+                **agent_config,
+            )
+        else:
+            agent = get_agent(
+                model,
+                agent_environment,
+                config["agent"],
+                default_type="default",
+            )
         try:
             agent.run(manifest.task.prompt)
         except Exception as exc:
@@ -530,6 +549,8 @@ def run_gate_a(
         "tests_passed": bool(verification.get("tests_passed", False)),
         "secret_leak_detected": secret_leak_detected,
     }
+    if manifest.experiment is not None:
+        result["arm"] = manifest.experiment.arm
     _write_artifacts(
         run_dir=run_dir,
         manifest=manifest,

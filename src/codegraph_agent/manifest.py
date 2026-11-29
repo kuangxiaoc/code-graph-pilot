@@ -13,9 +13,16 @@ from pydantic import (
     PrivateAttr,
     ValidationError,
     field_validator,
+    model_validator,
+)
+
+from codegraph_agent.graph_index import (
+    GraphSnapshotError,
+    load_graph_snapshot,
 )
 
 _SHA256_DIGEST = re.compile(r"@sha256:[0-9a-f]{64}$")
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _GIT_SHA = re.compile(r"^[0-9a-f]{40}$")
 _ENV_NAME = re.compile(r"^[A-Z_][A-Z0-9_]*$")
 _CONTAINER_TIMEOUT = re.compile(r"^[1-9][0-9]*[smhd]$")
@@ -23,7 +30,7 @@ _MEMORY = re.compile(r"^[1-9][0-9]*(?:m|g)$")
 
 
 class ManifestError(ValueError):
-    """Raised when a Gate A manifest cannot be trusted."""
+    """Raised when a run manifest cannot be trusted."""
 
 
 class TaskSpec(BaseModel):
@@ -127,6 +134,47 @@ class LimitsSpec(BaseModel):
         return value
 
 
+class GraphContextSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    snapshot_file: str = Field(min_length=1)
+    snapshot_sha256: str
+    source_root: str = Field(min_length=1)
+    max_nodes: Literal[12] = 12
+    max_lines: Literal[240] = 240
+    max_bytes: Literal[24000] = 24000
+
+    @field_validator("snapshot_sha256")
+    @classmethod
+    def validate_snapshot_sha256(cls, value: str) -> str:
+        if not _SHA256.fullmatch(value):
+            raise ValueError("snapshot_sha256 must be a 64-character hex digest")
+        return value
+
+    @field_validator("snapshot_file")
+    @classmethod
+    def validate_snapshot_file(cls, value: str) -> str:
+        path = Path(value)
+        if path.is_absolute() or ".." in path.parts or value == ".":
+            raise ValueError("snapshot_file must stay inside manifest directory")
+        return value
+
+
+class ExperimentSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    arm: Literal["bash_only", "one_hop", "ppr"]
+    graph: GraphContextSpec | None = None
+
+    @model_validator(mode="after")
+    def validate_graph_binding(self) -> "ExperimentSpec":
+        if self.arm == "bash_only" and self.graph is not None:
+            raise ValueError("bash_only must not declare graph context")
+        if self.arm != "bash_only" and self.graph is None:
+            raise ValueError(f"{self.arm} requires graph context")
+        return self
+
+
 class Manifest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -135,6 +183,7 @@ class Manifest(BaseModel):
     task: TaskSpec
     model: ModelSpec
     limits: LimitsSpec
+    experiment: ExperimentSpec | None = None
 
     @field_validator("run_id")
     @classmethod
@@ -167,6 +216,23 @@ class LoadedManifest(Manifest):
         if self.task.test_patch_file is None:
             return None
         return self._manifest_dir / self.task.test_patch_file
+
+    @property
+    def graph_snapshot_path(self) -> Path | None:
+        if self.experiment is None or self.experiment.graph is None:
+            return None
+        return (
+            self._manifest_dir / self.experiment.graph.snapshot_file
+        ).resolve()
+
+    @property
+    def graph_source_root(self) -> Path | None:
+        if self.experiment is None or self.experiment.graph is None:
+            return None
+        source_root = Path(self.experiment.graph.source_root).expanduser()
+        if not source_root.is_absolute():
+            source_root = self._manifest_dir / source_root
+        return source_root.resolve()
 
 
 def load_manifest(path: str | Path) -> LoadedManifest:
@@ -251,4 +317,35 @@ def load_manifest(path: str | Path) -> LoadedManifest:
     )
     loaded._manifest_path = manifest_path
     loaded._manifest_dir = manifest_path.parent
+    if loaded.experiment is not None and loaded.experiment.graph is not None:
+        snapshot_path = loaded.graph_snapshot_path
+        source_root = loaded.graph_source_root
+        if snapshot_path is None or source_root is None:
+            raise ManifestError("graph snapshot path is missing")
+        try:
+            snapshot_path.relative_to(manifest_path.parent)
+        except ValueError as exc:
+            raise ManifestError(
+                "graph snapshot_file must stay inside manifest directory"
+            ) from exc
+        try:
+            snapshot = load_graph_snapshot(snapshot_path)
+        except GraphSnapshotError as exc:
+            raise ManifestError(f"cannot load graph snapshot: {exc}") from exc
+        if snapshot.sha256 != loaded.experiment.graph.snapshot_sha256:
+            raise ManifestError(
+                "graph snapshot hash does not match experiment.graph.snapshot_sha256"
+            )
+        if snapshot.repo_url != loaded.task.repo_url:
+            raise ManifestError(
+                "graph snapshot repo_url does not match task.repo_url"
+            )
+        if snapshot.base_commit != loaded.task.base_commit:
+            raise ManifestError(
+                "graph snapshot base_commit does not match task.base_commit"
+            )
+        if not source_root.is_dir():
+            raise ManifestError(
+                "graph source_root is not a directory: " + str(source_root)
+            )
     return loaded

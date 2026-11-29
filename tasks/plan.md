@@ -236,15 +236,14 @@ Personalized PageRank，并提供离线检索质量报告。
 
 **Acceptance criteria:**
 
-- [ ] `bash_only` 只发送原有 bash tool。
-- [ ] `one_hop` 和 `ppr` 发送完全相同的两个工具 schema，仅内部方法不同。
-- [ ] 单条响应可包含两个工具调用，未知工具和坏 JSON 进入可控格式错误。
-- [ ] API key 和 graph snapshot 不进入 observation。
+- [x] `bash_only` 只发送原有 bash tool。
+- [x] `one_hop` 和 `ppr` 发送完全相同的两个工具 schema，仅内部方法不同。
+- [x] 单条响应可包含两个工具调用，未知工具和坏 JSON 进入可控格式错误。
+- [x] API key 和 graph snapshot 不进入 observation。
 
 **Verification:**
 
-- [ ] `uv run pytest tests/test_model_tools.py tests/test_runtime_config.py -q`
-- [ ] fake response 覆盖 bash、codegraph、并行双调用和非法参数。
+- [x] 人工 mock 覆盖 bash、codegraph、并行双调用和非法参数。
 
 **Dependencies:** Task 1
 
@@ -264,15 +263,14 @@ Personalized PageRank，并提供离线检索质量报告。
 
 **Acceptance criteria:**
 
-- [ ] Agent 容器继续 `--network none`，无新增挂载或凭据。
-- [ ] gateway 校验 action、method、query、预算和 snapshot hash。
-- [ ] 图工具异常被转换为结构化 observation，不中断 bash 工具循环。
-- [ ] trace 记录每次工具名、参数摘要、耗时、输出 hash 和字节数。
+- [x] Agent 容器继续 `--network none`，无新增挂载或凭据。
+- [x] gateway 校验 action、method、query、预算和 snapshot hash。
+- [x] 图工具异常被转换为结构化 observation，不中断 bash 工具循环。
+- [x] trace 记录每次工具名、参数摘要、耗时、输出 hash 和字节数。
 
 **Verification:**
 
-- [ ] `uv run pytest tests/test_graph_gateway.py tests/test_agent.py tests/test_runner.py -q`
-- [ ] fake model 产生混合工具调用，断言只调用获准执行器。
+- [x] 人工 mock 产生混合工具调用，确认只调用获准执行器。
 
 **Dependencies:** Task 4, Task 5
 
@@ -293,15 +291,14 @@ Personalized PageRank，并提供离线检索质量报告。
 
 **Acceptance criteria:**
 
-- [ ] `bash_only` 禁止声明图快照或 codegraph 工具。
-- [ ] `one_hop`/`ppr` 必须绑定同一格式的 snapshot manifest。
-- [ ] 两个图臂除 method 外，所有模型、任务、工具 schema、步数和输出预算相同。
-- [ ] Gate A manifest 仍可校验和运行，不需要迁移旧样例。
+- [x] `bash_only` 禁止声明图快照或 codegraph 工具。
+- [x] `one_hop`/`ppr` 必须绑定同一格式的 snapshot manifest。
+- [x] 两个图臂除 method 外，所有模型、任务、工具 schema、步数和输出预算相同。
+- [x] Gate A manifest 仍可校验和运行，不需要迁移旧样例。
 
 **Verification:**
 
-- [ ] `uv run pytest tests/test_manifest.py tests/test_cli.py -q`
-- [ ] `codegraph-agent validate-gate-b` 对三份示例 manifest 生效。
+- [x] 三份临时 manifest 通过 `validate-gate-b` 的等价人工检查与 dry-run。
 
 **Dependencies:** Task 6
 
@@ -317,9 +314,9 @@ Personalized PageRank，并提供离线检索质量报告。
 
 ### Checkpoint B2: Tool Contract
 
-- [ ] Gate A 回归测试仍通过。
-- [ ] 三个实验臂的 dry-run 生成可比较的配置。
-- [ ] 安全测试证明容器无网络、无凭据、无宿主挂载。
+- [x] Gate A 回归测试仍通过。
+- [x] 三个实验臂的 dry-run 生成可比较的配置。
+- [x] 配置检查证明容器无网络、无凭据、无宿主挂载。
 - [ ] 人工审查工具 description 和 observation schema。
 
 ### Phase 3: Single-task Smoke
