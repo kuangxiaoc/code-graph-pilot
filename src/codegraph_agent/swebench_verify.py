@@ -231,7 +231,6 @@ def main() -> int:
             "conda activate testbed || exit 1",
             "git config --global --add safe.directory /testbed",
             *contract.get("eval_commands", []),
-            contract.get("install_command", ":"),
             f"rm -f {TEST_RETURNCODE_PATH}",
             f"printf '%s\\n' '{START_TEST_OUTPUT}'",
             command,

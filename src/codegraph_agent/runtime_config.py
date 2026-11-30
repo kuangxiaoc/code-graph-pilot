@@ -111,6 +111,8 @@ def build_verification_mini_config(
         proxy_url=proxy_url,
         proxy_token=proxy_token,
     )
+    if not manifest.task.id.startswith("psf__requests-"):
+        return config
     run_args = config["environment"]["run_args"]
     network_index = run_args.index("--network")
     del run_args[network_index : network_index + 2]
