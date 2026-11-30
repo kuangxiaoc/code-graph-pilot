@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import yaml
 from pydantic import (
@@ -91,7 +91,7 @@ class LoadedTask(TaskSpec):
     prompt_sha256: str = Field(exclude=True)
     test_patch: str | None = Field(default=None, exclude=True)
     test_patch_sha256: str | None = Field(default=None, exclude=True)
-    test_ids: dict[str, list[str]] | None = Field(default=None, exclude=True)
+    test_ids: dict[str, Any] | None = Field(default=None, exclude=True)
     test_ids_sha256: str | None = Field(default=None, exclude=True)
 
 

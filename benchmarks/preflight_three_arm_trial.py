@@ -45,12 +45,11 @@ def _preflight_one(
     *,
     output: Path,
     gold_dir: Path,
+    manifest_root: Path,
 ) -> dict[str, Any]:
     task_output = output / task["instance_id"]
     task_output.mkdir(parents=True, exist_ok=False)
-    manifest = load_manifest(
-        ROOT / task["manifests"]["bash_only"]
-    )
+    manifest = load_manifest(manifest_root / task["manifests"]["bash_only"])
     config = build_mini_config(
         manifest,
         proxy_url="http://127.0.0.1:0/v1",
@@ -81,7 +80,11 @@ def _preflight_one(
             "failure": f"{type(exc).__name__}: {exc}",
         }
     finally:
-        destroy_environment(environment)
+        try:
+            destroy_environment(environment)
+        except Exception as exc:
+            result["cleanup_failure"] = f"{type(exc).__name__}: {exc}"
+            result["status"] = "fail"
     write_json(task_output / "result.json", result)
     if "verification" in result:
         write_json(task_output / "verification.json", result["verification"])
@@ -115,9 +118,9 @@ def main() -> int:
     if args.workers != 3:
         raise ValueError("gold preflight requires exactly 3 workers")
     protocol = _load_protocol(args.protocol.resolve())
-    source = json.loads(
-        (ROOT / protocol["source_manifest"]).read_text(encoding="utf-8")
-    )
+    source_path = ROOT / protocol["source_manifest"]
+    source = json.loads(source_path.read_text(encoding="utf-8"))
+    manifest_root = source_path.parent
     rows = {
         row["instance_id"]: row
         for row in _load_rows(args.dataset)
@@ -142,6 +145,7 @@ def main() -> int:
                 rows[task["instance_id"]],
                 output=output,
                 gold_dir=args.gold_dir,
+                manifest_root=manifest_root,
             ): task["instance_id"]
             for task in tasks
         }
