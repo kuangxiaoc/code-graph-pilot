@@ -72,6 +72,11 @@ prepared validated-mcp mcp-stdio 2.3.0
 固定集合包含 6 条完整 issue 和 5 条 MCP 试用中实际发生的 Agent 轨迹查询。两种
 方法使用同一 snapshot、seed、预算和 renderer，共 11-query / 22-run。
 
+Task 17 修正 `truncated` 口径后，在 clean commit `e729f0c` 上重新生成了该结果文件；
+全部检索指标不变，22 个 case 中有 10 个 `truncated=false`、12 个为 true。结果文件
+SHA-256 为
+`394b8046bac73af487017421b1fc915690f8bc64530f101612f73a2d575cb65e`。
+
 | 层级 | 方法 | File Recall | File Precision | File F1 | File MRR | no_seed |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | issue | `one_hop` | 1.000 | 0.417 | 0.544 | 0.917 | 0/6 |
