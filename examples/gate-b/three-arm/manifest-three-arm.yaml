@@ -1,6 +1,6 @@
 schema_version: 1
 status: frozen_pre_model
-runtime_revision: 00a50dc7accb9725d35ff1558babb37f394199e4
+runtime_revision: 82345ac76e128f23165f4b0d3091c481f403c6c4
 purpose: Engineering validation of bash_only, mcp_one_hop, and mcp_ppr.
 selection_seed: 20261130-three-arm-v1
 source_manifest: examples/gate-b/three-arm/source-three-arm.json
@@ -23,11 +23,14 @@ limits:
   memory: 4g
   pids_limit: 512
 budget:
-  tasks: 24
-  runs: 72
-  total_configured_cap_usd: 72.0
+  tasks: 23
+  runs: 69
+  total_configured_cap_usd: 69.0
 verification_contract: Run the frozen FAIL_TO_PASS list first and, only if it passes,
   the frozen PASS_TO_PASS list. A task passes only when both return 0.
+excluded_tasks:
+- instance_id: psf__requests-1766
+  reason: Two frozen PASS_TO_PASS tests fail in the official evaluation image.
 run_order:
 - instance_id: pytest-dev__pytest-5809
   arm: mcp_one_hop
@@ -125,342 +128,324 @@ run_order:
   manifest: examples/gate-b/three-arm/django__django-15863/manifest-bash-only.yaml
   manifest_sha256: 7275ac81fe39b2d6ea2e2967bac31e4fdb55596dd2fe35952f5261d176b6bcf9
   sequence: 16
-- instance_id: psf__requests-1766
-  arm: mcp_one_hop
-  run_id: three-arm-psf--requests-1766-mcp-one-hop
-  manifest: examples/gate-b/three-arm/psf__requests-1766/manifest-mcp-one-hop.yaml
-  manifest_sha256: 3457e79215c49743695995affba3cff488651341f152763eb7e6a74011d092c5
-  sequence: 17
-- instance_id: psf__requests-1766
-  arm: bash_only
-  run_id: three-arm-psf--requests-1766-bash-only
-  manifest: examples/gate-b/three-arm/psf__requests-1766/manifest-bash-only.yaml
-  manifest_sha256: b0c25a486eaebe735863cf352a794c4e8753bf30b8b55706f530012bff4f6535
-  sequence: 18
-- instance_id: psf__requests-1766
-  arm: mcp_ppr
-  run_id: three-arm-psf--requests-1766-mcp-ppr
-  manifest: examples/gate-b/three-arm/psf__requests-1766/manifest-mcp-ppr.yaml
-  manifest_sha256: bdb15a3899c2f08fce74186355aeecd98e335bf09985f498df37dea4335e1e41
-  sequence: 19
 - instance_id: pydata__xarray-7233
   arm: bash_only
   run_id: three-arm-pydata--xarray-7233-bash-only
   manifest: examples/gate-b/three-arm/pydata__xarray-7233/manifest-bash-only.yaml
   manifest_sha256: aec1447b2ffdd6b44e7b6efa09640607d84cdc37129d15adb8dd1de0098f9494
-  sequence: 20
+  sequence: 17
 - instance_id: pytest-dev__pytest-7205
   arm: mcp_ppr
   run_id: three-arm-pytest-dev--pytest-7205-mcp-ppr
   manifest: examples/gate-b/three-arm/pytest-dev__pytest-7205/manifest-mcp-ppr.yaml
   manifest_sha256: 866646f68c1bedeb538de49f75dc44b2747cf2e39eac12e8a6546e92a6b47d2d
-  sequence: 21
+  sequence: 18
 - instance_id: pallets__flask-5014
   arm: mcp_one_hop
   run_id: three-arm-pallets--flask-5014-mcp-one-hop
   manifest: examples/gate-b/three-arm/pallets__flask-5014/manifest-mcp-one-hop.yaml
   manifest_sha256: 7cc549e1f248614f927788bb0186fe43efb3b9b2914512fd2200a28c16750a2c
-  sequence: 22
+  sequence: 19
 - instance_id: matplotlib__matplotlib-20859
   arm: bash_only
   run_id: three-arm-matplotlib--matplotlib-20859-bash-only
   manifest: examples/gate-b/three-arm/matplotlib__matplotlib-20859/manifest-bash-only.yaml
   manifest_sha256: a4ad7ac35747d331839c041019db8d4f37da6dcc2e55cf9dfdc3347eb68bceb2
-  sequence: 23
+  sequence: 20
 - instance_id: sympy__sympy-15017
   arm: mcp_ppr
   run_id: three-arm-sympy--sympy-15017-mcp-ppr
   manifest: examples/gate-b/three-arm/sympy__sympy-15017/manifest-mcp-ppr.yaml
   manifest_sha256: 85804025690750a24b9b2b4afbc47b1dd9d06c1eba0795204bb21c0185b93bc4
-  sequence: 24
+  sequence: 21
 - instance_id: django__django-15380
   arm: mcp_ppr
   run_id: three-arm-django--django-15380-mcp-ppr
   manifest: examples/gate-b/three-arm/django__django-15380/manifest-mcp-ppr.yaml
   manifest_sha256: 915de89dacbaf08e34f3118c9d34daa5f14d47a5f23f831bb627d04a0ac0cbaa
-  sequence: 25
+  sequence: 22
 - instance_id: sympy__sympy-15017
   arm: mcp_one_hop
   run_id: three-arm-sympy--sympy-15017-mcp-one-hop
   manifest: examples/gate-b/three-arm/sympy__sympy-15017/manifest-mcp-one-hop.yaml
   manifest_sha256: 45e429bb1e9a4ea20f2135cf88dd5b25b160dfc96bc87b641b7efe074953e6e0
-  sequence: 26
+  sequence: 23
 - instance_id: astropy__astropy-14995
   arm: mcp_one_hop
   run_id: three-arm-astropy--astropy-14995-mcp-one-hop
   manifest: examples/gate-b/three-arm/astropy__astropy-14995/manifest-mcp-one-hop.yaml
   manifest_sha256: b9403b28bd5d6c8261da86c7954c9136c58f81c2ab69c6d6ce145d6e9c5a1103
-  sequence: 27
+  sequence: 24
 - instance_id: django__django-16333
   arm: bash_only
   run_id: three-arm-django--django-16333-bash-only
   manifest: examples/gate-b/three-arm/django__django-16333/manifest-bash-only.yaml
   manifest_sha256: 415d616e92d2192cf692c145beb9010524b21378d5f18d8f4698bccf13bf6d86
-  sequence: 28
+  sequence: 25
 - instance_id: pydata__xarray-6599
   arm: mcp_one_hop
   run_id: three-arm-pydata--xarray-6599-mcp-one-hop
   manifest: examples/gate-b/three-arm/pydata__xarray-6599/manifest-mcp-one-hop.yaml
   manifest_sha256: d8b7fd06e1cb7d78798fc89b114f202c9d2d6b83cfc74f4ea012413e7e73509c
-  sequence: 29
+  sequence: 26
 - instance_id: sphinx-doc__sphinx-8595
   arm: mcp_ppr
   run_id: three-arm-sphinx-doc--sphinx-8595-mcp-ppr
   manifest: examples/gate-b/three-arm/sphinx-doc__sphinx-8595/manifest-mcp-ppr.yaml
   manifest_sha256: 708235124047c9d20636c79909f3e316c84d78817589345a6f189e3814cfbc84
-  sequence: 30
+  sequence: 27
 - instance_id: django__django-16333
   arm: mcp_one_hop
   run_id: three-arm-django--django-16333-mcp-one-hop
   manifest: examples/gate-b/three-arm/django__django-16333/manifest-mcp-one-hop.yaml
   manifest_sha256: d18dfb48e4409ecd77453f42918c11e6a62d8a091786dab00559fdf63c5b8160
-  sequence: 31
+  sequence: 28
 - instance_id: matplotlib__matplotlib-22719
   arm: bash_only
   run_id: three-arm-matplotlib--matplotlib-22719-bash-only
   manifest: examples/gate-b/three-arm/matplotlib__matplotlib-22719/manifest-bash-only.yaml
   manifest_sha256: 18dafd54736590f30accc2cba41ac4b9892f230a42c331c9fc3aa32dfaba3946
-  sequence: 32
+  sequence: 29
 - instance_id: pallets__flask-5014
   arm: bash_only
   run_id: three-arm-pallets--flask-5014-bash-only
   manifest: examples/gate-b/three-arm/pallets__flask-5014/manifest-bash-only.yaml
   manifest_sha256: a775586427a42b61155aa46f46c9d5451a64906c53505d00bfc25f2764241b63
-  sequence: 33
+  sequence: 30
 - instance_id: django__django-15380
   arm: bash_only
   run_id: three-arm-django--django-15380-bash-only
   manifest: examples/gate-b/three-arm/django__django-15380/manifest-bash-only.yaml
   manifest_sha256: c942e3db32316652ef221f3b062fba2c6126018675b4cfd54b6c338fc109dfa4
-  sequence: 34
+  sequence: 31
 - instance_id: pytest-dev__pytest-5809
   arm: bash_only
   run_id: three-arm-pytest-dev--pytest-5809-bash-only
   manifest: examples/gate-b/three-arm/pytest-dev__pytest-5809/manifest-bash-only.yaml
   manifest_sha256: 5cb4f32a79791d3de27a33134bfe3e4f96679feba93ad2ae3aa1b4366bf70e89
-  sequence: 35
+  sequence: 32
 - instance_id: matplotlib__matplotlib-22719
   arm: mcp_one_hop
   run_id: three-arm-matplotlib--matplotlib-22719-mcp-one-hop
   manifest: examples/gate-b/three-arm/matplotlib__matplotlib-22719/manifest-mcp-one-hop.yaml
   manifest_sha256: e9a1c15593879b667fce6d73d9f99e1b884a1d1719145e0da5bd0c3a4958138d
-  sequence: 36
+  sequence: 33
 - instance_id: sphinx-doc__sphinx-8595
   arm: bash_only
   run_id: three-arm-sphinx-doc--sphinx-8595-bash-only
   manifest: examples/gate-b/three-arm/sphinx-doc__sphinx-8595/manifest-bash-only.yaml
   manifest_sha256: 105e66d008bfd78ccd7a256edf1544e8118db9b8472d864310e82a099c4c1b81
-  sequence: 37
+  sequence: 34
 - instance_id: pytest-dev__pytest-5809
   arm: mcp_ppr
   run_id: three-arm-pytest-dev--pytest-5809-mcp-ppr
   manifest: examples/gate-b/three-arm/pytest-dev__pytest-5809/manifest-mcp-ppr.yaml
   manifest_sha256: abe40a5418897eb24cbba00c066cf1b0b3f4b016483077b82ae4968280009c7e
-  sequence: 38
+  sequence: 35
 - instance_id: astropy__astropy-14995
   arm: bash_only
   run_id: three-arm-astropy--astropy-14995-bash-only
   manifest: examples/gate-b/three-arm/astropy__astropy-14995/manifest-bash-only.yaml
   manifest_sha256: d33fc24f0d2509b05afefda6dd6d5aef191082b6e75ac1653df3359925d1c9a4
-  sequence: 39
+  sequence: 36
 - instance_id: django__django-16333
   arm: mcp_ppr
   run_id: three-arm-django--django-16333-mcp-ppr
   manifest: examples/gate-b/three-arm/django__django-16333/manifest-mcp-ppr.yaml
   manifest_sha256: 89294edd85cd268ee6470730e9f1c583e58ff6c61e9b407de76997f53900e40a
-  sequence: 40
+  sequence: 37
 - instance_id: astropy__astropy-12907
   arm: mcp_one_hop
   run_id: three-arm-astropy--astropy-12907-mcp-one-hop
   manifest: examples/gate-b/three-arm/astropy__astropy-12907/manifest-mcp-one-hop.yaml
   manifest_sha256: 759234ff3df620d9860b5d527edf53101a27a8e73885f3860aca73f22f65bb0e
-  sequence: 41
+  sequence: 38
 - instance_id: django__django-13516
   arm: mcp_one_hop
   run_id: three-arm-django--django-13516-mcp-one-hop
   manifest: examples/gate-b/three-arm/django__django-13516/manifest-mcp-one-hop.yaml
   manifest_sha256: 741db7af3451af65f4cbc5c2f431121e461a0bc4f1b241d4dd07e13b26e350d3
-  sequence: 42
+  sequence: 39
 - instance_id: pallets__flask-5014
   arm: mcp_ppr
   run_id: three-arm-pallets--flask-5014-mcp-ppr
   manifest: examples/gate-b/three-arm/pallets__flask-5014/manifest-mcp-ppr.yaml
   manifest_sha256: 3a451a25bd7a484eabbfe750ca9db14712d044d6e7d4dac487586bf34270458a
-  sequence: 43
+  sequence: 40
 - instance_id: pydata__xarray-6599
   arm: mcp_ppr
   run_id: three-arm-pydata--xarray-6599-mcp-ppr
   manifest: examples/gate-b/three-arm/pydata__xarray-6599/manifest-mcp-ppr.yaml
   manifest_sha256: 4831e535cfa602e08129de3751fe7c57c117d285ba396ee9a14977b74d2eb743
-  sequence: 44
+  sequence: 41
 - instance_id: django__django-15380
   arm: mcp_one_hop
   run_id: three-arm-django--django-15380-mcp-one-hop
   manifest: examples/gate-b/three-arm/django__django-15380/manifest-mcp-one-hop.yaml
   manifest_sha256: f501831b7ba51c6ab545cdb000bb14f6bb3b3f164aa99376b79dcc24092e882d
-  sequence: 45
+  sequence: 42
 - instance_id: mwaskom__seaborn-3187
   arm: bash_only
   run_id: three-arm-mwaskom--seaborn-3187-bash-only
   manifest: examples/gate-b/three-arm/mwaskom__seaborn-3187/manifest-bash-only.yaml
   manifest_sha256: 6d843601c9215e9fbeaacfced3a9a576e82dee5f7afc8fb8f61d3b948d2e4ab8
-  sequence: 46
+  sequence: 43
 - instance_id: scikit-learn__scikit-learn-14894
   arm: mcp_one_hop
   run_id: three-arm-scikit-learn--scikit-learn-14894-mcp-one-hop
   manifest: examples/gate-b/three-arm/scikit-learn__scikit-learn-14894/manifest-mcp-one-hop.yaml
   manifest_sha256: 73e1ba4fee363748576bb80cb69caa63956e653a3f2adf66236f61ec876b75d2
-  sequence: 47
+  sequence: 44
 - instance_id: django__django-13516
   arm: bash_only
   run_id: three-arm-django--django-13516-bash-only
   manifest: examples/gate-b/three-arm/django__django-13516/manifest-bash-only.yaml
   manifest_sha256: f6fa9c5438ca035a1f6677051e8ebe7694efefe6ad325e4b6b0cebfd94c386a9
-  sequence: 48
+  sequence: 45
 - instance_id: pytest-dev__pytest-7205
   arm: bash_only
   run_id: three-arm-pytest-dev--pytest-7205-bash-only
   manifest: examples/gate-b/three-arm/pytest-dev__pytest-7205/manifest-bash-only.yaml
   manifest_sha256: 7cd4928026aa62f0dee6ba281f9f3230db8b6af9ed2bc13f61074e9fd23b52a3
-  sequence: 49
+  sequence: 46
 - instance_id: django__django-11099
   arm: mcp_ppr
   run_id: three-arm-django--django-11099-mcp-ppr
   manifest: examples/gate-b/three-arm/django__django-11099/manifest-mcp-ppr.yaml
   manifest_sha256: 932c720ca4c34d8d1c085f2fb015fe850ad5252df25248ecb59111b5242699aa
-  sequence: 50
+  sequence: 47
 - instance_id: sphinx-doc__sphinx-8595
   arm: mcp_one_hop
   run_id: three-arm-sphinx-doc--sphinx-8595-mcp-one-hop
   manifest: examples/gate-b/three-arm/sphinx-doc__sphinx-8595/manifest-mcp-one-hop.yaml
   manifest_sha256: 3fa2aba67f9fe2eba72828c73b49b4c581116b5fc8c11245e019ed7bec8706d1
-  sequence: 51
+  sequence: 48
 - instance_id: pylint-dev__pylint-4970
   arm: bash_only
   run_id: three-arm-pylint-dev--pylint-4970-bash-only
   manifest: examples/gate-b/three-arm/pylint-dev__pylint-4970/manifest-bash-only.yaml
   manifest_sha256: 9993d88d60df7a5e3a640fad48497a64f6e7e60a2efc461cc622ede9d9cf9f59
-  sequence: 52
+  sequence: 49
 - instance_id: astropy__astropy-12907
   arm: bash_only
   run_id: three-arm-astropy--astropy-12907-bash-only
   manifest: examples/gate-b/three-arm/astropy__astropy-12907/manifest-bash-only.yaml
   manifest_sha256: 8c78b2a80007e0d1db2cc624693a9805aad333a49698147c362690e4eb7b72b7
-  sequence: 53
+  sequence: 50
 - instance_id: django__django-15863
   arm: mcp_one_hop
   run_id: three-arm-django--django-15863-mcp-one-hop
   manifest: examples/gate-b/three-arm/django__django-15863/manifest-mcp-one-hop.yaml
   manifest_sha256: 0c54e6fc047bc729042b6d578b0eeca26630597c768552ac2389b4d31eea2890
-  sequence: 54
+  sequence: 51
 - instance_id: matplotlib__matplotlib-20859
   arm: mcp_one_hop
   run_id: three-arm-matplotlib--matplotlib-20859-mcp-one-hop
   manifest: examples/gate-b/three-arm/matplotlib__matplotlib-20859/manifest-mcp-one-hop.yaml
   manifest_sha256: 12d989d50dfba6d71d33c5d9b947fe90a4c05a1c5fa67ef1ec5446b6c4e59522
-  sequence: 55
+  sequence: 52
 - instance_id: mwaskom__seaborn-3187
   arm: mcp_ppr
   run_id: three-arm-mwaskom--seaborn-3187-mcp-ppr
   manifest: examples/gate-b/three-arm/mwaskom__seaborn-3187/manifest-mcp-ppr.yaml
   manifest_sha256: b72673642b1cb195c68e32d8da1fe2ec36b1012ee074d8f6cfa98dbd18227123
-  sequence: 56
+  sequence: 53
 - instance_id: django__django-11099
   arm: mcp_one_hop
   run_id: three-arm-django--django-11099-mcp-one-hop
   manifest: examples/gate-b/three-arm/django__django-11099/manifest-mcp-one-hop.yaml
   manifest_sha256: 5fe6c1b052f1af83de0e6592b1e486fc29ea0b98981715c14060ad9f2dd7dd93
-  sequence: 57
+  sequence: 54
 - instance_id: scikit-learn__scikit-learn-14894
   arm: bash_only
   run_id: three-arm-scikit-learn--scikit-learn-14894-bash-only
   manifest: examples/gate-b/three-arm/scikit-learn__scikit-learn-14894/manifest-bash-only.yaml
   manifest_sha256: 0f5a3ffb103954c0d2393bddf33caf70af88b363afcd5c810db436515b78257b
-  sequence: 58
+  sequence: 55
 - instance_id: sympy__sympy-13615
   arm: mcp_one_hop
   run_id: three-arm-sympy--sympy-13615-mcp-one-hop
   manifest: examples/gate-b/three-arm/sympy__sympy-13615/manifest-mcp-one-hop.yaml
   manifest_sha256: 2cf7e599686c03d97306b44016c97e9367ef8a442971bce1492a70e1f1009fab
-  sequence: 59
+  sequence: 56
 - instance_id: scikit-learn__scikit-learn-14894
   arm: mcp_ppr
   run_id: three-arm-scikit-learn--scikit-learn-14894-mcp-ppr
   manifest: examples/gate-b/three-arm/scikit-learn__scikit-learn-14894/manifest-mcp-ppr.yaml
   manifest_sha256: 15746a1dadfe8577e57236e8c45bd448ba896d40e8ac494c4362e16c95cb70d4
-  sequence: 60
+  sequence: 57
 - instance_id: pylint-dev__pylint-4970
   arm: mcp_one_hop
   run_id: three-arm-pylint-dev--pylint-4970-mcp-one-hop
   manifest: examples/gate-b/three-arm/pylint-dev__pylint-4970/manifest-mcp-one-hop.yaml
   manifest_sha256: 2e63577cf8444810892765181abee5fa72f1e2431514b7cfa97bb47acf1619ce
-  sequence: 61
+  sequence: 58
 - instance_id: sphinx-doc__sphinx-7748
   arm: bash_only
   run_id: three-arm-sphinx-doc--sphinx-7748-bash-only
   manifest: examples/gate-b/three-arm/sphinx-doc__sphinx-7748/manifest-bash-only.yaml
   manifest_sha256: 4dcdd08fe20a1c1ce47b3aabce4076bac09808144f07ac0ed244be3760ebed04
-  sequence: 62
+  sequence: 59
 - instance_id: scikit-learn__scikit-learn-13496
   arm: mcp_ppr
   run_id: three-arm-scikit-learn--scikit-learn-13496-mcp-ppr
   manifest: examples/gate-b/three-arm/scikit-learn__scikit-learn-13496/manifest-mcp-ppr.yaml
   manifest_sha256: 064bcf741e208ee0f69f253c72974a7e4ee4422b4456ee7ff4c71ac57ee96985
-  sequence: 63
+  sequence: 60
 - instance_id: sympy__sympy-24213
   arm: mcp_one_hop
   run_id: three-arm-sympy--sympy-24213-mcp-one-hop
   manifest: examples/gate-b/three-arm/sympy__sympy-24213/manifest-mcp-one-hop.yaml
   manifest_sha256: f3db265a87074ed1e8d773b7ba364f539b26ff35352581f29d0705afe4254668
-  sequence: 64
+  sequence: 61
 - instance_id: django__django-15863
   arm: mcp_ppr
   run_id: three-arm-django--django-15863-mcp-ppr
   manifest: examples/gate-b/three-arm/django__django-15863/manifest-mcp-ppr.yaml
   manifest_sha256: 585eab28d7978a8a813b710f09ae80558dac81d8e8cb1b97687025c513fa0e02
-  sequence: 65
+  sequence: 62
 - instance_id: sympy__sympy-13615
   arm: bash_only
   run_id: three-arm-sympy--sympy-13615-bash-only
   manifest: examples/gate-b/three-arm/sympy__sympy-13615/manifest-bash-only.yaml
   manifest_sha256: 67a74e7caff337da8658afb1be1f6894abeeb4a085780ed9fc44e487fe8dd8c3
-  sequence: 66
+  sequence: 63
 - instance_id: astropy__astropy-12907
   arm: mcp_ppr
   run_id: three-arm-astropy--astropy-12907-mcp-ppr
   manifest: examples/gate-b/three-arm/astropy__astropy-12907/manifest-mcp-ppr.yaml
   manifest_sha256: fc7977fce22d40d589c01b6ce8fead484285515e25203533f57a0198f8030c71
-  sequence: 67
+  sequence: 64
 - instance_id: sympy__sympy-24213
   arm: mcp_ppr
   run_id: three-arm-sympy--sympy-24213-mcp-ppr
   manifest: examples/gate-b/three-arm/sympy__sympy-24213/manifest-mcp-ppr.yaml
   manifest_sha256: fc6920118c5f8aca1ca732ca0f00f417d7ca4dc27a176da185f30f9b8492177d
-  sequence: 68
+  sequence: 65
 - instance_id: sphinx-doc__sphinx-7748
   arm: mcp_one_hop
   run_id: three-arm-sphinx-doc--sphinx-7748-mcp-one-hop
   manifest: examples/gate-b/three-arm/sphinx-doc__sphinx-7748/manifest-mcp-one-hop.yaml
   manifest_sha256: 9b06750bc6e9f18ca916dcd82ec03f75a36bb4d41f12d4003809fb0163f15495
-  sequence: 69
+  sequence: 66
 - instance_id: scikit-learn__scikit-learn-13496
   arm: mcp_one_hop
   run_id: three-arm-scikit-learn--scikit-learn-13496-mcp-one-hop
   manifest: examples/gate-b/three-arm/scikit-learn__scikit-learn-13496/manifest-mcp-one-hop.yaml
   manifest_sha256: 45d33c02a5df06a60eb897420f5167c9fb7446e9fb522beaa83a093bb3f0a883
-  sequence: 70
+  sequence: 67
 - instance_id: mwaskom__seaborn-3187
   arm: mcp_one_hop
   run_id: three-arm-mwaskom--seaborn-3187-mcp-one-hop
   manifest: examples/gate-b/three-arm/mwaskom__seaborn-3187/manifest-mcp-one-hop.yaml
   manifest_sha256: 80c643e5a2c1815cb69e57d40cc02fdeb6eeef9fea4cffd5a29f38f41279782b
-  sequence: 71
+  sequence: 68
 - instance_id: matplotlib__matplotlib-22719
   arm: mcp_ppr
   run_id: three-arm-matplotlib--matplotlib-22719-mcp-ppr
   manifest: examples/gate-b/three-arm/matplotlib__matplotlib-22719/manifest-mcp-ppr.yaml
   manifest_sha256: 1e81d02b264d5864b46ad0068be64bcbb8cdc693c6f56377f77003f5e9b6cd6f
-  sequence: 72
+  sequence: 69
 failure_policy: Every scheduled run executes once and remains in the denominator.
   Do not replace tasks or rerun individual arms after model execution.
 stop_rules:
