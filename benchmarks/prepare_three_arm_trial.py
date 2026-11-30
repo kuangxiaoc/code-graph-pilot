@@ -108,6 +108,9 @@ DJANGO_LOCALE_COMMANDS = [
     "export LANGUAGE=en_US:en",
     "export LC_ALL=en_US.UTF-8",
 ]
+REQUESTS_TEST_COMMANDS = [
+    "export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt",
+]
 INSTALL_COMMANDS = {
     "astropy/astropy": "python -m pip install -e .[test] --verbose",
     "django/django": "python -m pip install -e .",
@@ -234,6 +237,8 @@ def _test_contract(row: dict[str, str]) -> dict[str, Any]:
         and row["version"] in {"3.0", "3.2"}
         else []
     )
+    if row["repo"] == "psf/requests":
+        eval_commands = [*eval_commands, *REQUESTS_TEST_COMMANDS]
     return {
         "schema_version": 1,
         "instance_id": row["instance_id"],
