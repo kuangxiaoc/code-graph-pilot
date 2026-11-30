@@ -14,6 +14,15 @@ ERROR = "ERROR"
 XFAIL = "XFAIL"
 STATUSES = (FAILED, PASSED, SKIPPED, ERROR, XFAIL)
 RESULT_MARKER = "::codegraph-swebench-result::"
+START_TEST_OUTPUT = ">>>>> Start Test Output"
+END_TEST_OUTPUT = ">>>>> End Test Output"
+BAD_OUTPUT_MARKERS = (
+    ">>>>> Patch Apply Failed",
+    ">>>>> Reset Failed",
+    ">>>>> Tests Errored",
+    ">>>>> Tests Timed Out",
+)
+TEST_RETURNCODE_PATH = "/tmp/codegraph-swebench-test-returncode"
 
 
 # Functions below follow the SWE-bench 3.0.17 Python log parsers.
@@ -250,10 +259,17 @@ def main() -> int:
             "set -o pipefail",
             "source /opt/miniconda3/bin/activate || exit 1",
             "conda activate testbed || exit 1",
-            *contract.get("setup_commands", []),
+            "git config --global --add safe.directory /testbed",
+            *contract.get("eval_commands", []),
+            contract.get("install_command", ":"),
+            f"rm -f {TEST_RETURNCODE_PATH}",
+            f"printf '%s\\n' '{START_TEST_OUTPUT}'",
             command,
+            f"test_rc=$?; printf '%s\\n' \"$test_rc\" > {TEST_RETURNCODE_PATH}",
+            f"printf '%s\\n' '{END_TEST_OUTPUT}'",
         ]
     )
+    completed_returncode = -1
     try:
         completed = subprocess.run(
             ["/bin/bash", "-lc", script],
@@ -265,16 +281,32 @@ def main() -> int:
             check=False,
         )
         output = completed.stdout
-        returncode = completed.returncode
+        completed_returncode = completed.returncode
         timed_out = False
     except subprocess.TimeoutExpired as exc:
         output = exc.stdout or ""
         if isinstance(output, bytes):
             output = output.decode("utf-8", errors="replace")
-        returncode = -1
         timed_out = True
 
-    status_map = parser(output)
+    test_returncode_path = Path(TEST_RETURNCODE_PATH)
+    returncode = (
+        int(test_returncode_path.read_text(encoding="utf-8").strip())
+        if test_returncode_path.is_file()
+        else completed_returncode
+    )
+    log_valid = (
+        not timed_out
+        and not any(marker in output for marker in BAD_OUTPUT_MARKERS)
+        and START_TEST_OUTPUT in output
+        and END_TEST_OUTPUT in output
+    )
+    test_output = (
+        output.split(START_TEST_OUTPUT, 1)[1].split(END_TEST_OUTPUT, 1)[0]
+        if log_valid
+        else ""
+    )
+    status_map = parser(test_output)
     fail_to_pass = _grade(
         contract["fail_to_pass"],
         status_map,
@@ -288,18 +320,19 @@ def main() -> int:
     f2p = fail_to_pass["score"]
     p2p = pass_to_pass["score"]
     if f2p == 1 and p2p == 1:
-        resolution_status = "FULL"
+        resolution_status = "RESOLVED_FULL"
     elif 0 < f2p < 1 and p2p == 1:
-        resolution_status = "PARTIAL"
+        resolution_status = "RESOLVED_PARTIAL"
     else:
-        resolution_status = "NO"
+        resolution_status = "RESOLVED_NO"
     passed = (
-        not timed_out
-        and resolution_status == "FULL"
+        log_valid
+        and resolution_status == "RESOLVED_FULL"
     )
     result = {
         "tests_passed": passed,
         "resolution_status": resolution_status,
+        "log_valid": log_valid,
         "timed_out": timed_out,
         "returncode": returncode,
         "command": command,

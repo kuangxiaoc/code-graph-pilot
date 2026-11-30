@@ -108,6 +108,22 @@ DJANGO_LOCALE_COMMANDS = [
     "export LANGUAGE=en_US:en",
     "export LC_ALL=en_US.UTF-8",
 ]
+INSTALL_COMMANDS = {
+    "astropy/astropy": "python -m pip install -e .[test] --verbose",
+    "django/django": "python -m pip install -e .",
+    "matplotlib/matplotlib": "python -m pip install -e .",
+    "mwaskom/seaborn": "python -m pip install -e .[dev]",
+    "pallets/flask": "python -m pip install -e .",
+    "psf/requests": "python -m pip install .",
+    "pydata/xarray": "python -m pip install -e .",
+    "pylint-dev/pylint": "python -m pip install -e .",
+    "pytest-dev/pytest": "python -m pip install -e .",
+    "scikit-learn/scikit-learn": (
+        "python -m pip install -v --no-use-pep517 --no-build-isolation -e ."
+    ),
+    "sphinx-doc/sphinx": "python -m pip install -e .[test]",
+    "sympy/sympy": "python -m pip install -e .",
+}
 NON_TEST_EXTS = [
     ".json",
     ".png",
@@ -212,7 +228,7 @@ def _test_contract(row: dict[str, str]) -> dict[str, Any]:
     key = (row["repo"], row["version"])
     if key not in TEST_COMMANDS or row["repo"] not in TEST_PARSERS:
         raise ValueError(f"missing SWE-bench test contract: {key}")
-    setup_commands = (
+    eval_commands = (
         DJANGO_LOCALE_COMMANDS
         if row["repo"] == "django/django"
         and row["version"] in {"3.0", "3.2"}
@@ -227,7 +243,8 @@ def _test_contract(row: dict[str, str]) -> dict[str, Any]:
         "swebench_wheel_sha256": SWE_BENCH_WHEEL_SHA256,
         "test_command": TEST_COMMANDS[key],
         "test_directives": _test_directives(row),
-        "setup_commands": setup_commands,
+        "eval_commands": eval_commands,
+        "install_command": INSTALL_COMMANDS[row["repo"]],
         "log_parser": TEST_PARSERS[row["repo"]],
         "fail_to_pass": json.loads(row["FAIL_TO_PASS"]),
         "pass_to_pass": json.loads(row["PASS_TO_PASS"]),
@@ -590,6 +607,8 @@ def prepare(
                     ),
                     "test_command": test_contract["test_command"],
                     "test_directives": test_contract["test_directives"],
+                    "eval_commands": test_contract["eval_commands"],
+                    "install_command": test_contract["install_command"],
                     "log_parser": test_contract["log_parser"],
                 },
                 "fail_to_pass": fail_to_pass,
