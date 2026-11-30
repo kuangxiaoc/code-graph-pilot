@@ -87,6 +87,10 @@ def parse_django(log: str) -> dict[str, str]:
             previous = line.split(" ... ")[0]
         for suffix in (" ... ok", " ... OK", " ...  OK"):
             if line.endswith(suffix):
+                if line.strip().startswith(
+                    "Applying sites.0002_alter_domain_unique...test_no_migrations"
+                ):
+                    line = line.split("...", 1)[-1].strip()
                 result[line.rsplit(suffix, 1)[0]] = PASSED
                 break
         if " ... skipped" in line:
@@ -101,6 +105,20 @@ def parse_django(log: str) -> dict[str, str]:
             result[line.split()[1].strip()] = ERROR
         if line.lstrip().startswith("ok") and previous is not None:
             result[previous] = PASSED
+    patterns = [
+        (
+            r"^(.*?)\s\.\.\.\sTesting\ against\ Django\ installed\ in "
+            r"((?s:.*?))\ silenced\)\.\nok$"
+        ),
+        r"^(.*?)\s\.\.\.\sInternal\ Server\ Error:\ \/(.*)\/\nok$",
+        (
+            r"^(.*?)\s\.\.\.\sSystem check identified no issues "
+            r"\(0 silenced\)\nok$"
+        ),
+    ]
+    for pattern in patterns:
+        for match in re.finditer(pattern, log, re.MULTILINE):
+            result[match.group(1)] = PASSED
     return result
 
 
@@ -165,6 +183,23 @@ def _resolve_case(case: str, status_map: dict[str, str]) -> str | None:
     return None
 
 
+def _test_passed(case: str, status_map: dict[str, str]) -> bool:
+    key = _resolve_case(case, status_map)
+    return key is not None and status_map[key] in {PASSED, XFAIL}
+
+
+def _test_maintained(case: str, status_map: dict[str, str]) -> bool:
+    key = _resolve_case(case, status_map)
+    return _test_passed(case, status_map) or (
+        key is not None and status_map[key] == SKIPPED
+    )
+
+
+def _test_failed(case: str, status_map: dict[str, str]) -> bool:
+    key = _resolve_case(case, status_map)
+    return key is None or status_map[key] in {FAILED, ERROR, SKIPPED}
+
+
 def _grade(
     expected: list[str],
     status_map: dict[str, str],
@@ -173,21 +208,28 @@ def _grade(
 ) -> dict[str, Any]:
     success = []
     failure = []
-    passed_statuses = {PASSED, XFAIL, SKIPPED} if pass_to_pass else {PASSED, XFAIL}
     for test_id in expected:
-        key = _resolve_case(test_id, status_map)
-        if key is not None and status_map[key] in passed_statuses:
+        maintained = (
+            _test_maintained(test_id, status_map)
+            if pass_to_pass
+            else _test_passed(test_id, status_map)
+        )
+        if maintained:
             success.append(test_id)
-        else:
+        elif _test_failed(test_id, status_map):
             failure.append(test_id)
+    total = len(success) + len(failure)
     return {
-        "passed": not failure,
         "success": success,
         "failure": failure,
+        "skipped": [
+            test_id
+            for test_id in expected
+            if test_id not in success and test_id not in failure
+        ],
+        "score": len(success) / total if total else 1.0,
         "status": {
-            test_id: (
-                status_map.get(_resolve_case(test_id, status_map) or "")
-            )
+            test_id: status_map.get(_resolve_case(test_id, status_map) or "")
             for test_id in expected
         },
     }
@@ -243,13 +285,21 @@ def main() -> int:
         status_map,
         pass_to_pass=True,
     )
+    f2p = fail_to_pass["score"]
+    p2p = pass_to_pass["score"]
+    if f2p == 1 and p2p == 1:
+        resolution_status = "FULL"
+    elif 0 < f2p < 1 and p2p == 1:
+        resolution_status = "PARTIAL"
+    else:
+        resolution_status = "NO"
     passed = (
         not timed_out
-        and fail_to_pass["passed"]
-        and pass_to_pass["passed"]
+        and resolution_status == "FULL"
     )
     result = {
         "tests_passed": passed,
+        "resolution_status": resolution_status,
         "timed_out": timed_out,
         "returncode": returncode,
         "command": command,
