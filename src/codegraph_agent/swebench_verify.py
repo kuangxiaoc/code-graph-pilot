@@ -181,49 +181,22 @@ PARSERS = {
 }
 
 
-def _resolve_case(case: str, status_map: dict[str, str]) -> str | None:
-    if case in status_map:
-        return case
-    if case.count("[") > case.count("]"):
-        matches = [key for key in status_map if key.startswith(case)]
-        passing = {PASSED, XFAIL}
-        if matches and len({status_map[key] in passing for key in matches}) == 1:
-            return matches[0]
-    return None
-
-
 def _test_passed(case: str, status_map: dict[str, str]) -> bool:
-    key = _resolve_case(case, status_map)
-    return key is not None and status_map[key] in {PASSED, XFAIL}
-
-
-def _test_maintained(case: str, status_map: dict[str, str]) -> bool:
-    key = _resolve_case(case, status_map)
-    return _test_passed(case, status_map) or (
-        key is not None and status_map[key] == SKIPPED
-    )
+    return case in status_map and status_map[case] in {PASSED, XFAIL}
 
 
 def _test_failed(case: str, status_map: dict[str, str]) -> bool:
-    key = _resolve_case(case, status_map)
-    return key is None or status_map[key] in {FAILED, ERROR, SKIPPED}
+    return case not in status_map or status_map[case] in {FAILED, ERROR}
 
 
 def _grade(
     expected: list[str],
     status_map: dict[str, str],
-    *,
-    pass_to_pass: bool,
 ) -> dict[str, Any]:
     success = []
     failure = []
     for test_id in expected:
-        maintained = (
-            _test_maintained(test_id, status_map)
-            if pass_to_pass
-            else _test_passed(test_id, status_map)
-        )
-        if maintained:
+        if _test_passed(test_id, status_map):
             success.append(test_id)
         elif _test_failed(test_id, status_map):
             failure.append(test_id)
@@ -237,10 +210,7 @@ def _grade(
             if test_id not in success and test_id not in failure
         ],
         "score": len(success) / total if total else 1.0,
-        "status": {
-            test_id: status_map.get(_resolve_case(test_id, status_map) or "")
-            for test_id in expected
-        },
+        "status": {test_id: status_map.get(test_id) for test_id in expected},
     }
 
 
@@ -310,12 +280,10 @@ def main() -> int:
     fail_to_pass = _grade(
         contract["fail_to_pass"],
         status_map,
-        pass_to_pass=False,
     )
     pass_to_pass = _grade(
         contract["pass_to_pass"],
         status_map,
-        pass_to_pass=True,
     )
     f2p = fail_to_pass["score"]
     p2p = pass_to_pass["score"]
