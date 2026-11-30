@@ -6,6 +6,13 @@
 固定真实的 issue 集合比较同一图上的 `one_hop` 与 `ppr`。结果只用于内部回归和
 失败定位。
 
+Task 16 随后完成了 8 个任务、`bash_only`/`mcp_ppr` 两臂各 1 次的冻结真实 Agent
+试用。16 个预定 run 均保留：bash 通过 4/8，MCP PPR 通过 3/8；配对为 MCP 独赢
+1、bash 独赢 2、双方都过 2、双方都未过 3。PPR 的 8 个 run 中有 6 个实际调用了
+图工具，10 次调用全部走 MCP stdio、seed 全部为 `matched`，无图错误或 Secret
+泄漏。该结果不支持把 PPR 描述为优于 bash。完整证据见
+[`task16-agent-trial-results.md`](task16-agent-trial-results.md)。
+
 ## 外部 MCP 接入
 
 `codegraph-agent prepare-mcp` 从干净 Git checkout 生成：

@@ -250,6 +250,24 @@ test patch apply 和测试命令返回码均为 0，且没有遗留 Agent 或验
 criteria；这些缺口不能被事后补写为冻结证据。`$24` 是 24 × `$1` 的配置上限，
 供应商没有返回实际账单。少于 8 个任务的限制仍然有效。
 
+### Task 16: 八任务真实 Agent 配对试用
+
+Task 16 在任何模型运行前提交并推送了 8 个任务、两臂各 1 次、共 16 个 run 的冻结
+协议。16 个 run 均保留了结果记录；其中 14 个有完整独立验证，Sphinx 两臂因 Agent
+创建前的环境检查失败而没有验证执行记录。`bash_only` 通过 4/8，`mcp_ppr` 通过
+3/8。任务配对为 MCP 独赢 1、bash 独赢 2、双方都过 2、双方都未过 3。
+
+PPR 的 8 个 run 都启动了 MCP stdio server，其中 6 个实际调用了图工具；10 次图调用
+全部记录 `transport=mcp-stdio`，seed 全部为 `matched`，无带 `error_type` 的图
+错误。Sphinx 两臂都在镜像 clean-worktree 检查处失败，因此该配对不提供 Agent
+行为证据。其余 14 个 run 都生成了 patch，patch 和 test patch 均可应用；其中 7 个
+通过官方测试，7 个返回 1。
+
+完整逐 run 数据、token、步骤和安全检查见
+[`task16-agent-trial-results.md`](../knowledge/task16-agent-trial-results.md)。8 个
+任务仍是固定便利样本，只支持描述性配对结论，不支持统计显著性、SWE-bench 总体
+通过率或 PPR 效果声明。
+
 ## 安全不变量
 
 - Agent 容器使用 `--network none`；

@@ -61,6 +61,6 @@
 - [x] Task 13: 外部 MCP service manifest 与一条准备命令
 - [x] Task 14: 多源 seed、全量排名后文件聚合
 - [x] Task 15: 六条 issue 与五条真实 Agent 轨迹查询的固定离线消融
-- [ ] Task 16: 冻结并运行八个任务的 `bash_only`/`mcp_ppr` 配对试用
+- [x] Task 16: 冻结并运行八个任务的 `bash_only`/`mcp_ppr` 配对试用
 - [x] 外部 Agent 快速接入文档
 - [x] 将五条 raw trace 查询补入固定离线协议

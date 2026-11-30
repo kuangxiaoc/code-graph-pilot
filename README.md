@@ -56,6 +56,14 @@ PPR 为 `0.293`，PPR 较好 1、持平 2、较差 2。该集合有上游 gold-f
 结果只作内部回归。证据和边界见
 [`mcp-ppr-v1.md`](docs/knowledge/mcp-ppr-v1.md)。
 
+Task 16 又在模型运行前把真实 Agent 试用扩大到 8 个任务、`bash_only` /
+`mcp_ppr` 两臂各 1 次，共 16 个固定 run。最终为 bash 通过 4/8、MCP PPR 通过
+3/8；配对结果为 MCP 独赢 1、bash 独赢 2、双方都过 2、双方都未过 3。10 次实际
+图调用全部走 MCP stdio，seed 全部为 `matched`，无图调用错误、无 Secret 泄漏。
+Sphinx 两臂均在镜像 clean-worktree 检查处失败，不能把该配对用于 Agent 行为归因；
+另外 7 次失败都是 patch 可应用但官方测试返回 1。完整矩阵和限制见
+[`task16-agent-trial-results.md`](docs/knowledge/task16-agent-trial-results.md)。
+
 本机归档内容用于历史追溯和按需迁移，不是当前活动代码，也不是仓库交付内容。
 
 ## 通过 MCP 接入外部 Coding Agent
