@@ -477,6 +477,9 @@ def prepare(
     source_root: Path,
     archive_root: Path,
 ) -> dict[str, Any]:
+    output = output.resolve()
+    source_root = source_root.resolve()
+    archive_root = archive_root.resolve()
     runtime_revision = _git_revision()
     dirty = subprocess.run(
         ["git", "status", "--porcelain", "--untracked-files=no"],
