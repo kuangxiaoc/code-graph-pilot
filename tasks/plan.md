@@ -483,6 +483,84 @@ commit、输入文件 hash、节点/边数量和 snapshot hash 写入版本化�
 - [x] 报告分母固定为 24，没有因结果不利替换或删除 run。
 - [ ] 用户审阅结果后才决定扩展任务集或进入论文实验。
 
+### Phase 5: MCP PPR v1 交付
+
+B4 之后，项目目标收束为一个可通过 MCP 被其他 Coding Agent 接入的 PPR 代码检索
+系统，并配套固定输入的离线消融和一次真实 Agent 试用。B4 继续作为历史实验保留，
+不再作为当前实现的阻塞门。
+
+## Task 13: 提供外部 MCP 服务包
+
+**Description:** 增加独立 MCP service manifest 和一条准备命令，从一个经过校验的
+Git checkout 生成 snapshot、service manifest、MCP client 配置与准备结果。
+
+**Acceptance criteria:**
+
+- [x] service manifest 不要求镜像、issue、test patch 或模型凭据；
+- [x] 构建前校验 Git 根目录、完整 HEAD、干净工作树和输出目录边界；
+- [x] snapshot 同时绑定 repo URL、base commit、canonical hash 和文件 SHA-256；
+- [x] Git HEAD、snapshot、repo URL、method 或预算不匹配时拒绝启动；
+- [x] server 仍兼容原有 Gate A/B 完整 manifest。
+
+**Verification:**
+
+- [x] 在临时 clean Git checkout 上执行 `prepare-mcp`。
+- [x] `validate-mcp` 完成 stdio initialize、`tools/list` 和 schema 校验。
+
+## Task 14: 改善 seed 与预算前文件聚合
+
+**Description:** 在不改变图节点和边种类的前提下，从节点元数据、源码 span、
+文件/行号、测试名、异常名和查询词面证据形成多源 seed；PPR 全量排名后再做
+span 去重、文件聚合并执行输出预算。
+
+**Acceptance criteria:**
+
+- [x] 精确标识符、文件路径、traceback 行号、测试名和异常名均可参与 seed；
+- [x] 词面证据使用快照内源码并校验文件 SHA-256；
+- [x] seed 分数是相对融合分数，不声明为校准概率；
+- [x] ranker 不再在文件聚合前截断到 `max_nodes`；
+- [x] 同一 span 去重，容器节点让其子节点，最多选择 4 个文件；
+- [x] one-hop 与 PPR 使用同一 seed、预算、聚合和 renderer。
+
+**Verification:**
+
+- [x] 现有检索、方法、CLI 和 manifest 聚焦测试通过。
+- [x] xarray 的 `no_seed` trace 查询在当前 seed 实现下返回 `matched`。
+
+## Task 15: 固定真实离线消融
+
+**Description:** 固定六个 Gate B pilot issue，使用相同 snapshot、budget 和 renderer
+比较 one-hop 与 PPR 的文件级检索质量；不调用 LLM 或 MCP。
+
+**Acceptance criteria:**
+
+- [x] 六条 issue 查询全部保留，不按结果筛选；
+- [x] 输出包含协议、manifest、选择记录、代码文件和 snapshot hash；
+- [x] 指标包含 File Recall、Precision、F1、MRR、bytes 和 estimated tokens；
+- [x] 明确标注上游 gold-file 预筛偏差，不作总体效果或显著性声明；
+- [x] 原始文本缺失的五条 trace 查询列入延期项，不根据 hash 猜测。
+
+**Verification:**
+
+- [x] 单条 Python 命令完成 6-query / 12-run 离线消融。
+- [x] 连续运行输出逐字节一致。
+
+## Task 16: 真实 Agent MCP 试用
+
+**Description:** 在离线检索证据完成后，再运行 `bash_only` 与 `mcp_ppr` 的固定任务
+配对试用，记录工具采用、seed 状态、独立验证、步骤、token 和失败阶段。
+
+**Acceptance criteria:**
+
+- [ ] 在任何模型运行前冻结 8 个任务、每臂每任务 1 次、总预算和停止规则；
+- [ ] `bash_only` 不启动 MCP，`mcp_ppr` 的每次图调用均记录 `mcp-stdio`；
+- [ ] 所有预注册 run 保留在分母，不因结果不利替换；
+- [ ] 报告同时展示有利、持平、不利、未调用和失败案例。
+
+**Dependencies:** Task 13-15
+
+**Estimated scope:** L
+
 ## Risks and Mitigations
 
 | Risk | Impact | Mitigation |
@@ -508,7 +586,5 @@ commit、输入文件 hash、节点/边数量和 snapshot hash 写入版本化�
 
 ## Immediate Next Action
 
-在 Checkpoint B4 人工审阅
-[`gate-b-results.md`](../docs/knowledge/gate-b-results.md)，决定扩大任务集、调整
-空 patch/预算问题、或停止 PPR 路线。任何扩大实验都必须在运行前冻结新样本、
-`bash_only` 边界、重复次数、预算和量化 kill criteria。
+完成外部 MCP 接入文档，运行离线消融并审查新 seed/聚合结果；通过后再冻结 8 个
+任务的真实 Agent 试用。任何真实模型运行都不得使用事后筛选的任务集。

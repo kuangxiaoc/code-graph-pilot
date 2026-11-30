@@ -1,7 +1,8 @@
-from worse.hub import hub
-from worse.target import fix_me
+from worse.noise_a import helper_a, noise_a
+from worse.noise_b import helper_b, noise_b
+from worse.noise_c import helper_c, noise_c
+from worse.noise_d import helper_d, noise_d
 
 
 def entry() -> str:
-    fix_me()
-    return hub()
+    return "fixed"

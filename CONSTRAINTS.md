@@ -32,6 +32,13 @@ Gate A 已由 `docs/specs/SPEC-coding-agent-gate-a.md` 的 A1-A7 验收。当前
 `docs/knowledge/gate-b-results.md`。该执行没有 `bash_only` 对照，选择脚本和量化
 kill criteria 也未满足冻结要求，因此不关闭完整 B4，也不能形成 H2 或显著性结论。
 
+2026-11-30 起，当前交付主线是 MCP PPR v1：
+
+- 外部 Agent 能通过独立 stdio MCP server 使用 `codegraph_context`；
+- 同图、同 seed、同预算的固定真实离线消融可一条命令重放；
+- 小规模 Agent 试用必须保留任务采用、`no_seed`、失败和独立验证证据；
+- 预筛过 gold-file 的六任务只作内部回归集，不得用于总体效果或显著性声明。
+
 ## Security invariants
 
 - Agent 容器不得读取宿主机凭据、项目 `.env`、Docker socket 或 SSH key；

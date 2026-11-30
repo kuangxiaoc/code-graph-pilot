@@ -48,9 +48,9 @@ CASES = (
     RetrievalCase(
         id="ppr_worse",
         fixture="ppr_worse",
-        issue="`entry` calls the wrong branch before returning.",
-        gold_symbols=frozenset({"worse.target:fix_me"}),
-        gold_files=frozenset({"worse/target.py"}),
+        issue="`entry` returns the wrong value.",
+        gold_symbols=frozenset({"worse.root:entry"}),
+        gold_files=frozenset({"worse/root.py"}),
         expected_relation="ppr_worse",
     ),
 )

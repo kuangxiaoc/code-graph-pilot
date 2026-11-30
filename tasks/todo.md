@@ -55,3 +55,12 @@
 - [x] 所有预注册 run 都在主表中
 - [x] 报告不事后筛选分母
 - [ ] 用户审阅后再决定扩大实验或停止 PPR 路线
+
+## Phase 5: MCP PPR v1
+
+- [x] Task 13: 外部 MCP service manifest 与一条准备命令
+- [x] Task 14: 多源 seed、全量排名后文件聚合
+- [x] Task 15: 六个真实 issue 的固定离线消融
+- [ ] Task 16: 冻结并运行八个任务的 `bash_only`/`mcp_ppr` 配对试用
+- [x] 外部 Agent 快速接入文档
+- [ ] 将五条 raw trace 查询补入固定离线协议

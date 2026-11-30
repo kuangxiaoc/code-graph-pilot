@@ -49,7 +49,59 @@ xarray 的 PPR 调用返回 `no_seed`，不能把该结果归因给 PPR 检索�
 统计显著性或效果声明。完整矩阵和限制见
 [`mcp-agent-trial-results.md`](docs/knowledge/mcp-agent-trial-results.md)。
 
+MCP PPR v1 随后增加了独立服务包、多源 seed 和预算前文件聚合。六个真实 pilot
+issue 的固定离线消融中，`one_hop` 与 `ppr` 均返回 gold file，PPR 的 File F1 为
+`0.689`、`one_hop` 为 `0.544`；PPR 的 MRR 为 `0.792`、`one_hop` 为 `0.917`。
+该六任务集合有上游 gold-file 预筛偏差，结果只作内部回归。证据和边界见
+[`mcp-ppr-v1.md`](docs/knowledge/mcp-ppr-v1.md)。
+
 本机归档内容用于历史追溯和按需迁移，不是当前活动代码，也不是仓库交付内容。
+
+## 通过 MCP 接入外部 Coding Agent
+
+外部 Coding Agent 不需要图数据库或模型 API key。准备机器必须具备 Git、Python
+3.12 和本项目环境，并持有目标仓库一个干净、已提交的 checkout。
+
+```bash
+uv sync
+uv run codegraph-agent prepare-mcp \
+  --repo-root /absolute/path/to/clean-checkout \
+  --repo-url https://github.com/example/project.git \
+  --commit <40-character-commit> \
+  --method ppr \
+  --output-dir /absolute/path/to/codegraph-service
+```
+
+命令会在输出目录生成：
+
+- `snapshot.json`：与仓库、commit、源码 hash 绑定的只读图快照；
+- `service.yaml`：独立 MCP 服务配置；
+- `mcp-config.json`：可直接交给支持 stdio MCP 的 Coding Agent；
+- `prepare-result.json`：文件、节点、边、残差和全部 hash。
+
+先做单服务预检：
+
+```bash
+uv run codegraph-agent validate-mcp \
+  --manifest /absolute/path/to/codegraph-service/service.yaml
+```
+
+预检完成 MCP initialize、`tools/list` 和 schema 校验，不启动 Docker、不读取模型
+key、不执行目标仓库代码。把 `mcp-config.json` 复制到 Agent 配置即可；配置中的
+可执行文件和 manifest 都是绝对路径。
+
+服务只暴露一个工具：
+
+```text
+codegraph_context(query: string)
+```
+
+检索方法、快照、源码根目录和输出预算由 `service.yaml` 固定。`no_seed` 是正常
+检索结果，不是 MCP 故障。MCP server 在宿主机运行，Agent 容器仍应保持禁网且不挂载
+模型密钥、SSH key、项目 `.env` 或 Docker socket。
+
+一个从零创建小仓库、生成服务并完成预检的示例见
+[`examples/mcp-service/README.md`](examples/mcp-service/README.md)。
 
 ## 仓库布局
 
@@ -62,6 +114,7 @@ docs/specs/SPEC-coding-agent-*    当前实施规格
 docs/specs/SPEC-gate-b-*          Gate B 协议
 src/codegraph_agent/agent.py       工具路由 Agent
 src/codegraph_agent/graph_gateway.py 宿主机图工具网关
+src/codegraph_agent/mcp_service.py   外部 MCP 服务包与校验
 src/codegraph_agent/mcp_server.py   MCP stdio 图检索服务
 src/codegraph_agent/mcp_client.py   Coding Agent MCP 客户端适配
 AGENTS.md                         开发规则

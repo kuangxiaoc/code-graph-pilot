@@ -90,6 +90,16 @@ MCP runtime 固定为 `mcp==2.3.0`。该版本的 `MCPServer` 不会自动把
 真实 Agent 试用比较必要的系统条件，并把 MCP 调用次数、成功率和工具采用情况
 写入轨迹。这样不会把传输成本或工具可用性混入检索算法结论。
 
+### 6. 外部接入使用独立服务 manifest
+
+`codegraph-agent prepare-mcp` 从干净 Git checkout 生成独立服务包。服务配置只
+包含 repo URL、base commit、检索方法、源码根目录、snapshot 和输出预算，不要求
+Agent 镜像、issue、测试命令或模型凭据。生成后的 `mcp-config.json` 使用绝对路径
+启动 `codegraph-mcp`。
+
+`codegraph-agent validate-mcp` 对单个服务执行 stdio initialize、`tools/list` 和
+schema 校验。它不执行目标仓库代码，也不读取模型或图数据库凭据。
+
 ## Consequences
 
 - 项目具备可被其他 MCP Coding Agent 独立接入的检索服务；

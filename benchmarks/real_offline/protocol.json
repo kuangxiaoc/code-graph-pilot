@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "benchmark": "real_offline_retrieval_ablation",
+  "status": "frozen_exploratory",
+  "source_manifest": "examples/gate-b/pilot/manifest.yaml",
+  "source_selection": "examples/gate-b/pilot/source.json",
+  "deferred_trace_source": "benchmarks/results/mcp_agent_trial.json",
+  "selection_rule": [
+    "Use every task retained in the frozen Gate B pilot; do not filter by either retrieval result.",
+    "Use the complete checked-in issue file with CRLF and CR normalized to LF.",
+    "Use the official gold files already recorded in the frozen pilot source manifest.",
+    "Run all queries with the same snapshot, budget, seed extraction, and renderer.",
+    "Retain no_seed and empty results in the denominator."
+  ],
+  "methods": [
+    "one_hop",
+    "ppr"
+  ],
+  "budget": {
+    "max_nodes": 12,
+    "max_lines": 240,
+    "max_bytes": 24000
+  },
+  "ppr": {
+    "alpha": 0.85,
+    "max_iter": 100,
+    "tol": 1e-08,
+    "edge_weights": {
+      "CALLS": 1.0,
+      "INHERITS": 0.8,
+      "BELONGS_TO": 0.6,
+      "IMPORTS": 0.3,
+      "DEFINED_IN": 0.1
+    }
+  },
+  "tasks": [
+    {
+      "id": "mwaskom__seaborn-3069",
+      "repo_url": "https://github.com/mwaskom/seaborn.git",
+      "base_commit": "54cab15bdacfaa05a88fbc5502a5b322d99f148e",
+      "manifest": "examples/gate-b/pilot/mwaskom__seaborn-3069/manifest-ppr-r1.yaml",
+      "gold_files": [
+        "seaborn/_core/plot.py"
+      ]
+    },
+    {
+      "id": "psf__requests-2931",
+      "repo_url": "https://github.com/psf/requests.git",
+      "base_commit": "5f7a3a74aab1625c2bb65f643197ee885e3da576",
+      "manifest": "examples/gate-b/pilot/psf__requests-2931/manifest-ppr-r1.yaml",
+      "gold_files": [
+        "requests/models.py"
+      ]
+    },
+    {
+      "id": "pytest-dev__pytest-7324",
+      "repo_url": "https://github.com/pytest-dev/pytest.git",
+      "base_commit": "19ad5889353c7f5f2b65cc2acd346b7a9e95dfcd",
+      "manifest": "examples/gate-b/pilot/pytest-dev__pytest-7324/manifest-ppr-r1.yaml",
+      "gold_files": [
+        "src/_pytest/mark/expression.py"
+      ]
+    },
+    {
+      "id": "astropy__astropy-7166",
+      "repo_url": "https://github.com/astropy/astropy.git",
+      "base_commit": "26d147868f8a891a6009a25cd6a8576d2e1bd747",
+      "manifest": "examples/gate-b/pilot/astropy__astropy-7166/manifest-ppr-r1.yaml",
+      "gold_files": [
+        "astropy/utils/misc.py"
+      ]
+    },
+    {
+      "id": "pydata__xarray-6461",
+      "repo_url": "https://github.com/pydata/xarray.git",
+      "base_commit": "851dadeb0338403e5021c3fbe80cbc9127ee672d",
+      "manifest": "examples/gate-b/pilot/pydata__xarray-6461/manifest-ppr-r1.yaml",
+      "gold_files": [
+        "xarray/core/computation.py"
+      ]
+    },
+    {
+      "id": "scikit-learn__scikit-learn-14141",
+      "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+      "base_commit": "3d997697fdd166eff428ea9fd35734b6a8ba113e",
+      "manifest": "examples/gate-b/pilot/scikit-learn__scikit-learn-14141/manifest-ppr-r1.yaml",
+      "gold_files": [
+        "sklearn/utils/_show_versions.py"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "id": "issue:mwaskom__seaborn-3069",
+      "tier": "issue",
+      "task_id": "mwaskom__seaborn-3069",
+      "source": {
+        "kind": "file",
+        "path": "examples/gate-b/pilot/mwaskom__seaborn-3069/issue.md"
+      },
+      "query_sha256": "b4a740a9732a5a98844ec9a5f6e4b95f660b9baa33f7b696a478f428bf3dd2b4"
+    },
+    {
+      "id": "issue:psf__requests-2931",
+      "tier": "issue",
+      "task_id": "psf__requests-2931",
+      "source": {
+        "kind": "file",
+        "path": "examples/gate-b/pilot/psf__requests-2931/issue.md"
+      },
+      "query_sha256": "c36c337f6c5d918e8d193684510213e2eaed8633e575b819757674cca0d980fd"
+    },
+    {
+      "id": "issue:pytest-dev__pytest-7324",
+      "tier": "issue",
+      "task_id": "pytest-dev__pytest-7324",
+      "source": {
+        "kind": "file",
+        "path": "examples/gate-b/pilot/pytest-dev__pytest-7324/issue.md"
+      },
+      "query_sha256": "cff01da91865168d70e84e97b1032e234a53094cd23fd48f3cc29e9fb86ac233"
+    },
+    {
+      "id": "issue:astropy__astropy-7166",
+      "tier": "issue",
+      "task_id": "astropy__astropy-7166",
+      "source": {
+        "kind": "file",
+        "path": "examples/gate-b/pilot/astropy__astropy-7166/issue.md"
+      },
+      "query_sha256": "70c79d6da0284ce81f9e951dbab5c77d94bf8a27cd156f54169b424d75d11e43"
+    },
+    {
+      "id": "issue:pydata__xarray-6461",
+      "tier": "issue",
+      "task_id": "pydata__xarray-6461",
+      "source": {
+        "kind": "file",
+        "path": "examples/gate-b/pilot/pydata__xarray-6461/issue.md"
+      },
+      "query_sha256": "7a2557fe446aeacf08dc7dbe29873fd78239897fd5a2f00c574b547b107de726"
+    },
+    {
+      "id": "issue:scikit-learn__scikit-learn-14141",
+      "tier": "issue",
+      "task_id": "scikit-learn__scikit-learn-14141",
+      "source": {
+        "kind": "file",
+        "path": "examples/gate-b/pilot/scikit-learn__scikit-learn-14141/issue.md"
+      },
+      "query_sha256": "d7ebed2ea76e894ada60802cd35b6b85be16898861489cad218a9c8c706a1d60"
+    }
+  ],
+  "deferred_queries": {
+    "tier": "trace",
+    "status": "raw_query_text_unavailable",
+    "reason": "The committed trial artifact retains only argument hashes. Raw traces remain outside the repository and must be restored before these queries can be added without guessing.",
+    "events": [
+      {
+        "task_id": "pydata__xarray-6461",
+        "argument_sha256": "ed9de97069321c96244d46cabc4474d60536eacc0a06e8efba2a0be308dee85e",
+        "argument_bytes": 54
+      },
+      {
+        "task_id": "psf__requests-2931",
+        "argument_sha256": "1339e66b7659db0621f0fbd1e73f4907f2aa33dfbbcb37774bec6d6268ab933e",
+        "argument_bytes": 16
+      },
+      {
+        "task_id": "pytest-dev__pytest-7324",
+        "argument_sha256": "8223db7ecd5057141b7489f8ddb514bf9caee2fd562487a1a3eed2ca25c31e9f",
+        "argument_bytes": 49
+      },
+      {
+        "task_id": "astropy__astropy-7166",
+        "argument_sha256": "c86e8c67a05a6fdb18cb199fe9cd7b77b26cc1b7568e9a6210861aad9fcd13a6",
+        "argument_bytes": 46
+      },
+      {
+        "task_id": "scikit-learn__scikit-learn-14141",
+        "argument_sha256": "6e619c133f16a1db6739662707f7d4d978aaad6f26b00225d0c4e1e583f077a3",
+        "argument_bytes": 22
+      }
+    ]
+  },
+  "limitations": [
+    "The six pilot tasks were filtered before model runs to require gold-file coverage from both one_hop and ppr, so this is an internal regression set rather than an unbiased effect set.",
+    "The six-task issue tier cannot estimate SWE-bench performance or support statistical significance claims.",
+    "The five real Agent trace queries are deferred because only their argument hashes are committed; query text must not be guessed.",
+    "File-level labels come from the frozen pilot source manifest; this run does not introduce symbol or block labels."
+  ]
+}

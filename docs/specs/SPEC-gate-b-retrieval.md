@@ -101,8 +101,13 @@ mini-SWE-agent 原有限制。
 
 ### 种子
 
-只扫描 issue 的反引号代码、snake_case、CamelCase、点分名称和完整相对文件路径。
-候选按首次出现排序；同名节点全部保留。无匹配返回 `no_seed`，不做 fallback。
+种子证据合并以下来源：反引号代码、snake_case、CamelCase、点分名称、完整相对
+文件路径、traceback 文件行号、`path.py::test_name`、异常类型，以及快照内源码
+span 的词面匹配。源码 span 在使用前校验文件 SHA-256。
+
+各来源分数是相对融合分数，不是校准概率。精确标识符优先于文件、测试、异常和
+词面证据；同名节点全部保留。没有任何可信证据时返回 `no_seed`，不做无阈值
+fallback，也不静默切换方法。
 
 ### one-hop
 
@@ -132,6 +137,17 @@ CALLS=1.0, INHERITS=0.8, BELONGS_TO=0.6, IMPORTS=0.3, DEFINED_IN=0.1
 
 两种方法共用路径校验、文件 hash 校验、源码 span、行数/字节截断和 token 估算。
 只允许快照 `files` 中的相对 Python 路径，解析后必须位于绑定仓库根目录内。
+
+ranker 必须返回全量正分节点，不能先截断到 `max_nodes`。预算执行前依次完成：
+
+1. 删除 external 和不可渲染节点；
+2. 合并相同 span，容器节点让其子节点；
+3. 计算 `file_score = top1 + 0.25 * next_two`；
+4. 最多保留 4 个文件，且文件分数不得低于 top1 的 30%；
+5. 在文件之间轮转选择代码块。
+
+`max_nodes` 在聚合后表示最大代码块数。所有候选都因行数或字节预算未渲染时，
+`truncated=true`。
 
 ## 预注册终点
 

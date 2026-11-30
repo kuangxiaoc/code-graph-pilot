@@ -24,7 +24,7 @@
           "file_coverage": 0.0,
           "file_precision": 0.0,
           "output_bytes": 80,
-          "query_ms": 0.187,
+          "query_ms": 0.866,
           "returned_files": [
             "chain/a.py",
             "chain/b.py"
@@ -37,31 +37,29 @@
           "symbol_coverage": 0.0,
           "symbol_f1": 0.0,
           "symbol_precision": 0.0,
-          "truncated": false
+          "truncated": true
         },
         "ppr": {
-          "estimated_tokens": 40,
-          "file_coverage": 1.0,
-          "file_precision": 0.5,
-          "output_bytes": 159,
-          "query_ms": 0.7,
+          "estimated_tokens": 30,
+          "file_coverage": 0.5,
+          "file_precision": 0.333333,
+          "output_bytes": 120,
+          "query_ms": 1.193,
           "returned_files": [
             "chain/a.py",
             "chain/b.py",
-            "chain/c.py",
-            "chain/d.py"
+            "chain/c.py"
           ],
           "returned_symbols": [
             "chain.a:step_a",
             "chain.b:step_b",
-            "chain.c:step_c",
-            "chain.d:step_d"
+            "chain.c:step_c"
           ],
           "seed_status": "matched",
-          "symbol_coverage": 1.0,
-          "symbol_f1": 0.666667,
-          "symbol_precision": 0.5,
-          "truncated": false
+          "symbol_coverage": 0.5,
+          "symbol_f1": 0.4,
+          "symbol_precision": 0.333333,
+          "truncated": true
         }
       },
       "observed_relation": "ppr_better",
@@ -83,7 +81,7 @@
           "file_coverage": 1.0,
           "file_precision": 1.0,
           "output_bytes": 42,
-          "query_ms": 0.085,
+          "query_ms": 0.341,
           "returned_files": [
             "equal/isolated.py"
           ],
@@ -101,7 +99,7 @@
           "file_coverage": 1.0,
           "file_precision": 1.0,
           "output_bytes": 42,
-          "query_ms": 0.199,
+          "query_ms": 0.424,
           "returned_files": [
             "equal/isolated.py"
           ],
@@ -121,70 +119,62 @@
     {
       "expected_relation": "ppr_worse",
       "gold_files": [
-        "worse/target.py"
+        "worse/root.py"
       ],
       "gold_symbols": [
-        "worse.target:fix_me"
+        "worse.root:entry"
       ],
       "id": "ppr_worse",
-      "issue_sha256": "bac32ddff718bd2ffa5a477397718078b87921cbb0ae29a2df1b150356245bb2",
+      "issue_sha256": "5ca6e73afcd1fcd2b57262eda414585586311a0d70148c6000a82d3e2648e041",
       "methods": {
         "one_hop": {
-          "estimated_tokens": 55,
+          "estimated_tokens": 10,
           "file_coverage": 1.0,
-          "file_precision": 0.333333,
-          "output_bytes": 214,
-          "query_ms": 0.186,
+          "file_precision": 1.0,
+          "output_bytes": 38,
+          "query_ms": 0.731,
           "returned_files": [
-            "worse/hub.py",
-            "worse/root.py",
-            "worse/target.py"
+            "worse/root.py"
           ],
           "returned_symbols": [
-            "worse.hub:hub",
-            "worse.root:entry",
-            "worse.target:fix_me"
+            "worse.root:entry"
           ],
           "seed_status": "matched",
           "symbol_coverage": 1.0,
-          "symbol_f1": 0.5,
-          "symbol_precision": 0.333333,
+          "symbol_f1": 1.0,
+          "symbol_precision": 1.0,
           "truncated": false
         },
         "ppr": {
-          "estimated_tokens": 135,
+          "estimated_tokens": 70,
           "file_coverage": 1.0,
           "file_precision": 0.25,
-          "output_bytes": 510,
-          "query_ms": 1.232,
+          "output_bytes": 275,
+          "query_ms": 1.356,
           "returned_files": [
-            "worse/hub.py",
-            "worse/leaves.py",
-            "worse/root.py",
-            "worse/target.py"
+            "worse/noise_a.py",
+            "worse/noise_b.py",
+            "worse/noise_c.py",
+            "worse/root.py"
           ],
           "returned_symbols": [
-            "worse.hub:hub",
-            "worse.leaves:leaf_a",
-            "worse.leaves:leaf_b",
-            "worse.leaves:leaf_c",
-            "worse.leaves:leaf_d",
-            "worse.leaves:leaf_e",
-            "worse.leaves:leaf_f",
-            "worse.leaves:leaf_g",
-            "worse.leaves:leaf_h",
-            "worse.root:entry",
-            "worse.target:fix_me"
+            "worse.noise_a:helper_a",
+            "worse.noise_a:noise_a",
+            "worse.noise_b:helper_b",
+            "worse.noise_b:noise_b",
+            "worse.noise_c:helper_c",
+            "worse.noise_c:noise_c",
+            "worse.root:entry"
           ],
           "seed_status": "matched",
           "symbol_coverage": 1.0,
-          "symbol_f1": 0.166667,
-          "symbol_precision": 0.090909,
-          "truncated": false
+          "symbol_f1": 0.25,
+          "symbol_precision": 0.142857,
+          "truncated": true
         }
       },
       "observed_relation": "ppr_worse",
-      "snapshot_sha256": "e0707a88350d4350ede25604225eea65cf525c7a0306cd3131f7660d3e6d8966"
+      "snapshot_sha256": "535c64d16b63a46fd6644da9b0239e812238c3b45f70d292b118ab616bd031ba"
     }
   ]
 }

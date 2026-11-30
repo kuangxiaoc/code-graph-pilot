@@ -1,0 +1,492 @@
+{
+  "benchmark": "real_offline_retrieval_ablation",
+  "inputs": {
+    "code": {
+      "files_sha256": {
+        "benchmarks/real_offline_ablation.py": "65ddf4038e4668ee50d72c03f1a882feb6ddd0264f9419dae14cfbdb001c2a55",
+        "src/codegraph_agent/graph_index.py": "db14a7d1476aa10ef240653a4e5ea7edfd2fb6c6ca93bdf7eff29cd0ca3f3830",
+        "src/codegraph_agent/ppr.py": "348af76b478fe30f81e6ffb7ba7eb41f0d850dea9d238aec45ee1dc3d5d7de72",
+        "src/codegraph_agent/retrieval.py": "ae2d7bd1150d902f4e14e3493048307eb8ea98be4234a7458a7ef4b1344b0b9c"
+      },
+      "git_revision": "6086f5b314ebf016c6b5ae2db99b4e3a55b5dc77",
+      "worktree_dirty": true
+    },
+    "protocol_sha256": "3bca8f379a09dc8421c2d9f9d07be98bc5b7ba0acb5bd28a23158fa42bdcb132",
+    "retrieval_config_sha256": "9fb5a10e2472ce8a259246c69af6473bd3b5f8adb9ffda5b3d38265db7fcce9f",
+    "source_manifest_sha256": "01c753ca4ecbff9a5bad9eb6b29cfe7af356dae9e19527b3ed20b162dcbfbc73",
+    "source_selection_sha256": "054205bbf7793350743ba3bf7ad54837e1e9b1fef4b5fde17a6f4b8a695c90b5",
+    "trial_results_sha256": "e51f621fd0c96caa5d1f31bc44c35fdf6e2735b55fb615a32e0d680aa5385e8b"
+  },
+  "limitations": [
+    "The six pilot tasks were filtered before model runs to require gold-file coverage from both one_hop and ppr, so this is an internal regression set rather than an unbiased effect set.",
+    "The six-task issue tier cannot estimate SWE-bench performance or support statistical significance claims.",
+    "The five real Agent trace queries are deferred because only their argument hashes are committed; query text must not be guessed.",
+    "File-level labels come from the frozen pilot source manifest; this run does not introduce symbol or block labels."
+  ],
+  "queries": [
+    {
+      "base_commit": "54cab15bdacfaa05a88fbc5502a5b322d99f148e",
+      "gold_files": [
+        "seaborn/_core/plot.py"
+      ],
+      "query_id": "issue:mwaskom__seaborn-3069",
+      "query_sha256": "b4a740a9732a5a98844ec9a5f6e4b95f660b9baa33f7b696a478f428bf3dd2b4",
+      "repo_url": "https://github.com/mwaskom/seaborn.git",
+      "snapshot_content_sha256": "24399f541728eb2e2aa866755077a3fb0cdcacdf44a97f254e9517410faa9ef7",
+      "snapshot_file_sha256": "50109ddfcc04c190725e0c537154af1161c8532075ed2a48ecfe097aa81b5732",
+      "task_id": "mwaskom__seaborn-3069",
+      "tier": "issue",
+      "unretrievable_gold_files": []
+    },
+    {
+      "base_commit": "5f7a3a74aab1625c2bb65f643197ee885e3da576",
+      "gold_files": [
+        "requests/models.py"
+      ],
+      "query_id": "issue:psf__requests-2931",
+      "query_sha256": "c36c337f6c5d918e8d193684510213e2eaed8633e575b819757674cca0d980fd",
+      "repo_url": "https://github.com/psf/requests.git",
+      "snapshot_content_sha256": "12af30485562f2c50faed0efdd2982518717411b5d30a328a4a0f0c99cd071f5",
+      "snapshot_file_sha256": "8dc866b96e9a806fca65d67cbf417327b2e96d9c3566eca18d41b34a9ca9fbf4",
+      "task_id": "psf__requests-2931",
+      "tier": "issue",
+      "unretrievable_gold_files": []
+    },
+    {
+      "base_commit": "19ad5889353c7f5f2b65cc2acd346b7a9e95dfcd",
+      "gold_files": [
+        "src/_pytest/mark/expression.py"
+      ],
+      "query_id": "issue:pytest-dev__pytest-7324",
+      "query_sha256": "cff01da91865168d70e84e97b1032e234a53094cd23fd48f3cc29e9fb86ac233",
+      "repo_url": "https://github.com/pytest-dev/pytest.git",
+      "snapshot_content_sha256": "677ffcf94157d17a9f8f84ea0d36f22a2f7da8e61460ec0dbf7294e94de0a7c3",
+      "snapshot_file_sha256": "2e019e471e4984c7262640776390736af8b5c232e4cf45b831d6c7f4b6ecb081",
+      "task_id": "pytest-dev__pytest-7324",
+      "tier": "issue",
+      "unretrievable_gold_files": []
+    },
+    {
+      "base_commit": "26d147868f8a891a6009a25cd6a8576d2e1bd747",
+      "gold_files": [
+        "astropy/utils/misc.py"
+      ],
+      "query_id": "issue:astropy__astropy-7166",
+      "query_sha256": "70c79d6da0284ce81f9e951dbab5c77d94bf8a27cd156f54169b424d75d11e43",
+      "repo_url": "https://github.com/astropy/astropy.git",
+      "snapshot_content_sha256": "44b7d63c89bf7390ed2c5621c4481b9988cf78d495cc4b215f03e035a85505bf",
+      "snapshot_file_sha256": "78d483ea43703c061d1db089f6da549da6f3c20ec48c43cb10c50d2a83db4310",
+      "task_id": "astropy__astropy-7166",
+      "tier": "issue",
+      "unretrievable_gold_files": []
+    },
+    {
+      "base_commit": "851dadeb0338403e5021c3fbe80cbc9127ee672d",
+      "gold_files": [
+        "xarray/core/computation.py"
+      ],
+      "query_id": "issue:pydata__xarray-6461",
+      "query_sha256": "7a2557fe446aeacf08dc7dbe29873fd78239897fd5a2f00c574b547b107de726",
+      "repo_url": "https://github.com/pydata/xarray.git",
+      "snapshot_content_sha256": "24034fe7deb5766b34b5f89138b054b6ca2ebceb0e9228957178f83bf4665924",
+      "snapshot_file_sha256": "c65e5725f94b296eee650ab49d42f68109bb88f875ee4326542975264dc28279",
+      "task_id": "pydata__xarray-6461",
+      "tier": "issue",
+      "unretrievable_gold_files": []
+    },
+    {
+      "base_commit": "3d997697fdd166eff428ea9fd35734b6a8ba113e",
+      "gold_files": [
+        "sklearn/utils/_show_versions.py"
+      ],
+      "query_id": "issue:scikit-learn__scikit-learn-14141",
+      "query_sha256": "d7ebed2ea76e894ada60802cd35b6b85be16898861489cad218a9c8c706a1d60",
+      "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+      "snapshot_content_sha256": "285264971c22e53cea8ba29d4503b13c962a54f3b802741b875fb72e97f43602",
+      "snapshot_file_sha256": "14b8db91cf494bc96b5b78e3c10e5512cd77ffc57967fbeaaa3ee074bb37aacf",
+      "task_id": "scikit-learn__scikit-learn-14141",
+      "tier": "issue",
+      "unretrievable_gold_files": []
+    }
+  ],
+  "results": [
+    {
+      "context_bytes": 6190,
+      "context_sha256": "bf48574d6c19cc3424b069b7b8d76e99b49bdab51c5cde47190b15e1ca54d078",
+      "estimated_tokens": 1552,
+      "file_f1": 0.4,
+      "file_mrr": 1.0,
+      "file_precision": 0.25,
+      "file_recall": 1.0,
+      "method": "one_hop",
+      "query_id": "issue:mwaskom__seaborn-3069",
+      "returned_files": [
+        "seaborn/_core/plot.py",
+        "seaborn/_core/properties.py",
+        "seaborn/_core/scales.py",
+        "tests/_core/test_properties.py"
+      ],
+      "returned_symbols": [
+        "seaborn._core.plot:Plotter._finalize_figure",
+        "seaborn._core.properties:Color.infer_scale",
+        "seaborn._core.scales:Nominal._get_formatter",
+        "tests._core.test_properties:IntervalBase.test_bad_scale_values_categorical_data",
+        "seaborn._core.plot:Plot._plot",
+        "seaborn._core.properties:Fill.default_scale",
+        "seaborn._core.scales:Nominal._get_locators",
+        "tests._core.test_properties:IntervalBase.test_mapped_interval_categorical",
+        "seaborn._core.plot:Plotter.__init__",
+        "seaborn._core.properties:Fill.infer_scale",
+        "seaborn._core.scales:Nominal._setup.convert_units",
+        "tests._core.test_properties:ObjectPropertyBase.test_bad_scale_values"
+      ],
+      "seed_status": "matched",
+      "tier": "issue",
+      "truncated": true
+    },
+    {
+      "context_bytes": 9482,
+      "context_sha256": "02e37f3e3cc0b8b94404bdca509b7a384d32cb7b0848c640edbe395bc2304b74",
+      "estimated_tokens": 2372,
+      "file_f1": 0.666667,
+      "file_mrr": 1.0,
+      "file_precision": 0.5,
+      "file_recall": 1.0,
+      "method": "ppr",
+      "query_id": "issue:mwaskom__seaborn-3069",
+      "returned_files": [
+        "seaborn/_core/plot.py",
+        "seaborn/axisgrid.py"
+      ],
+      "returned_symbols": [
+        "seaborn._core.plot:Plotter._finalize_figure",
+        "seaborn.axisgrid:_BaseGrid.figure",
+        "seaborn._core.plot:Plot._plot",
+        "seaborn.axisgrid:PairGrid.__init__",
+        "seaborn._core.plot:Plotter._setup_scales"
+      ],
+      "seed_status": "matched",
+      "tier": "issue",
+      "truncated": true
+    },
+    {
+      "context_bytes": 9245,
+      "context_sha256": "2870ac454eccc83e70912b8d920c8c4c3cfbc583288a2a32d47c59b59d23e460",
+      "estimated_tokens": 2314,
+      "file_f1": 0.4,
+      "file_mrr": 1.0,
+      "file_precision": 0.25,
+      "file_recall": 1.0,
+      "method": "one_hop",
+      "query_id": "issue:psf__requests-2931",
+      "returned_files": [
+        "requests/models.py",
+        "requests/sessions.py",
+        "requests/utils.py",
+        "test_requests.py"
+      ],
+      "returned_symbols": [
+        "requests.models:PreparedRequest.prepare_headers",
+        "requests.sessions:SessionRedirectMixin.resolve_redirects",
+        "requests.utils:to_native_string",
+        "test_requests:httpbin",
+        "requests.models:PreparedRequest.prepare_method",
+        "requests.sessions:Session.put",
+        "requests.utils:requote_uri",
+        "test_requests:TestRedirects.test_requests_are_updated_each_time",
+        "requests.models:PreparedRequest.prepare_url"
+      ],
+      "seed_status": "matched",
+      "tier": "issue",
+      "truncated": true
+    },
+    {
+      "context_bytes": 9533,
+      "context_sha256": "213760ed19b915cbfbd1904e368256a540287bb93257539dbf793a2ddf45d377",
+      "estimated_tokens": 2386,
+      "file_f1": 0.4,
+      "file_mrr": 0.25,
+      "file_precision": 0.25,
+      "file_recall": 1.0,
+      "method": "ppr",
+      "query_id": "issue:psf__requests-2931",
+      "returned_files": [
+        "requests/api.py",
+        "requests/utils.py",
+        "requests/sessions.py",
+        "requests/models.py"
+      ],
+      "returned_symbols": [
+        "requests.api:request",
+        "requests.utils:to_native_string",
+        "requests.sessions:Session.request",
+        "requests.models:PreparedRequest.prepare_url",
+        "requests.api:put",
+        "requests.utils:get_netrc_auth"
+      ],
+      "seed_status": "matched",
+      "tier": "issue",
+      "truncated": true
+    },
+    {
+      "context_bytes": 4910,
+      "context_sha256": "21b17111cfbb4b31ec8d636b3c4a6677452639dd8abfdb16f83cf435ee54c5a2",
+      "estimated_tokens": 1232,
+      "file_f1": 0.4,
+      "file_mrr": 1.0,
+      "file_precision": 0.25,
+      "file_recall": 1.0,
+      "method": "one_hop",
+      "query_id": "issue:pytest-dev__pytest-7324",
+      "returned_files": [
+        "src/_pytest/mark/expression.py",
+        "src/_pytest/mark/__init__.py",
+        "doc/en/example/multipython.py",
+        "src/_pytest/_code/source.py"
+      ],
+      "returned_symbols": [
+        "src._pytest.mark.expression:Expression.compile",
+        "src._pytest.mark:deselect_by_keyword",
+        "doc.en.example.multipython:Python.__init__",
+        "src._pytest._code.source:Source.compile",
+        "src._pytest.mark.expression:expression",
+        "src._pytest.mark:deselect_by_mark",
+        "doc.en.example.multipython:Python.dumps",
+        "src._pytest._code.source:compile_",
+        "src._pytest.mark.expression:Scanner.accept",
+        "doc.en.example.multipython:Python.load_and_is_true",
+        "src._pytest.mark.expression:expr",
+        "doc.en.example.multipython:python1"
+      ],
+      "seed_status": "matched",
+      "tier": "issue",
+      "truncated": true
+    },
+    {
+      "context_bytes": 3391,
+      "context_sha256": "b3d054eea1f2ab50f4eb6eabec4501890456df9041cfc49aa8362e7a046c44c2",
+      "estimated_tokens": 852,
+      "file_f1": 0.666667,
+      "file_mrr": 1.0,
+      "file_precision": 0.5,
+      "file_recall": 1.0,
+      "method": "ppr",
+      "query_id": "issue:pytest-dev__pytest-7324",
+      "returned_files": [
+        "src/_pytest/mark/expression.py",
+        "src/_pytest/_code/source.py"
+      ],
+      "returned_symbols": [
+        "src._pytest.mark.expression:Expression.compile",
+        "src._pytest._code.source:Source.compile",
+        "src._pytest.mark.expression:expression",
+        "src._pytest._code.source:compile_",
+        "src._pytest.mark.expression:Scanner.accept",
+        "src._pytest._code.source:Source.deindent",
+        "src._pytest.mark.expression:expr",
+        "src._pytest._code.source:getsource",
+        "src._pytest.mark.expression:Expression.evaluate",
+        "src._pytest._code.source:Source.__getitem__",
+        "src._pytest.mark.expression:not_expr",
+        "src._pytest._code.source:Source.indent"
+      ],
+      "seed_status": "matched",
+      "tier": "issue",
+      "truncated": true
+    },
+    {
+      "context_bytes": 9714,
+      "context_sha256": "767c57fb9ddb972165fd44c12553441d16b765a285d5e1068fde85411bbdaea6",
+      "estimated_tokens": 2433,
+      "file_f1": 0.4,
+      "file_mrr": 0.5,
+      "file_precision": 0.25,
+      "file_recall": 1.0,
+      "method": "one_hop",
+      "query_id": "issue:astropy__astropy-7166",
+      "returned_files": [
+        "astropy/coordinates/representation.py",
+        "astropy/utils/misc.py",
+        "astropy/units/core.py",
+        "astropy/units/format/base.py"
+      ],
+      "returned_symbols": [
+        "astropy.coordinates.representation:MetaBaseDifferential",
+        "astropy.utils.misc:InheritDocstrings.__init__.is_public_member",
+        "astropy.units.core:_UnitMetaClass",
+        "astropy.units.format.base:_FormatterMeta",
+        "astropy.coordinates.representation:MetaBaseRepresentation",
+        "astropy.units.core:UnitBase.__bytes__",
+        "astropy.coordinates.representation:UnitSphericalRepresentation.__init__",
+        "astropy.units.core:UnitBase.__deepcopy__",
+        "astropy.coordinates.representation:UnitSphericalRepresentation.__mul__",
+        "astropy.units.core:UnitBase.__div__",
+        "astropy.coordinates.representation:UnitSphericalRepresentation.__neg__",
+        "astropy.units.core:UnitBase.__eq__"
+      ],
+      "seed_status": "matched",
+      "tier": "issue",
+      "truncated": true
+    },
+    {
+      "context_bytes": 9684,
+      "context_sha256": "c5123bc75e98e4896793c0c6c019e8cb5d0efe035c2b97498035522d51201e21",
+      "estimated_tokens": 2426,
+      "file_f1": 0.4,
+      "file_mrr": 0.5,
+      "file_precision": 0.25,
+      "file_recall": 1.0,
+      "method": "ppr",
+      "query_id": "issue:astropy__astropy-7166",
+      "returned_files": [
+        "astropy_helpers/astropy_helpers/utils.py",
+        "astropy/utils/misc.py",
+        "astropy/config/configuration.py",
+        "astropy/constants/constant.py"
+      ],
+      "returned_symbols": [
+        "astropy_helpers.astropy_helpers.utils:deprecated_attribute.delete",
+        "astropy.utils.misc:InheritDocstrings.__init__.is_public_member",
+        "astropy.config.configuration:ConfigItem.set",
+        "astropy.constants.constant:ConstantMeta.__new__.wrap.wrapper",
+        "astropy_helpers.astropy_helpers.utils:deprecated_attribute.get",
+        "astropy.utils.misc:OrderedDescriptorContainer.__init__",
+        "astropy.config.configuration:get_config",
+        "astropy.constants.constant:Constant._instance_or_super",
+        "astropy_helpers.astropy_helpers.utils:deprecated_attribute.set",
+        "astropy.utils.misc:ShapedLikeNDArray._apply",
+        "astropy.config.configuration:ConfigItem._validate_val",
+        "astropy.constants.constant:Constant._unit"
+      ],
+      "seed_status": "matched",
+      "tier": "issue",
+      "truncated": true
+    },
+    {
+      "context_bytes": 10924,
+      "context_sha256": "88a346449adf02f0ed0d08f3d351fa3b7aa7b5b41573d55cd95c0ca53a8a72a1",
+      "estimated_tokens": 2731,
+      "file_f1": 1.0,
+      "file_mrr": 1.0,
+      "file_precision": 1.0,
+      "file_recall": 1.0,
+      "method": "one_hop",
+      "query_id": "issue:pydata__xarray-6461",
+      "returned_files": [
+        "xarray/core/computation.py"
+      ],
+      "returned_symbols": [
+        "xarray.core.computation:apply_ufunc"
+      ],
+      "seed_status": "matched",
+      "tier": "issue",
+      "truncated": true
+    },
+    {
+      "context_bytes": 10924,
+      "context_sha256": "bb1549abf81d69a028166866a182c45911b5dfb70e48bbb1a547f6dfaffc4ca7",
+      "estimated_tokens": 2731,
+      "file_f1": 1.0,
+      "file_mrr": 1.0,
+      "file_precision": 1.0,
+      "file_recall": 1.0,
+      "method": "ppr",
+      "query_id": "issue:pydata__xarray-6461",
+      "returned_files": [
+        "xarray/core/computation.py"
+      ],
+      "returned_symbols": [
+        "xarray.core.computation:apply_ufunc"
+      ],
+      "seed_status": "matched",
+      "tier": "issue",
+      "truncated": true
+    },
+    {
+      "context_bytes": 2251,
+      "context_sha256": "62dc04f503338873c52f8981996b8eeb1a1baf4973ce892e914d38d5ac0a5490",
+      "estimated_tokens": 566,
+      "file_f1": 0.666667,
+      "file_mrr": 1.0,
+      "file_precision": 0.5,
+      "file_recall": 1.0,
+      "method": "one_hop",
+      "query_id": "issue:scikit-learn__scikit-learn-14141",
+      "returned_files": [
+        "sklearn/utils/_show_versions.py",
+        "sklearn/utils/tests/test_show_versions.py"
+      ],
+      "returned_symbols": [
+        "sklearn.utils._show_versions:show_versions",
+        "sklearn.utils.tests.test_show_versions:test_show_versions_with_blas",
+        "sklearn.utils._show_versions:_get_blas_info",
+        "sklearn.utils.tests.test_show_versions:test_get_deps_info",
+        "sklearn.utils._show_versions:_get_sys_info",
+        "sklearn.utils.tests.test_show_versions:test_get_sys_info",
+        "sklearn.utils._show_versions:_get_deps_info.get_version"
+      ],
+      "seed_status": "matched",
+      "tier": "issue",
+      "truncated": true
+    },
+    {
+      "context_bytes": 1593,
+      "context_sha256": "60f457b114bfbd5770041a48dbf42e4b350e8c17d705b0bf6f87f956bbf7ba49",
+      "estimated_tokens": 400,
+      "file_f1": 1.0,
+      "file_mrr": 1.0,
+      "file_precision": 1.0,
+      "file_recall": 1.0,
+      "method": "ppr",
+      "query_id": "issue:scikit-learn__scikit-learn-14141",
+      "returned_files": [
+        "sklearn/utils/_show_versions.py"
+      ],
+      "returned_symbols": [
+        "sklearn.utils._show_versions:show_versions",
+        "sklearn.utils._show_versions:_get_sys_info",
+        "sklearn.utils._show_versions:_get_blas_info",
+        "sklearn.utils._show_versions:_get_deps_info.get_version"
+      ],
+      "seed_status": "matched",
+      "tier": "issue",
+      "truncated": true
+    }
+  ],
+  "schema_version": 1,
+  "status": "exploratory_internal_regression",
+  "summary": {
+    "issue": {
+      "file_f1_outcomes": {
+        "ppr_better": 3,
+        "ppr_worse": 0,
+        "tie": 3
+      },
+      "one_hop": {
+        "context_bytes": 43234,
+        "estimated_tokens": 10828,
+        "file_f1": 0.544444,
+        "file_mrr": 0.916667,
+        "file_precision": 0.416667,
+        "file_recall": 1.0,
+        "no_seed": 0
+      },
+      "paired_delta_ppr_minus_one_hop": {
+        "file_f1": 0.144445,
+        "file_mrr": -0.125,
+        "file_precision": 0.166666,
+        "file_recall": 0.0
+      },
+      "ppr": {
+        "context_bytes": 44607,
+        "estimated_tokens": 11167,
+        "file_f1": 0.688889,
+        "file_mrr": 0.791667,
+        "file_precision": 0.583333,
+        "file_recall": 1.0,
+        "no_seed": 0
+      },
+      "queries": 6
+    }
+  }
+}
