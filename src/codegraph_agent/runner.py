@@ -576,8 +576,8 @@ def run_gate_a(
         stage = "verification"
         verification_config = build_verification_mini_config(
             manifest,
-            proxy_url=proxy_url,
-            proxy_token=proxy_token,
+            proxy_url=proxy.url,
+            proxy_token=str(local_token),
         )
         verification_environment = get_environment(
             verification_config["environment"],
