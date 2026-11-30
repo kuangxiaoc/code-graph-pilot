@@ -29,6 +29,13 @@ tool name: codegraph_context
 实际 `codegraph_context(query="`validate_name`")` 调用通过 MCP 返回
 `seed_status=matched`，目标文件为 `demo/core.py`。
 
+同一分支在实验室 WSL 的 fresh clone 中重新安装依赖后，现有测试为 `42 passed`；
+另一个全新临时 Git 仓库完成 `prepare-mcp` 和 `validate-mcp`，得到：
+
+```text
+prepared validated-mcp mcp-stdio 2.3.0
+```
+
 ## 检索改进
 
 图节点和边种类未改变。检索链现在使用：
