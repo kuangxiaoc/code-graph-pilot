@@ -326,7 +326,7 @@ def load_manifest(path: str | Path) -> LoadedManifest:
             raise ManifestError(f"cannot read test_ids_file: {exc}") from exc
         if (
             not isinstance(parsed_test_ids, dict)
-            or set(parsed_test_ids) != {"fail_to_pass", "pass_to_pass"}
+            or not {"fail_to_pass", "pass_to_pass"}.issubset(parsed_test_ids)
         ):
             raise ManifestError(
                 "test_ids_file must contain fail_to_pass and pass_to_pass"

@@ -4,9 +4,12 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 import shutil
+import subprocess
 import tarfile
+import tempfile
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
@@ -48,6 +51,77 @@ ARMS = (
     ("mcp_ppr", "ppr"),
 )
 IMAGE_RE = re.compile(r"@sha256:[0-9a-f]{64}$")
+SWE_BENCH_VERSION = "3.0.17"
+SWE_BENCH_WHEEL_SHA256 = (
+    "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3"
+)
+TEST_PARSERS = {
+    "astropy/astropy": "pytest_v2",
+    "django/django": "django",
+    "matplotlib/matplotlib": "matplotlib",
+    "mwaskom/seaborn": "seaborn",
+    "pallets/flask": "pytest",
+    "psf/requests": "pytest_options",
+    "pydata/xarray": "pytest",
+    "pylint-dev/pylint": "pytest_options",
+    "pytest-dev/pytest": "pytest",
+    "scikit-learn/scikit-learn": "pytest_v2",
+    "sphinx-doc/sphinx": "pytest_v2",
+    "sympy/sympy": "sympy",
+}
+DJANGO_TEST_COMMAND = (
+    "./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1"
+)
+PYTEST_COMMAND = "pytest -rA"
+SYMPY_TEST_COMMAND = (
+    "PYTHONWARNINGS='ignore::UserWarning,ignore::SyntaxWarning' "
+    "bin/test -C --verbose"
+)
+TEST_COMMANDS = {
+    ("astropy/astropy", "4.3"): PYTEST_COMMAND,
+    ("astropy/astropy", "5.2"): PYTEST_COMMAND,
+    ("django/django", "3.0"): DJANGO_TEST_COMMAND,
+    ("django/django", "3.2"): DJANGO_TEST_COMMAND,
+    ("django/django", "4.1"): DJANGO_TEST_COMMAND,
+    ("django/django", "4.2"): DJANGO_TEST_COMMAND,
+    ("matplotlib/matplotlib", "3.4"): PYTEST_COMMAND,
+    ("matplotlib/matplotlib", "3.5"): PYTEST_COMMAND,
+    ("mwaskom/seaborn", "0.12"): "pytest --no-header -rA",
+    ("pallets/flask", "2.3"): PYTEST_COMMAND,
+    ("psf/requests", "2.0"): PYTEST_COMMAND,
+    ("pydata/xarray", "2022.03"): PYTEST_COMMAND,
+    ("pydata/xarray", "2022.09"): PYTEST_COMMAND,
+    ("pylint-dev/pylint", "2.10"): PYTEST_COMMAND,
+    ("pytest-dev/pytest", "4.6"): PYTEST_COMMAND,
+    ("pytest-dev/pytest", "5.4"): PYTEST_COMMAND,
+    ("scikit-learn/scikit-learn", "0.21"): PYTEST_COMMAND,
+    ("scikit-learn/scikit-learn", "0.22"): PYTEST_COMMAND,
+    ("sphinx-doc/sphinx", "3.1"): "tox --current-env -epy39 -v --",
+    ("sphinx-doc/sphinx", "3.5"): "tox --current-env -epy39 -v --",
+    ("sympy/sympy", "1.1"): SYMPY_TEST_COMMAND,
+    ("sympy/sympy", "1.2"): SYMPY_TEST_COMMAND,
+    ("sympy/sympy", "1.12"): SYMPY_TEST_COMMAND,
+}
+DJANGO_LOCALE_COMMANDS = [
+    "sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen && locale-gen",
+    "export LANG=en_US.UTF-8",
+    "export LANGUAGE=en_US:en",
+    "export LC_ALL=en_US.UTF-8",
+]
+NON_TEST_EXTS = [
+    ".json",
+    ".png",
+    "csv",
+    ".txt",
+    ".md",
+    ".jpg",
+    ".jpeg",
+    ".pkl",
+    ".yml",
+    ".yaml",
+    ".toml",
+]
+SOURCE_PROVENANCE = ".codegraph-source.json"
 
 
 def _sha(value: str) -> str:
@@ -56,6 +130,17 @@ def _sha(value: str) -> str:
 
 def _file_sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _git_revision() -> str:
+    completed = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return completed.stdout.strip()
 
 
 def _rank(instance_id: str) -> str:
@@ -108,6 +193,102 @@ def _patch_files(patch: str) -> list[str]:
     return sorted(paths)
 
 
+def _test_directives(row: dict[str, str]) -> list[str]:
+    directives = re.findall(r"diff --git a/.* b/(.*)", row["test_patch"])
+    directives = [
+        item
+        for item in directives
+        if not any(item.endswith(ext) for ext in NON_TEST_EXTS)
+    ]
+    if row["repo"] == "django/django":
+        directives = [
+            item.removeprefix("tests/").removesuffix(".py").replace("/", ".")
+            for item in directives
+        ]
+    return directives
+
+
+def _test_contract(row: dict[str, str]) -> dict[str, Any]:
+    key = (row["repo"], row["version"])
+    if key not in TEST_COMMANDS or row["repo"] not in TEST_PARSERS:
+        raise ValueError(f"missing SWE-bench test contract: {key}")
+    setup_commands = (
+        DJANGO_LOCALE_COMMANDS
+        if row["repo"] == "django/django"
+        and row["version"] in {"3.0", "3.2"}
+        else []
+    )
+    return {
+        "schema_version": 1,
+        "instance_id": row["instance_id"],
+        "repo": row["repo"],
+        "version": row["version"],
+        "swebench_compatibility": SWE_BENCH_VERSION,
+        "swebench_wheel_sha256": SWE_BENCH_WHEEL_SHA256,
+        "test_command": TEST_COMMANDS[key],
+        "test_directives": _test_directives(row),
+        "setup_commands": setup_commands,
+        "log_parser": TEST_PARSERS[row["repo"]],
+        "fail_to_pass": json.loads(row["FAIL_TO_PASS"]),
+        "pass_to_pass": json.loads(row["PASS_TO_PASS"]),
+    }
+
+
+def _tree_sha256(root: Path) -> str:
+    digest = hashlib.sha256()
+    for path in sorted(root.rglob("*")):
+        relative = path.relative_to(root)
+        if ".git" in relative.parts or relative.as_posix() == SOURCE_PROVENANCE:
+            continue
+        if path.is_symlink():
+            kind = b"symlink"
+            content = os.readlink(path).encode("utf-8")
+        elif path.is_file():
+            kind = b"file"
+            content = path.read_bytes()
+        else:
+            continue
+        digest.update(kind + b"\0" + relative.as_posix().encode("utf-8") + b"\0")
+        digest.update(content)
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def _write_source_provenance(
+    destination: Path,
+    row: dict[str, str],
+) -> dict[str, str]:
+    payload = {
+        "repo": row["repo"],
+        "base_commit": row["base_commit"],
+        "tree_sha256": _tree_sha256(destination),
+    }
+    (destination / SOURCE_PROVENANCE).write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return payload
+
+
+def _validate_source_provenance(
+    destination: Path,
+    row: dict[str, str],
+) -> None:
+    marker = destination / SOURCE_PROVENANCE
+    try:
+        payload = json.loads(marker.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(
+            f"source directory lacks valid provenance: {destination}"
+        ) from exc
+    if (
+        payload.get("repo") != row["repo"]
+        or payload.get("base_commit") != row["base_commit"]
+        or payload.get("tree_sha256") != _tree_sha256(destination)
+    ):
+        raise ValueError(f"source provenance mismatch: {destination}")
+
+
 def _fetch_source(
     row: dict[str, str],
     source_root: Path,
@@ -115,10 +296,56 @@ def _fetch_source(
 ) -> Path:
     destination = source_root / row["instance_id"]
     if destination.is_dir():
+        _validate_source_provenance(destination, row)
         return destination
 
-    archive_root.mkdir(parents=True, exist_ok=True)
     source_root.mkdir(parents=True, exist_ok=True)
+    temporary = Path(
+        tempfile.mkdtemp(
+            prefix=f".{row['instance_id']}-",
+            dir=source_root,
+        )
+    )
+    subprocess.run(
+        ["git", "init", "-q", str(temporary)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    fetched = subprocess.run(
+        [
+            "git",
+            "-C",
+            str(temporary),
+            "fetch",
+            "--depth=1",
+            f"git@github.com:{row['repo']}.git",
+            row["base_commit"],
+        ],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if fetched.returncode == 0:
+        subprocess.run(
+            [
+                "git",
+                "-C",
+                str(temporary),
+                "checkout",
+                "-q",
+                "--detach",
+                "FETCH_HEAD",
+            ],
+            check=True,
+        )
+        shutil.rmtree(temporary / ".git")
+        _write_source_provenance(temporary, row)
+        os.replace(temporary, destination)
+        return destination
+    shutil.rmtree(temporary)
+
+    archive_root.mkdir(parents=True, exist_ok=True)
     archive = archive_root / f"{row['instance_id']}.tar.gz"
     if not archive.is_file():
         url = (
@@ -132,15 +359,21 @@ def _fetch_source(
         with urllib.request.urlopen(request, timeout=180) as response:
             archive.write_bytes(response.read())
 
-    temporary = archive_root / f".extract-{row['instance_id']}"
-    shutil.rmtree(temporary, ignore_errors=True)
-    temporary.mkdir()
+    temporary = Path(
+        tempfile.mkdtemp(
+            prefix=f".{row['instance_id']}-archive-",
+            dir=source_root,
+        )
+    )
     with tarfile.open(archive, "r:gz") as bundle:
         bundle.extractall(temporary, filter="data")
     children = [path for path in temporary.iterdir() if path.is_dir()]
     if len(children) != 1:
         raise ValueError(f"unexpected archive layout: {archive}")
-    shutil.move(children[0], destination)
+    extracted = children[0]
+    shutil.rmtree(temporary / ".git", ignore_errors=True)
+    _write_source_provenance(extracted, row)
+    os.replace(extracted, destination)
     shutil.rmtree(temporary)
     return destination
 
@@ -184,6 +417,7 @@ def _manifest(
     arm: str,
     manifest_arm: str,
     image: str,
+    test_command: str,
     snapshot_sha256: str,
     protected_paths: list[str],
 ) -> dict[str, Any]:
@@ -196,10 +430,7 @@ def _manifest(
         "prompt_file": "issue.md",
         "test_patch_file": "test.patch",
         "test_ids_file": "test-ids.json",
-        "test_command": (
-            "python /tmp/codegraph-swebench-verify.py "
-            "/tmp/codegraph-gate-a-test-ids.json"
-        ),
+        "test_command": test_command,
         "protected_paths": protected_paths,
     }
     experiment: dict[str, Any] = {"arm": manifest_arm}
@@ -246,6 +477,17 @@ def prepare(
     source_root: Path,
     archive_root: Path,
 ) -> dict[str, Any]:
+    runtime_revision = _git_revision()
+    dirty = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=no"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    if dirty:
+        raise ValueError("runtime worktree must be clean before freezing")
+
     rows = select_rows(_load_rows(dataset))
     image_map = json.loads(image_map_path.read_text(encoding="utf-8"))
     if set(image_map) != {row["instance_id"] for row in rows}:
@@ -257,12 +499,9 @@ def prepare(
         task_dir = output / row["instance_id"]
         task_dir.mkdir(parents=True, exist_ok=True)
         query = _query(row)
-        fail_to_pass = json.loads(row["FAIL_TO_PASS"])
-        pass_to_pass = json.loads(row["PASS_TO_PASS"])
-        test_ids = {
-            "fail_to_pass": fail_to_pass,
-            "pass_to_pass": pass_to_pass,
-        }
+        test_contract = _test_contract(row)
+        fail_to_pass = test_contract["fail_to_pass"]
+        pass_to_pass = test_contract["pass_to_pass"]
         gold_files = _patch_files(row["patch"])
         protected_paths = _patch_files(row["test_patch"])
         source = _fetch_source(row, source_root, archive_root)
@@ -285,7 +524,7 @@ def prepare(
         )
         test_ids_payload = (
             json.dumps(
-                test_ids,
+                test_contract,
                 ensure_ascii=False,
                 indent=2,
                 sort_keys=True,
@@ -301,8 +540,14 @@ def prepare(
             raise ValueError(f"snapshot load mismatch: {row['instance_id']}")
 
         image = image_map[row["instance_id"]]
-        if not IMAGE_RE.search(image):
-            raise ValueError(f"image is not digest-pinned: {row['instance_id']}")
+        expected_image = (
+            "ghcr.io/epoch-research/swe-bench.eval.x86_64."
+            f"{row['instance_id']}@sha256:"
+        )
+        if not image.startswith(expected_image) or not IMAGE_RE.search(image):
+            raise ValueError(
+                f"image does not match task and digest: {row['instance_id']}"
+            )
         manifests = {}
         for arm, manifest_arm in ARMS:
             payload = _manifest(
@@ -310,6 +555,7 @@ def prepare(
                 arm=arm,
                 manifest_arm=manifest_arm,
                 image=image,
+                test_command=test_contract["test_command"],
                 snapshot_sha256=snapshot.sha256,
                 protected_paths=protected_paths,
             )
@@ -331,12 +577,29 @@ def prepare(
                 "source_problem_statement_sha256": _sha(
                     row["problem_statement"]
                 ),
+                "gold_patch_sha256": _sha(row["patch"]),
                 "test_patch_sha256": _sha(row["test_patch"]),
                 "test_ids_sha256": _sha(test_ids_payload),
+                "test_contract": {
+                    "swebench_version": test_contract["swebench_compatibility"],
+                    "swebench_wheel_sha256": (
+                        test_contract["swebench_wheel_sha256"]
+                    ),
+                    "test_command": test_contract["test_command"],
+                    "test_directives": test_contract["test_directives"],
+                    "log_parser": test_contract["log_parser"],
+                },
                 "fail_to_pass": fail_to_pass,
                 "pass_to_pass_count": len(pass_to_pass),
                 "snapshot_sha256": snapshot.sha256,
+                "snapshot_file_sha256": _file_sha(task_dir / "snapshot.json"),
                 "snapshot_source_rebuild_matches": True,
+                "source_tree_sha256": json.loads(
+                    (source / SOURCE_PROVENANCE).read_text(encoding="utf-8")
+                )["tree_sha256"],
+                "source_root": str(
+                    source.relative_to(ROOT)
+                ),
                 "graph": {
                     "files": len(snapshot.files),
                     "nodes": len(snapshot.nodes),
@@ -410,6 +673,7 @@ def prepare(
     protocol = {
         "schema_version": 1,
         "status": "frozen_pre_model",
+        "runtime_revision": runtime_revision,
         "purpose": "Engineering validation of bash_only, mcp_one_hop, and mcp_ppr.",
         "selection_seed": SELECTION_SEED,
         "source_manifest": source_path.relative_to(ROOT).as_posix(),

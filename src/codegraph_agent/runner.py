@@ -32,6 +32,10 @@ _PATCH_DESTINATION = "/tmp/codegraph-gate-a.patch"
 _TEST_PATCH_DESTINATION = "/tmp/codegraph-gate-a-tests.patch"
 _TEST_IDS_DESTINATION = "/tmp/codegraph-gate-a-test-ids.json"
 _VERIFICATION_RUNNER_DESTINATION = "/tmp/codegraph-swebench-verify.py"
+_SWEBENCH_RESULT_RE = re.compile(
+    r"^::codegraph-swebench-result::(\{.*\})$",
+    re.MULTILINE,
+)
 _PATCH_PATH = re.compile(r"^(?:---|\+\+\+) ([^\t\n]+)")
 
 
@@ -325,6 +329,14 @@ def _verify_patch(
         "returncode": test.get("returncode"),
         "output": test.get("output", ""),
     }
+    match = _SWEBENCH_RESULT_RE.search(verification["test"]["output"])
+    if match is not None:
+        try:
+            verification["swebench"] = json.loads(match.group(1))
+        except json.JSONDecodeError:
+            verification["swebench"] = {
+                "parse_error": "invalid structured SWE-bench result"
+            }
     verification["tests_passed"] = test.get("returncode") == 0
     return verification
 

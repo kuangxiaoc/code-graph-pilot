@@ -12,9 +12,13 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from dotenv import dotenv_values
+
+from benchmarks.prepare_three_arm_trial import _tree_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PROTOCOL = ROOT / "examples" / "gate-b" / "three-arm" / "manifest-three-arm.yaml"
+SOURCE_PROVENANCE = ".codegraph-source.json"
 
 
 def _sha256(path: Path) -> str:
@@ -40,6 +44,36 @@ def _repo_path(value: str) -> Path:
     return path
 
 
+def _git(*args: str) -> str:
+    completed = subprocess.run(
+        ["git", *args],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return completed.stdout.strip()
+
+
+def _check_runtime_revision(revision: str) -> None:
+    _git("merge-base", "--is-ancestor", revision, "HEAD")
+    changed = _git(
+        "diff",
+        "--name-only",
+        revision,
+        "HEAD",
+        "--",
+        "src",
+        "benchmarks",
+        "pyproject.toml",
+        "uv.lock",
+    )
+    if changed:
+        raise ValueError("runtime code differs from frozen revision")
+    if _git("status", "--porcelain", "--untracked-files=no"):
+        raise ValueError("runtime worktree is not clean")
+
+
 def _load_protocol(path: Path) -> dict[str, Any]:
     protocol = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(protocol, dict):
@@ -55,10 +89,19 @@ def _load_protocol(path: Path) -> dict[str, Any]:
     source = _repo_path(protocol["source_manifest"])
     if _sha256(source) != protocol["source_manifest_sha256"]:
         raise ValueError("source manifest hash does not match protocol")
+    source_payload = json.loads(source.read_text(encoding="utf-8"))
+    tasks = {
+        task["instance_id"]: task
+        for task in source_payload.get("tasks", [])
+    }
+    if len(tasks) != 24:
+        raise ValueError("source manifest must contain 24 tasks")
+    _check_runtime_revision(protocol["runtime_revision"])
 
     expected_arms = {"bash_only", "mcp_one_hop", "mcp_ppr"}
     run_ids = set()
     grouped: dict[str, set[str]] = {}
+    validated_tasks = set()
     for sequence, row in enumerate(runs, 1):
         if row.get("sequence") != sequence:
             raise ValueError("run sequence must be contiguous and ordered")
@@ -70,10 +113,54 @@ def _load_protocol(path: Path) -> dict[str, Any]:
         manifest = _repo_path(row["manifest"])
         if _sha256(manifest) != row["manifest_sha256"]:
             raise ValueError(f"manifest hash mismatch: {run_id}")
+        if row["instance_id"] not in validated_tasks:
+            task = tasks.get(row["instance_id"])
+            if task is None:
+                raise ValueError(f"missing task record: {row['instance_id']}")
+            task_dir = manifest.parent
+            expected_files = {
+                "issue.md": task["issue_sha256"],
+                "test.patch": task["test_patch_sha256"],
+                "test-ids.json": task["test_ids_sha256"],
+                "snapshot.json": task["snapshot_file_sha256"],
+            }
+            for name, expected_sha256 in expected_files.items():
+                if _sha256(task_dir / name) != expected_sha256:
+                    raise ValueError(
+                        f"frozen input hash mismatch: {task_dir / name}"
+                    )
+            source_root = _repo_path(task["source_root"])
+            marker = json.loads(
+                (source_root / SOURCE_PROVENANCE).read_text(encoding="utf-8")
+            )
+            if (
+                marker.get("repo") != task["repo"]
+                or marker.get("base_commit") != task["base_commit"]
+                or marker.get("tree_sha256") != task["source_tree_sha256"]
+                or _tree_sha256(source_root) != task["source_tree_sha256"]
+            ):
+                raise ValueError(f"source tree hash mismatch: {source_root}")
+            validated_tasks.add(row["instance_id"])
 
     if len(grouped) != 24 or any(arms != expected_arms for arms in grouped.values()):
         raise ValueError("protocol must contain 24 complete three-arm tasks")
     return protocol
+
+
+def _check_env_file(path: Path) -> None:
+    if not path.is_file():
+        raise FileNotFoundError(f"environment file does not exist: {path}")
+    values = dotenv_values(path)
+    missing = [
+        name
+        for name in ("QWEN_BASE_URL", "QWEN_API_KEY")
+        if not str(values.get(name, "")).strip()
+    ]
+    if missing:
+        raise ValueError(
+            "environment file is missing non-empty values: "
+            + ", ".join(missing)
+        )
 
 
 def _run_one(
@@ -127,6 +214,7 @@ def _run_one(
         "artifact_status": result.get("status") if result else None,
         "tests_passed": result.get("tests_passed") if result else None,
         "failure_stage": result.get("failure_stage") if result else None,
+        "worker_status": "finished" if result else "finished_without_result",
     }
 
 
@@ -148,6 +236,8 @@ def main() -> int:
     if args.workers != 3:
         raise ValueError("this frozen protocol requires exactly 3 workers")
     protocol = _load_protocol(args.protocol.resolve())
+    env_file = args.env_file.resolve()
+    _check_env_file(env_file)
 
     runs_dir = args.runs_dir.resolve()
     if runs_dir.exists():
@@ -158,6 +248,9 @@ def main() -> int:
     state: dict[str, Any] = {
         "protocol": str(args.protocol.resolve()),
         "protocol_sha256": _sha256(args.protocol.resolve()),
+        "runtime_revision": protocol["runtime_revision"],
+        "runtime_head": _git("rev-parse", "HEAD"),
+        "runtime_worktree_clean": True,
         "workers": args.workers,
         "started_at": _now(),
         "status": "running",
@@ -173,7 +266,7 @@ def main() -> int:
     }
     _write_json(state_path, state)
 
-    env_file = args.env_file.resolve()
+    security_stop = False
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         futures = {
             executor.submit(
@@ -187,11 +280,24 @@ def main() -> int:
         }
         for future in as_completed(futures):
             run_id = futures[future]
+            if future.cancelled():
+                continue
             try:
-                state["runs"][run_id] = {
-                    "status": "finished",
-                    **future.result(),
-                }
+                completed = future.result()
+                status = completed.pop("worker_status")
+                state["runs"][run_id] = {"status": status, **completed}
+                if (
+                    completed.get("artifact_status") == "fail"
+                    and completed.get("failure_stage") == "security"
+                ):
+                    security_stop = True
+                    state["security_stop_triggered_by"] = run_id
+                    for pending, pending_run_id in futures.items():
+                        if not pending.done() and pending.cancel():
+                            state["runs"][pending_run_id] = {
+                                "status": "stopped_by_security",
+                                "security_stop_triggered_by": run_id,
+                            }
             except Exception as exc:
                 state["runs"][run_id] = {
                     "status": "worker_error",
@@ -200,18 +306,23 @@ def main() -> int:
                 }
             _write_json(state_path, state)
 
-    unfinished = [
+    incomplete = [
         run_id
         for run_id, result in state["runs"].items()
         if result["status"] != "finished"
     ]
     state["finished_at"] = _now()
-    state["status"] = "completed" if not unfinished else "completed_with_errors"
+    if security_stop:
+        state["status"] = "stopped_by_security"
+    elif not incomplete:
+        state["status"] = "completed"
+    else:
+        state["status"] = "completed_with_errors"
     state["finished_runs"] = sum(
         result["status"] == "finished"
         for result in state["runs"].values()
     )
-    state["unfinished_run_ids"] = unfinished
+    state["incomplete_run_ids"] = incomplete
     _write_json(state_path, state)
     print(
         json.dumps(
@@ -219,13 +330,13 @@ def main() -> int:
                 "state": str(state_path),
                 "status": state["status"],
                 "finished_runs": state["finished_runs"],
-                "unfinished_runs": len(unfinished),
+                "incomplete_runs": len(incomplete),
             },
             ensure_ascii=False,
             indent=2,
         )
     )
-    return 0 if not unfinished else 1
+    return 0 if not incomplete and not security_stop else 1
 
 
 if __name__ == "__main__":
