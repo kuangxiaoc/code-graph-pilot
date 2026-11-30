@@ -83,8 +83,19 @@ def _load_protocol(path: Path) -> dict[str, Any]:
     if protocol.get("repetitions") != 1:
         raise ValueError("protocol must schedule exactly one repetition")
     runs = protocol.get("run_order")
-    if not isinstance(runs, list) or len(runs) != 72:
-        raise ValueError("protocol must contain exactly 72 scheduled runs")
+    budget = protocol.get("budget")
+    if not isinstance(budget, dict):
+        raise ValueError("protocol budget must be an object")
+    task_count = budget.get("tasks")
+    run_count = budget.get("runs")
+    if not isinstance(task_count, int) or not isinstance(run_count, int):
+        raise ValueError("protocol budget counts must be integers")
+    if run_count != task_count * 3:
+        raise ValueError("protocol budget must schedule three runs per task")
+    if not isinstance(runs, list) or len(runs) != run_count:
+        raise ValueError(
+            f"protocol must contain exactly {run_count} scheduled runs"
+        )
 
     source = _repo_path(protocol["source_manifest"])
     if _sha256(source) != protocol["source_manifest_sha256"]:
@@ -94,8 +105,8 @@ def _load_protocol(path: Path) -> dict[str, Any]:
         task["instance_id"]: task
         for task in source_payload.get("tasks", [])
     }
-    if len(tasks) != 24:
-        raise ValueError("source manifest must contain 24 tasks")
+    if len(tasks) < task_count:
+        raise ValueError("source manifest does not contain enough tasks")
     _check_runtime_revision(protocol["runtime_revision"])
 
     expected_arms = {"bash_only", "mcp_one_hop", "mcp_ppr"}
@@ -142,8 +153,12 @@ def _load_protocol(path: Path) -> dict[str, Any]:
                 raise ValueError(f"source tree hash mismatch: {source_root}")
             validated_tasks.add(row["instance_id"])
 
-    if len(grouped) != 24 or any(arms != expected_arms for arms in grouped.values()):
-        raise ValueError("protocol must contain 24 complete three-arm tasks")
+    if len(grouped) != task_count or any(
+        arms != expected_arms for arms in grouped.values()
+    ):
+        raise ValueError(
+            f"protocol must contain {task_count} complete three-arm tasks"
+        )
     return protocol
 
 
