@@ -1,0 +1,379 @@
+{
+  "dataset": {
+    "csv_sha256": "272d695f1b67beea4b7834019b22ff4a58d7a88df834da48a7a8c8d1b2ec96d7",
+    "mirror": "harrywang/swe-bench-verified",
+    "mirror_version": 1,
+    "official": "princeton-nlp/SWE-bench_Verified",
+    "selection_spec_sha256": "38ebaeef39f400781a029538e8559e1e3badba577107c3de54b9947c7a12d641"
+  },
+  "schema_version": 1,
+  "selection": {
+    "candidates": [
+      {
+        "decision": "selected as rank 1; initially expected no_seed",
+        "instance_id": "sphinx-doc__sphinx-9367",
+        "rank_sha256": "1c94023ec6305cef4cc35ef9e812b748ba3b3d22de46dee8a9111bbedc18e1e8"
+      },
+      {
+        "decision": "not selected",
+        "instance_id": "pallets__flask-5014",
+        "rank_sha256": "961ba312243950c237c5df37bee7441bd36509636e3291a16aeabf69cbfa30a6"
+      },
+      {
+        "decision": "selected as matched/non-gold candidate",
+        "instance_id": "matplotlib__matplotlib-24627",
+        "rank_sha256": "b7c8666789457851330baacd58a5cabc0316e720bd6c9304ebdff0254e8bf3f4"
+      },
+      {
+        "decision": "not selected",
+        "instance_id": "pylint-dev__pylint-4970",
+        "rank_sha256": "e2fa171e4b15a6fcde1b5eaf11668e12f3d38434b0fc0cce3340fcb32cdf2599"
+      }
+    ],
+    "frozen_before_task16_model_calls": true,
+    "post_task14_observation": "Sphinx now receives a multi-source seed and no longer demonstrates the old exact-only no_seed state. This behavior change is recorded rather than reverted; both methods still miss the gold file.",
+    "rule": "retain the six reviewed pilot tasks; add the deterministic top-ranked candidate and the deterministic matched/non-gold candidate from the four pre-model-ineligible candidates",
+    "seed": "20261130"
+  },
+  "tasks": [
+    {
+      "base_commit": "54cab15bdacfaa05a88fbc5502a5b322d99f148e",
+      "fail_to_pass": [
+        "tests/_core/test_plot.py::TestScaling::test_nominal_x_axis_tweaks",
+        "tests/_core/test_plot.py::TestScaling::test_nominal_y_axis_tweaks"
+      ],
+      "gold_files": [
+        "seaborn/_core/plot.py"
+      ],
+      "graph": {
+        "edges": 11619,
+        "files": 150,
+        "nodes": 3349,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.mwaskom__seaborn-3069@sha256:293cd30a89ac038f8aaffcc0ac021d3d798f93e552f15b80b86fa0d99cb95879",
+      "instance_id": "mwaskom__seaborn-3069",
+      "issue_sha256": "b4a740a9732a5a98844ec9a5f6e4b95f660b9baa33f7b696a478f428bf3dd2b4",
+      "preflight_current_seed": {
+        "one_hop": {
+          "output_bytes": 9192,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "output_bytes": 9186,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "tests/_core/test_plot.py"
+      ],
+      "repo": "mwaskom/seaborn",
+      "repo_url": "https://github.com/mwaskom/seaborn.git",
+      "snapshot_sha256": "24399f541728eb2e2aa866755077a3fb0cdcacdf44a97f254e9517410faa9ef7",
+      "snapshot_source_rebuild_matches": true,
+      "test_patch_sha256": "803d1a61b7ead9a5a445af41a94de488c5a2eb1a038b8ca53dc7ce620baaa7af"
+    },
+    {
+      "base_commit": "5f7a3a74aab1625c2bb65f643197ee885e3da576",
+      "fail_to_pass": [
+        "test_requests.py::TestRequests::test_binary_put"
+      ],
+      "gold_files": [
+        "requests/models.py"
+      ],
+      "graph": {
+        "edges": 3157,
+        "files": 84,
+        "nodes": 1250,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.psf__requests-2931@sha256:99b2aa0435b2818c2c301cdfb927ce2a348d6647d9a21a3a7942038168e6278a",
+      "instance_id": "psf__requests-2931",
+      "issue_sha256": "c36c337f6c5d918e8d193684510213e2eaed8633e575b819757674cca0d980fd",
+      "preflight_current_seed": {
+        "one_hop": {
+          "output_bytes": 8983,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "output_bytes": 8916,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "test_requests.py"
+      ],
+      "repo": "psf/requests",
+      "repo_url": "https://github.com/psf/requests.git",
+      "snapshot_sha256": "12af30485562f2c50faed0efdd2982518717411b5d30a328a4a0f0c99cd071f5",
+      "snapshot_source_rebuild_matches": true,
+      "test_patch_sha256": "65b4e814631a631933cbeffa4bc9316c55a90bceeaabf6d08de988c9e9e4ffc7"
+    },
+    {
+      "base_commit": "19ad5889353c7f5f2b65cc2acd346b7a9e95dfcd",
+      "fail_to_pass": [
+        "testing/test_mark_expression.py::test_valid_idents[True]",
+        "testing/test_mark_expression.py::test_valid_idents[False]",
+        "testing/test_mark_expression.py::test_valid_idents[None]"
+      ],
+      "gold_files": [
+        "src/_pytest/mark/expression.py"
+      ],
+      "graph": {
+        "edges": 12772,
+        "files": 213,
+        "nodes": 5871,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pytest-dev__pytest-7324@sha256:3959b25fa61782831da06d9f529b678bf875c1a979799f6c8c5780affa1e175c",
+      "instance_id": "pytest-dev__pytest-7324",
+      "issue_sha256": "cff01da91865168d70e84e97b1032e234a53094cd23fd48f3cc29e9fb86ac233",
+      "preflight_current_seed": {
+        "one_hop": {
+          "output_bytes": 5594,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": false
+        },
+        "ppr": {
+          "output_bytes": 8388,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": false
+        }
+      },
+      "protected_paths": [
+        "testing/test_mark_expression.py"
+      ],
+      "repo": "pytest-dev/pytest",
+      "repo_url": "https://github.com/pytest-dev/pytest.git",
+      "snapshot_sha256": "677ffcf94157d17a9f8f84ea0d36f22a2f7da8e61460ec0dbf7294e94de0a7c3",
+      "snapshot_source_rebuild_matches": true,
+      "test_patch_sha256": "75381f070c03d283a7cd948f1b6ac247e50d63554c6cce8955cd5191398fe2ab"
+    },
+    {
+      "base_commit": "26d147868f8a891a6009a25cd6a8576d2e1bd747",
+      "fail_to_pass": [
+        "astropy/utils/tests/test_misc.py::test_inherit_docstrings"
+      ],
+      "gold_files": [
+        "astropy/utils/misc.py"
+      ],
+      "graph": {
+        "edges": 47980,
+        "files": 753,
+        "nodes": 15768,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.astropy__astropy-7166@sha256:93b10f4911a42061dc319ebc757fe48a969173fafe37633ba9377e2475c55389",
+      "instance_id": "astropy__astropy-7166",
+      "issue_sha256": "70c79d6da0284ce81f9e951dbab5c77d94bf8a27cd156f54169b424d75d11e43",
+      "preflight_current_seed": {
+        "one_hop": {
+          "output_bytes": 10423,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "output_bytes": 10248,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "astropy/utils/tests/test_misc.py"
+      ],
+      "repo": "astropy/astropy",
+      "repo_url": "https://github.com/astropy/astropy.git",
+      "snapshot_sha256": "44b7d63c89bf7390ed2c5621c4481b9988cf78d495cc4b215f03e035a85505bf",
+      "snapshot_source_rebuild_matches": true,
+      "test_patch_sha256": "b86ae285f129f2941e27ff5f3229511c58199ae4a9e93b2d32e05dd4c2766dd7"
+    },
+    {
+      "base_commit": "851dadeb0338403e5021c3fbe80cbc9127ee672d",
+      "fail_to_pass": [
+        "xarray/tests/test_computation.py::test_where_attrs"
+      ],
+      "gold_files": [
+        "xarray/core/computation.py"
+      ],
+      "graph": {
+        "edges": 26029,
+        "files": 165,
+        "nodes": 7104,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pydata__xarray-6461@sha256:e03dda146e139ee399e1d5974ac4986ec370a9c382fe6b426ca1dd96c54de161",
+      "instance_id": "pydata__xarray-6461",
+      "issue_sha256": "7a2557fe446aeacf08dc7dbe29873fd78239897fd5a2f00c574b547b107de726",
+      "preflight_current_seed": {
+        "one_hop": {
+          "output_bytes": 10924,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "output_bytes": 10924,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "xarray/tests/test_computation.py"
+      ],
+      "repo": "pydata/xarray",
+      "repo_url": "https://github.com/pydata/xarray.git",
+      "snapshot_sha256": "24034fe7deb5766b34b5f89138b054b6ca2ebceb0e9228957178f83bf4665924",
+      "snapshot_source_rebuild_matches": true,
+      "test_patch_sha256": "3de04a73e4226b0a72f3f1d42def8bc6190068e2267a90ab16bc02203686f806"
+    },
+    {
+      "base_commit": "3d997697fdd166eff428ea9fd35734b6a8ba113e",
+      "fail_to_pass": [
+        "sklearn/utils/tests/test_show_versions.py::test_get_deps_info"
+      ],
+      "gold_files": [
+        "sklearn/utils/_show_versions.py"
+      ],
+      "graph": {
+        "edges": 39408,
+        "files": 725,
+        "nodes": 9795,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.scikit-learn__scikit-learn-14141@sha256:9e67f09f3ca83c9aca015bf8aae67353283c170c33fdaeeffdad8cbb0e3729b7",
+      "instance_id": "scikit-learn__scikit-learn-14141",
+      "issue_sha256": "d7ebed2ea76e894ada60802cd35b6b85be16898861489cad218a9c8c706a1d60",
+      "preflight_current_seed": {
+        "one_hop": {
+          "output_bytes": 2504,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": false
+        },
+        "ppr": {
+          "output_bytes": 7730,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "sklearn/utils/tests/test_show_versions.py"
+      ],
+      "repo": "scikit-learn/scikit-learn",
+      "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+      "snapshot_sha256": "285264971c22e53cea8ba29d4503b13c962a54f3b802741b875fb72e97f43602",
+      "snapshot_source_rebuild_matches": true,
+      "test_patch_sha256": "24c7e9c541cbffcca07fc6970fb26e84627095875b9603a586f8b77d1a05c2ff"
+    },
+    {
+      "base_commit": "6918e69600810a4664e53653d6ff0290c3c4a788",
+      "fail_to_pass": [
+        "tests/test_pycode_ast.py::test_unparse[(1,)-(1,)]"
+      ],
+      "gold_files": [
+        "sphinx/pycode/ast.py"
+      ],
+      "gold_patch_sha256": "ec53e5fbf7ff38374de4700b9f6c2fb91630d7b525f2e0bafafa00c1cec42a77",
+      "graph": {
+        "edges": 22407,
+        "files": 542,
+        "nodes": 8574,
+        "residual_files": 1
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sphinx-doc__sphinx-9367@sha256:b9b75db58dc76a4c1505459c60703a0fe67f74935203009efb330e362d49ee41",
+      "instance_id": "sphinx-doc__sphinx-9367",
+      "issue_sha256": "d3ba35b041775392751da605ee8bc1d692426c2bba2f5e00a40e22f458876cb3",
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2431,
+          "output_bytes": 9715,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 1167,
+          "output_bytes": 4658,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "tests/test_pycode_ast.py"
+      ],
+      "repo": "sphinx-doc/sphinx",
+      "repo_url": "https://github.com/sphinx-doc/sphinx.git",
+      "residual_notes": [
+        {
+          "file": "tests/roots/test-pycode/cp_1251_coded.py",
+          "reason": "intentional non-UTF-8 test fixture; recorded as residual and excluded from graph nodes"
+        }
+      ],
+      "snapshot_sha256": "a25090722612a48d208816093121c192858bf35d077f9cb310ddbe9e94f38aaf",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "0194a1f3d78c24e2cd8d0647655aec554403841bf37f6a97294bdc909de61241",
+      "test_command": "python -m pytest -q \"tests/test_pycode_ast.py::test_unparse[(1,)-(1,)]\"",
+      "test_patch_sha256": "b1bc20d773cab4c012782bcee77d374fa2ffd33567f0d1a4757198204641bf4f"
+    },
+    {
+      "base_commit": "9d22ab09d52d279b125d8770967569de070913b2",
+      "fail_to_pass": [
+        "lib/matplotlib/tests/test_axes.py::test_cla_clears_children_axes_and_fig"
+      ],
+      "gold_files": [
+        "lib/matplotlib/axes/_base.py"
+      ],
+      "gold_patch_sha256": "9f92573bf95ae9b6aa1d4cefca099e425a1fb846c6258293f32a5f38cae5c4f0",
+      "graph": {
+        "edges": 40187,
+        "files": 905,
+        "nodes": 14309,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.matplotlib__matplotlib-24627@sha256:e04781ae1212d96f733d90ed1bc2568c9c61d37b4b2bdf3f4f571f1dea8b8839",
+      "instance_id": "matplotlib__matplotlib-24627",
+      "issue_sha256": "7d9e2b69794435ee2ed448b97c45250b028de009950f7b9982cc81114eb400fd",
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2251,
+          "output_bytes": 8991,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 2202,
+          "output_bytes": 8798,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "lib/matplotlib/tests/test_axes.py"
+      ],
+      "repo": "matplotlib/matplotlib",
+      "repo_url": "https://github.com/matplotlib/matplotlib.git",
+      "snapshot_sha256": "7b5dcb04e42579abb0cfc9a59593365df6686bf9d4e87fe50f0cc9fe844a6984",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "7d9e2b69794435ee2ed448b97c45250b028de009950f7b9982cc81114eb400fd",
+      "test_command": "python -m pytest -q lib/matplotlib/tests/test_axes.py::test_cla_clears_children_axes_and_fig",
+      "test_patch_sha256": "df8a423b6b2a7977f5b951cfc7e8bfe74afd2c749a09b2e5c288b388264bb23b"
+    }
+  ]
+}
