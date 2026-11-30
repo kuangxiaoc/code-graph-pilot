@@ -316,7 +316,7 @@ def _verify_patch(
             _VERIFICATION_RUNNER_DESTINATION,
         )
         test_command = (
-            f"python {_VERIFICATION_RUNNER_DESTINATION} "
+            f"/usr/bin/python3 {_VERIFICATION_RUNNER_DESTINATION} "
             f"{_TEST_IDS_DESTINATION}"
         )
     test = _execute_verification_test(
