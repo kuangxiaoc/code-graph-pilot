@@ -2,6 +2,9 @@
 
 本项目已从 Python-only Code Knowledge Graph 原型转入受控 Coding Agent 阶段。
 
+新会话继续工作前先读 [`HANDOFF.md`](HANDOFF.md)，其中记录了当前真实进度、失败实验
+边界、禁止重复的操作和下一阶段起点。
+
 ## 当前状态
 
 - 旧 CKG 原型代码、测试、评测、图片和历史文档已移动到本机
@@ -68,7 +71,38 @@ manifest commit；使用官方 gold patch 和 test patch 的 fresh-container smo
 `1 passed`。运行器现已记录镜像归一化摘要，并为未进入验证阶段的 run 写入结构化
 `verification.status=not_run`。
 
+2026-11-30 曾尝试把真实 Agent 试用扩展到 23 个任务、3 个实验臂、共 69 个 run。
+由于 WSL/Docker 生命周期反复中断，该扩展在形成 40 个结果后暂停，剩余 29 个没有
+形成可验证结果。该批次不能构成完整的 69-run 矩阵，也不用于三臂效果比较。终止原因
+和证据边界见
+[`three-arm-attempt-2026-11-30.md`](docs/knowledge/three-arm-attempt-2026-11-30.md)。
+
 本机归档内容用于历史追溯和按需迁移，不是当前活动代码，也不是仓库交付内容。
+
+## 轻量本地与服务器运行
+
+Mac 不下载固定任务源码和 SWE-bench 镜像，只保留代码、Python 环境和轻量 MCP
+自检。新 clone 建议使用 sparse checkout，完整命令见
+[`docs/RUNBOOK.md`](docs/RUNBOOK.md)；服务器从零启动直接按
+[`SERVER_START.md`](SERVER_START.md) 执行。
+
+```bash
+./scripts/bootstrap.sh
+```
+
+Linux 服务器从 Git clone 后，先完成不需要 `.env` 的轻量基础自检；需要完整
+Agent 实验时再重建 `source/`、填写 `.env` 并拉取镜像：
+
+```bash
+./scripts/bootstrap.sh --server
+
+# 需要完整 Agent 实验时再执行：
+cp .env.example .env
+${EDITOR:-vi} .env
+./scripts/bootstrap.sh --server --prepare-experiment --pull-images
+```
+
+`bootstrap.sh` 不会自动启动长批次实验。当前三臂扩展仍处于暂停状态。
 
 ## 通过 MCP 接入外部 Coding Agent
 
@@ -76,8 +110,8 @@ manifest commit；使用官方 gold patch 和 test patch 的 fresh-container smo
 3.12 和本项目环境，并持有目标仓库一个干净、已提交的 checkout。
 
 ```bash
-uv sync
-uv run codegraph-agent prepare-mcp \
+uv sync --frozen --all-groups
+uv run --frozen codegraph-agent prepare-mcp \
   --repo-root /absolute/path/to/clean-checkout \
   --repo-url https://github.com/example/project.git \
   --commit <40-character-commit> \
@@ -95,7 +129,7 @@ uv run codegraph-agent prepare-mcp \
 先做单服务预检：
 
 ```bash
-uv run codegraph-agent validate-mcp \
+uv run --frozen codegraph-agent validate-mcp \
   --manifest /absolute/path/to/codegraph-service/service.yaml
 ```
 
