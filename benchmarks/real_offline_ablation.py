@@ -392,8 +392,8 @@ def run_ablation(protocol_path: Path) -> dict[str, Any]:
             "source_selection_sha256": _file_sha256(
                 _safe_repo_path(protocol["source_selection"])
             ),
-            "trial_results_sha256": _file_sha256(
-                _safe_repo_path(protocol["deferred_trace_source"])
+            "trace_trial_sha256": _file_sha256(
+                _safe_repo_path(protocol["trace_trial_source"])
             ),
             "retrieval_config_sha256": _canonical_sha256(retrieval_config),
             "code": _code_inputs(),

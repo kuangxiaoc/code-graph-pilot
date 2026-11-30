@@ -529,8 +529,9 @@ span 去重、文件聚合并执行输出预算。
 
 ## Task 15: 固定真实离线消融
 
-**Description:** 固定六个 Gate B pilot issue，使用相同 snapshot、budget 和 renderer
-比较 one-hop 与 PPR 的文件级检索质量；不调用 LLM 或 MCP。
+**Description:** 固定六个 Gate B pilot issue，并加入五条真实 Agent 图调用查询，
+使用相同 snapshot、budget 和 renderer 比较 one-hop 与 PPR 的文件级检索质量；
+不调用 LLM 或 MCP。
 
 **Acceptance criteria:**
 
@@ -538,11 +539,12 @@ span 去重、文件聚合并执行输出预算。
 - [x] 输出包含协议、manifest、选择记录、代码文件和 snapshot hash；
 - [x] 指标包含 File Recall、Precision、F1、MRR、bytes 和 estimated tokens；
 - [x] 明确标注上游 gold-file 预筛偏差，不作总体效果或显著性声明；
-- [x] 原始文本缺失的五条 trace 查询列入延期项，不根据 hash 猜测。
+- [x] 五条 trace 查询恢复后逐条通过 UTF-8 字节和 SHA-256 校验；
+- [x] trace 层的不利结果与 issue 层结果同时保留，不合并成效果声明。
 
 **Verification:**
 
-- [x] 单条 Python 命令完成 6-query / 12-run 离线消融。
+- [x] 单条 Python 命令完成 11-query / 22-run 离线消融。
 - [x] 连续运行输出逐字节一致。
 
 ## Task 16: 真实 Agent MCP 试用

@@ -62,31 +62,38 @@ prepared validated-mcp mcp-stdio 2.3.0
   --output benchmarks/results/real_offline_ablation.json
 ```
 
-固定集合为 Gate B pilot 中保留的六个真实 issue。两种方法使用同一 snapshot、
-seed、预算和 renderer，共 6-query / 12-run。
+固定集合包含 6 条完整 issue 和 5 条 MCP 试用中实际发生的 Agent 轨迹查询。两种
+方法使用同一 snapshot、seed、预算和 renderer，共 11-query / 22-run。
 
-| 方法 | File Recall | File Precision | File F1 | File MRR | no_seed |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `one_hop` | 1.000 | 0.417 | 0.544 | 0.917 | 0/6 |
-| `ppr` | 1.000 | 0.583 | 0.689 | 0.792 | 0/6 |
+| 层级 | 方法 | File Recall | File Precision | File F1 | File MRR | no_seed |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| issue | `one_hop` | 1.000 | 0.417 | 0.544 | 0.917 | 0/6 |
+| issue | `ppr` | 1.000 | 0.583 | 0.689 | 0.792 | 0/6 |
+| trace | `one_hop` | 1.000 | 0.250 | 0.400 | 0.900 | 0/5 |
+| trace | `ppr` | 0.600 | 0.200 | 0.293 | 0.500 | 0/5 |
 
-PPR 相对 one-hop：F1 `+0.144`、Precision `+0.167`、MRR `-0.125`。逐题结果为
-PPR 更好 3、持平 3、更差 0。
+issue 层 PPR 相对 one-hop：F1 `+0.144`、Precision `+0.167`、MRR `-0.125`，
+逐题结果为 PPR 更好 3、持平 3、更差 0。trace 层 PPR 相对 one-hop：F1
+`-0.107`、Recall `-0.400`、MRR `-0.400`，逐题为 PPR 更好 1、持平 2、更差 2。
+两组结果方向不一致，不能合并成稳定的效果声明。
 
 这六个任务此前因 one-hop 和 PPR 都能返回 gold file 而入选，因此该集合存在上游
 筛选偏差。上表不能估计 SWE-bench 总体表现，不能计算显著性，也不能单独支持
 “PPR 更好”的对外声明。
 
-## 未完成输入
+## 轨迹查询来源
 
-12-run MCP 试用中的五次图调用只保留了脱敏参数 hash，原始 query 文本不在仓库或
-当前主机。协议把五条事件固定列为延期项；脚本不会根据 hash 猜测查询，也不允许
-临时改写文本。恢复原始 trace 后，应逐条校验
-`sha256(query.encode("utf-8")) == argument_sha256`，再加入同一协议。
+12-run MCP 试用中的五次图调用在
+`benchmarks/results/mcp_agent_trial.json` 中保留了参数 hash。原始 query 文本已从
+本机 Codex rollout 日志恢复；五条文本均满足
+`sha256(query.encode("utf-8")) == argument_sha256`，现已作为 inline query 固定在
+协议中。seaborn 的 PPR run 没有调用图工具，因此没有可恢复的 trace query。
 
 ## 解释边界
 
 - 合成 fixture 仍包含 PPR 更好、持平和更差的场景；
 - xarray 的 `no_seed` trace query 在当前 seed 实现下返回 `matched`；
+- trace 层记录的是 Agent 在看过任务后生成的查询，且只覆盖实际调用图工具的五次
+  run；它不衡量工具采用率，也不替代独立测试通过率；
 - 检索改进仍需要新的、未按 gold-file 结果预筛的离线集合；
 - 真实 Agent 效果必须由新的预注册配对试验验证，离线结果不能替代独立测试通过率。

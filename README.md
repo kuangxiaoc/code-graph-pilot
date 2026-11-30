@@ -49,10 +49,11 @@ xarray 的 PPR 调用返回 `no_seed`，不能把该结果归因给 PPR 检索�
 统计显著性或效果声明。完整矩阵和限制见
 [`mcp-agent-trial-results.md`](docs/knowledge/mcp-agent-trial-results.md)。
 
-MCP PPR v1 随后增加了独立服务包、多源 seed 和预算前文件聚合。六个真实 pilot
-issue 的固定离线消融中，`one_hop` 与 `ppr` 均返回 gold file，PPR 的 File F1 为
-`0.689`、`one_hop` 为 `0.544`；PPR 的 MRR 为 `0.792`、`one_hop` 为 `0.917`。
-该六任务集合有上游 gold-file 预筛偏差，结果只作内部回归。证据和边界见
+MCP PPR v1 随后增加了独立服务包、多源 seed 和预算前文件聚合。固定离线消融现为
+6 条完整 issue 加 5 条真实 Agent 轨迹查询，共 11-query / 22-run。issue 层
+PPR 的 File F1 为 `0.689`、one-hop 为 `0.544`；轨迹层 one-hop 为 `0.400`、
+PPR 为 `0.293`，PPR 较好 1、持平 2、较差 2。该集合有上游 gold-file 预筛偏差，
+结果只作内部回归。证据和边界见
 [`mcp-ppr-v1.md`](docs/knowledge/mcp-ppr-v1.md)。
 
 本机归档内容用于历史追溯和按需迁移，不是当前活动代码，也不是仓库交付内容。
