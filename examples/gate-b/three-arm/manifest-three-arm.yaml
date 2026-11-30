@@ -1,6 +1,6 @@
 schema_version: 1
 status: frozen_pre_model
-runtime_revision: ce037232f3b6b7b58d36629021e3175764fe3b3a
+runtime_revision: 16fd7d247424083a01c110f09e16498bb973e73f
 purpose: Engineering validation of bash_only, mcp_one_hop, and mcp_ppr.
 selection_seed: 20261130-three-arm-v1
 source_manifest: examples/gate-b/three-arm/source-three-arm.json
