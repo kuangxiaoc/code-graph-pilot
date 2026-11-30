@@ -20,7 +20,7 @@ def rank_ppr(
     snapshot: GraphSnapshot,
     seeds: SeedResult,
     *,
-    max_nodes: int,
+    max_nodes: int | None = None,
     alpha: float = ALPHA,
     max_iter: int = MAX_ITER,
     tol: float = TOL,
@@ -29,7 +29,9 @@ def rank_ppr(
         return []
     if not 0.0 < alpha < 1.0:
         raise ValueError("alpha must be between 0 and 1")
-    if max_iter <= 0 or tol <= 0.0 or max_nodes <= 0:
+    if max_iter <= 0 or tol <= 0.0 or (
+        max_nodes is not None and max_nodes <= 0
+    ):
         raise ValueError("PPR iteration, tolerance, and node limit must be positive")
 
     nodes = {node.uid for node in snapshot.nodes}
@@ -95,4 +97,4 @@ def rank_ppr(
         and node_by_uid[uid].kind != "module"
     ]
     ranked.sort(key=lambda item: (-item.score, item.uid))
-    return ranked[:max_nodes]
+    return ranked[:max_nodes] if max_nodes is not None else ranked

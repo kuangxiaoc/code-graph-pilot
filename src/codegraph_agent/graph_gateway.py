@@ -13,9 +13,11 @@ from codegraph_agent.graph_index import (
     load_graph_snapshot,
 )
 from codegraph_agent.manifest import LoadedManifest
+from codegraph_agent.mcp_service import LoadedMCPService
 from codegraph_agent.retrieval import (
     ContextBudget,
     RetrievalError,
+    SeedIndex,
     build_context,
 )
 from codegraph_agent.tool_protocol import MAX_QUERY_BYTES
@@ -59,9 +61,40 @@ class GraphContextGateway:
                 raise GraphGatewayError(
                     "graph snapshot contains an invalid source file entry"
                 )
+        try:
+            self.seed_index = SeedIndex.build(self.snapshot, self.source_root)
+        except RetrievalError as exc:
+            raise GraphGatewayError(
+                f"cannot build graph source index: {exc}"
+            ) from exc
 
     @classmethod
-    def from_manifest(cls, manifest: LoadedManifest) -> "GraphContextGateway":
+    def from_manifest(
+        cls,
+        manifest: LoadedManifest | LoadedMCPService,
+    ) -> "GraphContextGateway":
+        if isinstance(manifest, LoadedMCPService):
+            try:
+                snapshot = load_graph_snapshot(manifest.graph_snapshot_path)
+            except GraphSnapshotError as exc:
+                raise GraphGatewayError(
+                    f"cannot load graph snapshot: {exc}"
+                ) from exc
+            if snapshot.sha256 != manifest.snapshot_sha256:
+                raise GraphGatewayError(
+                    "graph snapshot hash does not match MCP service manifest"
+                )
+            return cls(
+                snapshot=snapshot,
+                source_root=manifest.graph_source_root,
+                method=manifest.method,
+                budget=ContextBudget(
+                    max_nodes=manifest.max_nodes,
+                    max_lines=manifest.max_lines,
+                    max_bytes=manifest.max_bytes,
+                ),
+            )
+
         if (
             manifest.experiment is None
             or manifest.experiment.graph is None
@@ -131,6 +164,7 @@ class GraphContextGateway:
                 issue=query,
                 method=self.method,
                 budget=self.budget,
+                seed_index=self.seed_index,
             )
         except RetrievalError as exc:
             message = str(exc)

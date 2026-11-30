@@ -5,11 +5,13 @@ import json
 from pathlib import Path
 from typing import Annotated, Sequence
 
+import yaml
 from mcp.server.mcpserver import MCPServer
 from pydantic import Field
 
 from codegraph_agent.graph_gateway import GraphContextGateway
-from codegraph_agent.manifest import load_manifest
+from codegraph_agent.manifest import LoadedManifest, load_manifest
+from codegraph_agent.mcp_service import LoadedMCPService, load_mcp_service
 from codegraph_agent.tool_protocol import (
     CODEGRAPH_CONTEXT_TOOL,
     MAX_QUERY_BYTES,
@@ -22,8 +24,21 @@ _QUERY_DESCRIPTION = (
 )
 
 
+def _load_service_config(
+    path: str | Path,
+) -> LoadedManifest | LoadedMCPService:
+    manifest_path = Path(path).expanduser().resolve()
+    try:
+        payload = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError):
+        payload = None
+    if isinstance(payload, dict) and payload.get("kind") == "codegraph_mcp_service":
+        return load_mcp_service(manifest_path)
+    return load_manifest(manifest_path)
+
+
 def build_server(manifest_path: str | Path) -> MCPServer:
-    manifest = load_manifest(manifest_path)
+    manifest = _load_service_config(manifest_path)
     gateway = GraphContextGateway.from_manifest(manifest)
     function = CODEGRAPH_CONTEXT_TOOL["function"]
     server = MCPServer(

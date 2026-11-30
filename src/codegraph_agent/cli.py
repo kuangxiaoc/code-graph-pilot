@@ -14,7 +14,15 @@ from codegraph_agent.manifest import (
     ManifestError,
     load_manifest,
 )
-from codegraph_agent.mcp_client import MCPGraphContextClient
+from codegraph_agent.mcp_client import (
+    MCPGraphClientError,
+    MCPGraphContextClient,
+)
+from codegraph_agent.mcp_service import (
+    MCPServiceError,
+    load_mcp_service,
+    prepare_mcp_service,
+)
 from codegraph_agent.runner import run_gate_a
 from codegraph_agent.runtime_config import (
     build_mini_config,
@@ -53,6 +61,27 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--runs-dir", type=Path, default=Path("runs"))
     run.add_argument("--env-file", type=Path, default=Path(".env"))
     run.add_argument("--dry-run", action="store_true")
+
+    prepare_mcp = subparsers.add_parser(
+        "prepare-mcp",
+        help="Build an immutable MCP service bundle from a clean Git checkout.",
+    )
+    prepare_mcp.add_argument("--repo-root", type=Path, required=True)
+    prepare_mcp.add_argument("--repo-url", required=True)
+    prepare_mcp.add_argument("--commit", required=True)
+    prepare_mcp.add_argument(
+        "--method",
+        choices=("one_hop", "ppr"),
+        default="ppr",
+    )
+    prepare_mcp.add_argument("--output-dir", type=Path, required=True)
+    prepare_mcp.add_argument("--print-config", action="store_true")
+
+    validate_mcp = subparsers.add_parser(
+        "validate-mcp",
+        help="Validate a standalone MCP service manifest and stdio handshake.",
+    )
+    validate_mcp.add_argument("--manifest", type=Path, required=True)
     return parser
 
 
@@ -201,6 +230,47 @@ def _validate_gate_b(manifests: list[LoadedManifest]) -> dict:
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
+        if args.command == "prepare-mcp":
+            result = prepare_mcp_service(
+                repo_root=args.repo_root,
+                repo_url=args.repo_url,
+                base_commit=args.commit,
+                method=args.method,
+                output_dir=args.output_dir,
+            )
+            if args.print_config:
+                config_path = args.output_dir.expanduser().resolve() / "mcp-config.json"
+                sys.stdout.write(config_path.read_text(encoding="utf-8"))
+            else:
+                _emit(result)
+            return 0
+
+        if args.command == "validate-mcp":
+            service = load_mcp_service(args.manifest)
+            client = MCPGraphContextClient.from_service(service)
+            try:
+                client.start()
+                metadata = client.metadata
+            finally:
+                client.stop()
+            _emit(
+                {
+                    "status": "validated-mcp",
+                    "repo_url": service.repo_url,
+                    "base_commit": service.base_commit,
+                    "method": service.method,
+                    "snapshot_sha256": service.snapshot_sha256,
+                    "source_root": str(service.graph_source_root),
+                    "transport": metadata["transport"],
+                    "mcp_version": metadata["mcp_version"],
+                    "tool_schema_sha256": metadata["tool_schema_sha256"],
+                    "listed_tool_schema_sha256": metadata[
+                        "listed_tool_schema_sha256"
+                    ],
+                }
+            )
+            return 0
+
         if args.command == "validate-gate-b":
             manifests = [
                 load_manifest(path) for path in args.manifests
@@ -301,7 +371,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         _emit(result)
         return 0 if result["status"] == "pass" else 1
-    except (ManifestError, FileExistsError, OSError, ValueError) as exc:
+    except (
+        FileExistsError,
+        MCPGraphClientError,
+        MCPServiceError,
+        ManifestError,
+        OSError,
+        ValueError,
+    ) as exc:
         sys.stderr.write(f"error: {exc}\n")
         return 2
 

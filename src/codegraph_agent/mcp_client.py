@@ -15,6 +15,7 @@ from mcp import ClientSession, types
 from mcp.client.stdio import StdioServerParameters, stdio_client
 
 from codegraph_agent.manifest import LoadedManifest
+from codegraph_agent.mcp_service import LoadedMCPService
 from codegraph_agent.tool_protocol import (
     CODEGRAPH_CONTEXT_TOOL,
     MAX_QUERY_BYTES,
@@ -31,16 +32,21 @@ class MCPGraphClientError(RuntimeError):
 
 
 class MCPGraphContextClient:
-    def __init__(self, manifest: LoadedManifest) -> None:
-        if (
+    def __init__(
+        self,
+        manifest: LoadedManifest | LoadedMCPService,
+    ) -> None:
+        if isinstance(manifest, LoadedManifest) and (
             manifest.experiment is None
             or manifest.experiment.graph is None
             or manifest.experiment.arm == "bash_only"
         ):
             raise MCPGraphClientError("manifest does not select a graph arm")
         self.manifest = manifest
-        self.timeout_seconds = float(
-            manifest.limits.command_timeout_seconds
+        self.timeout_seconds = (
+            float(manifest.limits.command_timeout_seconds)
+            if isinstance(manifest, LoadedManifest)
+            else 30.0
         )
         self._thread: threading.Thread | None = None
         self._loop: asyncio.AbstractEventLoop | None = None
@@ -61,6 +67,13 @@ class MCPGraphContextClient:
         manifest: LoadedManifest,
     ) -> "MCPGraphContextClient":
         return cls(manifest)
+
+    @classmethod
+    def from_service(
+        cls,
+        service: LoadedMCPService,
+    ) -> "MCPGraphContextClient":
+        return cls(service)
 
     @property
     def metadata(self) -> dict[str, Any]:
