@@ -563,6 +563,24 @@ span 去重、文件聚合并执行输出预算。
 
 **Estimated scope:** L
 
+## Task 17: 三臂扩展前的 Harness 加固
+
+**Description:** 修复 Task 16 暴露的镜像 tracked 改动、验证未执行记录和图输出截断
+口径问题，为后续三臂重复实验提供稳定的运行与证据链路。
+
+**Acceptance criteria:**
+
+- [x] Agent 与验证容器校验 HEAD 后，将镜像 tracked 改动归一化到 manifest commit；
+- [x] 运行产物记录归一化状态和原始差异 SHA-256；
+- [x] Agent 创建前失败写出结构化 `verification.status=not_run`；
+- [x] `truncated` 只描述最终选择集的渲染预算或去重，不再比较全量排名候选；
+- [x] 现有 runner/retrieval 聚焦测试通过；
+- [x] Sphinx 官方 gold/test patch 在禁网 fresh container 中通过 `1 passed`。
+
+**Dependencies:** Task 16
+
+**Estimated scope:** S
+
 ## Risks and Mitigations
 
 | Risk | Impact | Mitigation |
@@ -580,13 +598,14 @@ span 去重、文件聚合并执行输出预算。
 
 ## Open Questions
 
-1. Sphinx 镜像的 clean-worktree 问题和其余 7 次验证失败，应分别通过镜像、任务样本、
-   提示还是步数预算修正？
+1. 下一阶段所说的“3 个任务类型”是指 `bash_only`、`mcp_one_hop`、`mcp_ppr`
+   三个实验臂，还是三类任务样本；冻结矩阵前需要明确。
 2. 模型 API 的 token usage 已完整返回，但供应商账单成本仍不可得；扩大实验前是否
    需要独立账务证据？
 3. Neo4j 是否在 Gate C 之前恢复为交互式展示后端；Gate B 不依赖它。
 
 ## Immediate Next Action
 
-审阅 Task 16 的 16-run 证据，再决定修正失败样本后扩大重复、继续当前工程展示，或
-停止 PPR 效果比较。任何后续效果比较都必须在模型运行前重新冻结样本和失败规则。
+确认“3 个任务类型”的准确含义与 12 个新任务的分层方式，然后为
+`12 tasks × 3 arms × 3 repeats = 108 runs` 冻结样本、哈希、顺序、预算和基础设施
+重跑规则。当前 8 个任务只作回归集；第一阶段结果只用于修正工程问题。

@@ -126,10 +126,19 @@ Agent 创建前失败。10 次实际图调用共返回 110,070 bytes，没有 `n
   commit 上仍带有 tracked 修改 `setup.py` 和 `tox.ini`；具体文件名来自运行后的
   外部只读镜像检查，不是 run trace 中的字段。两臂的 `verification.json` 均为空
   对象，因此不计入“完整独立验证”的 14 个 run。
+- Sphinx 的后续无模型复核在一次性禁网容器中先执行 `git reset --hard HEAD`，
+  再应用官方 gold patch 和 test patch；官方测试返回 0，结果为 `1 passed`。这说明
+  Task 16 的 Sphinx 失败来自运行器对镜像 tracked 改动的处理，不是 gold patch
+  或测试环境不可用。运行器已改为记录并归一化这类镜像差异。
 - 其余 14 个 run 都生成了非空 patch；14/14 的主 patch 和 test patch 均成功应用。
 - 这 14 个 run 中 7 个官方测试返回 0，7 个返回 1。
+- 这 7 次测试失败均满足主 patch apply 返回 0、test patch apply 返回 0，且失败输出
+  包含对应官方测试断言；它们继续作为 Agent 失败结果保留，不作基础设施重跑。
 - 没有 agent、MCP、patch apply、security 或 cleanup 阶段失败。
 - Trace 退出状态为 `Submitted=8`、`LimitsExceeded=6`、`AgentNotCreated=2`。
+- Task 16 中图调用的 `truncated=true` 来自旧实现把全部排名候选数与最终渲染节点数
+  比较，不等价于输出预算耗尽。该历史字段保持原值；后续实现已改为只按最终选择集
+  判断输出截断。
 
 ## 解释限制
 

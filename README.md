@@ -63,6 +63,10 @@ Task 16 又在模型运行前把真实 Agent 试用扩大到 8 个任务、`bash
 Sphinx 两臂均在镜像 clean-worktree 检查处失败，不能把该配对用于 Agent 行为归因；
 另外 7 次失败都是 patch 可应用但官方测试返回 1。完整矩阵和限制见
 [`task16-agent-trial-results.md`](docs/knowledge/task16-agent-trial-results.md)。
+Task 16 之后已验证该 Sphinx 镜像的 tracked 改动可在一次性容器内安全归一化到
+manifest commit；使用官方 gold patch 和 test patch 的 fresh-container smoke 返回
+`1 passed`。运行器现已记录镜像归一化摘要，并为未进入验证阶段的 run 写入结构化
+`verification.status=not_run`。
 
 本机归档内容用于历史追溯和按需迁移，不是当前活动代码，也不是仓库交付内容。
 

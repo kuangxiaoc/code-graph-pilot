@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import secrets
@@ -60,7 +61,7 @@ def _assert_clean_snapshot(
     manifest: LoadedManifest,
     *,
     stage: str,
-) -> str:
+) -> dict[str, Any]:
     head = _command(environment, "git rev-parse HEAD", stage=stage)
     actual_commit = str(head.get("output", "")).strip()
     if actual_commit != manifest.task.base_commit:
@@ -73,9 +74,33 @@ def _assert_clean_snapshot(
         "git status --porcelain --untracked-files=no",
         stage=stage,
     )
-    if str(status.get("output", "")).strip():
-        raise GateARunError(stage, "container worktree is not clean")
-    return actual_commit
+    pre_reset_status = str(status.get("output", "")).strip()
+    pre_reset_diff = ""
+    if pre_reset_status:
+        diff = _command(
+            environment,
+            "git diff --binary --no-ext-diff HEAD -- .",
+            stage=stage,
+        )
+        pre_reset_diff = str(diff.get("output", ""))
+        _command(environment, "git reset --hard HEAD", stage=stage)
+        normalized_status = _command(
+            environment,
+            "git status --porcelain --untracked-files=no",
+            stage=stage,
+        )
+        if str(normalized_status.get("output", "")).strip():
+            raise GateARunError(stage, "container worktree is not clean")
+    return {
+        "head": actual_commit,
+        "tracked_changes_reset": bool(pre_reset_status),
+        "pre_reset_status": pre_reset_status,
+        "pre_reset_diff_sha256": (
+            hashlib.sha256(pre_reset_diff.encode("utf-8")).hexdigest()
+            if pre_reset_diff
+            else ""
+        ),
+    }
 
 
 def _export_patch(environment: Any) -> str:
@@ -210,7 +235,7 @@ def _verify_patch(
     patch_path: Path,
     test_patch_path: Path | None,
 ) -> dict[str, Any]:
-    actual_commit = _assert_clean_snapshot(
+    baseline = _assert_clean_snapshot(
         environment,
         manifest,
         stage="verification",
@@ -220,7 +245,9 @@ def _verify_patch(
         {"command": f"git apply --binary {_PATCH_DESTINATION}"}
     )
     verification: dict[str, Any] = {
-        "base_commit": actual_commit,
+        "status": "completed",
+        "base_commit": baseline["head"],
+        "baseline_normalization": baseline,
         "patch_sha256": sha256_file(patch_path),
         "apply": {
             "command": f"git apply --binary {_PATCH_DESTINATION}",
@@ -365,6 +392,7 @@ def run_gate_a(
     agent: Any | None = None
     raw_trace: dict[str, Any] = {}
     verification: dict[str, Any] = {}
+    agent_baseline: dict[str, Any] = {}
     patch_text = ""
     patch_sha256 = ""
     status = "fail"
@@ -405,7 +433,7 @@ def run_gate_a(
             config["environment"],
             default_type="docker",
         )
-        _assert_clean_snapshot(
+        agent_baseline = _assert_clean_snapshot(
             agent_environment,
             manifest,
             stage="environment",
@@ -549,6 +577,12 @@ def run_gate_a(
 
     if not raw_trace:
         raw_trace = _serialize_trace(agent)
+    if not verification:
+        verification = {
+            "status": "not_run",
+            "failure_stage": failure_stage,
+            "failure_message": failure_message,
+        }
     wall_time_seconds = round(time.monotonic() - started_monotonic, 3)
     result = {
         "status": status,
@@ -565,6 +599,8 @@ def run_gate_a(
         "tests_passed": bool(verification.get("tests_passed", False)),
         "secret_leak_detected": secret_leak_detected,
     }
+    if agent_baseline:
+        result["baseline_normalization"] = agent_baseline
     if manifest.experiment is not None:
         result["arm"] = manifest.experiment.arm
         if graph_gateway is not None:

@@ -268,6 +268,21 @@ PPR 的 8 个 run 都启动了 MCP stdio server，其中 6 个实际调用了图
 任务仍是固定便利样本，只支持描述性配对结论，不支持统计显著性、SWE-bench 总体
 通过率或 PPR 效果声明。
 
+### Task 17: 三臂扩展前的 Harness 加固
+
+Sphinx 镜像在固定 base commit 的 `setup.py` 和 `tox.ini` 上带 tracked 改动。
+Agent 与验证容器启动时先校验 HEAD，再将 tracked worktree 归一化到该 commit；
+运行产物记录归一化前后的状态和差异 SHA-256。无模型复核应用官方 gold patch 与
+test patch 后得到 `1 passed`。
+
+Agent 创建前失败时，`verification.json` 不再为空，而是写入
+`status=not_run`、失败阶段和失败原因。检索输出中的 `truncated` 只表示最终选择集
+受到渲染预算或去重影响，不再把“全量排名候选多于展示节点”误报为截断。Task 16
+已有的 `truncated=true` 保留为旧实现原始记录，不回写。
+
+这些修正完成后，才允许冻结下一阶段的三臂矩阵。Task 16 的 8 个任务继续作为回归
+集，不用于新阶段的总体效果结论。
+
 ## 安全不变量
 
 - Agent 容器使用 `--network none`；

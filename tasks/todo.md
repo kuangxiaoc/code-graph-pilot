@@ -62,5 +62,6 @@
 - [x] Task 14: 多源 seed、全量排名后文件聚合
 - [x] Task 15: 六条 issue 与五条真实 Agent 轨迹查询的固定离线消融
 - [x] Task 16: 冻结并运行八个任务的 `bash_only`/`mcp_ppr` 配对试用
+- [x] Task 17: 加固镜像归一化、未执行验证记录和图输出截断口径
 - [x] 外部 Agent 快速接入文档
 - [x] 将五条 raw trace 查询补入固定离线协议

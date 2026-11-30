@@ -777,5 +777,5 @@ def build_context(
         query=issue,
         seeds=seeds,
         budget=effective_budget,
-        candidate_count=len(ranked),
+        candidate_count=len(selected),
     )
