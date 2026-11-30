@@ -1,0 +1,38 @@
+schema_version: 1
+run_id: three-arm-django--django-15380-mcp-one-hop
+task:
+  id: django__django-15380
+  repo_url: https://github.com/django/django.git
+  base_commit: 71e7c8e73712419626f1c2b6ec036e8559a2d667
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-15380@sha256:b9a641d2b0eb319619a39d4f26f58aaf7bda0c01a6654c9d183b1f791da44152
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel
+    1
+  protected_paths:
+  - tests/migrations/test_autodetector.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: one_hop
+  graph:
+    snapshot_file: snapshot.json
+    snapshot_sha256: ab96a449eba643c3c7c6a8762c32465fdc2bbf6d3d6d789dcfe678e120fca530
+    source_root: ../../../../source/django__django-15380
+    max_nodes: 12
+    max_lines: 240
+    max_bytes: 24000

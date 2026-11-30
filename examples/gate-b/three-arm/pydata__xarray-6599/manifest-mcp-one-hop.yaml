@@ -1,0 +1,37 @@
+schema_version: 1
+run_id: three-arm-pydata--xarray-6599-mcp-one-hop
+task:
+  id: pydata__xarray-6599
+  repo_url: https://github.com/pydata/xarray.git
+  base_commit: 6bb2b855498b5c68d7cca8cceb710365d58e6048
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.pydata__xarray-6599@sha256:86a89143c6b988699880544d5333cc04dbd5e18ded660c332f13cdbb084212d0
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: pytest -rA
+  protected_paths:
+  - xarray/tests/test_computation.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: one_hop
+  graph:
+    snapshot_file: snapshot.json
+    snapshot_sha256: f892c35f26cb4e997f111dc816263c10676110bc42271c9fa43e3d41ef4af0c7
+    source_root: ../../../../source/pydata__xarray-6599
+    max_nodes: 12
+    max_lines: 240
+    max_bytes: 24000

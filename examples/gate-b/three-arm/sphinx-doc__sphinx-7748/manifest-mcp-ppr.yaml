@@ -1,0 +1,38 @@
+schema_version: 1
+run_id: three-arm-sphinx-doc--sphinx-7748-mcp-ppr
+task:
+  id: sphinx-doc__sphinx-7748
+  repo_url: https://github.com/sphinx-doc/sphinx.git
+  base_commit: 9988d5ce267bf0df4791770b469431b1fb00dcdd
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.sphinx-doc__sphinx-7748@sha256:d7e2131e3b4b0211ccae67fca2d2b91d2b02bba8fe80f76de4798ddb25bb618d
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: tox --current-env -epy39 -v --
+  protected_paths:
+  - tests/roots/test-ext-autodoc/target/docstring_signature.py
+  - tests/test_ext_autodoc_configs.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: ppr
+  graph:
+    snapshot_file: snapshot.json
+    snapshot_sha256: d8a4a97b659333611aeaada3bea2e8b2ff58400682fd0aa8053b20a947269871
+    source_root: ../../../../source/sphinx-doc__sphinx-7748
+    max_nodes: 12
+    max_lines: 240
+    max_bytes: 24000

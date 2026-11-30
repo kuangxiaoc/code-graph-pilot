@@ -1,0 +1,37 @@
+schema_version: 1
+run_id: three-arm-astropy--astropy-14995-mcp-one-hop
+task:
+  id: astropy__astropy-14995
+  repo_url: https://github.com/astropy/astropy.git
+  base_commit: b16c7d12ccbc7b2d20364b89fb44285bcbfede54
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.astropy__astropy-14995@sha256:adca9052706170bc3aeab0cead178e25e5b16693f72fd5bb16a22183deff4dce
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: pytest -rA
+  protected_paths:
+  - astropy/nddata/mixins/tests/test_ndarithmetic.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: one_hop
+  graph:
+    snapshot_file: snapshot.json
+    snapshot_sha256: 137eb9b6f6a79e8b710c6cd63509b988dad2f8662a054d5b9bbb2ec4925f044f
+    source_root: ../../../../source/astropy__astropy-14995
+    max_nodes: 12
+    max_lines: 240
+    max_bytes: 24000

@@ -1,0 +1,38 @@
+schema_version: 1
+run_id: three-arm-sphinx-doc--sphinx-8595-mcp-one-hop
+task:
+  id: sphinx-doc__sphinx-8595
+  repo_url: https://github.com/sphinx-doc/sphinx.git
+  base_commit: b19bce971e82f2497d67fdacdeca8db08ae0ba56
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.sphinx-doc__sphinx-8595@sha256:a9acd43f02011ca3674a89c35de28d083116e52f2d36be27b5c4b992eda7810a
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: tox --current-env -epy39 -v --
+  protected_paths:
+  - tests/roots/test-ext-autodoc/target/empty_all.py
+  - tests/test_ext_autodoc_automodule.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: one_hop
+  graph:
+    snapshot_file: snapshot.json
+    snapshot_sha256: e9e667fff2c5707011496b3083da30ee4e57726b8a68a176124ccb0e2787e08a
+    source_root: ../../../../source/sphinx-doc__sphinx-8595
+    max_nodes: 12
+    max_lines: 240
+    max_bytes: 24000

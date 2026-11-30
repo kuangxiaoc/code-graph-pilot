@@ -1,0 +1,31 @@
+schema_version: 1
+run_id: three-arm-mwaskom--seaborn-3187-bash-only
+task:
+  id: mwaskom__seaborn-3187
+  repo_url: https://github.com/mwaskom/seaborn.git
+  base_commit: 22cdfb0c93f8ec78492d87edb810f10cb7f57a31
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.mwaskom__seaborn-3187@sha256:26f5dff01216a3f7fcba53e941718419029f0f221bc3879333bf8a82d838b971
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: pytest --no-header -rA
+  protected_paths:
+  - tests/_core/test_plot.py
+  - tests/test_relational.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: bash_only

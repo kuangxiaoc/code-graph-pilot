@@ -1,0 +1,30 @@
+schema_version: 1
+run_id: three-arm-pylint-dev--pylint-4970-bash-only
+task:
+  id: pylint-dev__pylint-4970
+  repo_url: https://github.com/pylint-dev/pylint.git
+  base_commit: 40cc2ffd7887959157aaf469e09585ec2be7f528
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.pylint-dev__pylint-4970@sha256:c14a9bcb39750a4188f193c38fd6fafdd4c6de0132e5049b72c05cf664d4acc1
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: pytest -rA
+  protected_paths:
+  - tests/checkers/unittest_similar.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: bash_only

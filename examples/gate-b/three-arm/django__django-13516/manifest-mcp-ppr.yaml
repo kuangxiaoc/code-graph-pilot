@@ -1,0 +1,39 @@
+schema_version: 1
+run_id: three-arm-django--django-13516-mcp-ppr
+task:
+  id: django__django-13516
+  repo_url: https://github.com/django/django.git
+  base_commit: b7da588e883e12b8ac3bb8a486e654e30fc1c6c8
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-13516@sha256:8b6cf273f7bc1128470805b781bd98d202f2ebb8b526085aedce5a6382012a1e
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel
+    1
+  protected_paths:
+  - tests/user_commands/management/commands/outputwrapper.py
+  - tests/user_commands/tests.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: ppr
+  graph:
+    snapshot_file: snapshot.json
+    snapshot_sha256: 05f3ab66ab5c43bb8d813efc3357b0e18b701b2c9a498d66a692450bf7051e30
+    source_root: ../../../../source/django__django-13516
+    max_nodes: 12
+    max_lines: 240
+    max_bytes: 24000

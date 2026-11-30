@@ -1,0 +1,1628 @@
+{
+  "dataset": {
+    "csv_sha256": "272d695f1b67beea4b7834019b22ff4a58d7a88df834da48a7a8c8d1b2ec96d7",
+    "mirror": "harrywang/swe-bench-verified",
+    "mirror_version": 1,
+    "official": "princeton-nlp/SWE-bench_Verified"
+  },
+  "schema_version": 1,
+  "selection": {
+    "quotas": {
+      "astropy/astropy": 2,
+      "django/django": 5,
+      "matplotlib/matplotlib": 2,
+      "mwaskom/seaborn": 1,
+      "pallets/flask": 1,
+      "psf/requests": 1,
+      "pydata/xarray": 2,
+      "pylint-dev/pylint": 1,
+      "pytest-dev/pytest": 2,
+      "scikit-learn/scikit-learn": 2,
+      "sphinx-doc/sphinx": 2,
+      "sympy/sympy": 3
+    },
+    "rule": "Exclude Task 16 and Gate A. Within every repository, rank sha256(seed + ':' + instance_id) and select the repository quota. All 12 repositories are represented. Retrieval preflight outcomes do not affect selection.",
+    "seed": "20261130-three-arm-v1",
+    "selection_script_sha256": "cbcc3e69e541bf3be4edbef6915cb82a976d12ede5a4f1188b98ea15a67eac7f"
+  },
+  "tasks": [
+    {
+      "base_commit": "b7da588e883e12b8ac3bb8a486e654e30fc1c6c8",
+      "fail_to_pass": [
+        "test_outputwrapper_flush (user_commands.tests.CommandTests)"
+      ],
+      "gold_files": [
+        "django/core/management/base.py"
+      ],
+      "gold_patch_sha256": "ef3437197cdd0f1fb047d03be50ff2a5e6c4ace221a641f4a0bc8b629831d67a",
+      "graph": {
+        "edges": 108924,
+        "files": 2678,
+        "nodes": 41159,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-13516@sha256:8b6cf273f7bc1128470805b781bd98d202f2ebb8b526085aedce5a6382012a1e",
+      "instance_id": "django__django-13516",
+      "issue_sha256": "b2aa69aba131cbff8cc00252876c7fce9fb8226461cdb25a902029535818a40d",
+      "manifests": {
+        "bash_only": "django__django-13516/manifest-bash-only.yaml",
+        "mcp_one_hop": "django__django-13516/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "django__django-13516/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 43,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2705,
+          "output_bytes": 10812,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 2726,
+          "output_bytes": 10898,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "tests/user_commands/management/commands/outputwrapper.py",
+        "tests/user_commands/tests.py"
+      ],
+      "repo": "django/django",
+      "repo_url": "https://github.com/django/django.git",
+      "snapshot_file_sha256": "d41e72337c5be3d9a63b415bb2abe5dff0a70303761faca94bf73ce0153f1c06",
+      "snapshot_sha256": "05f3ab66ab5c43bb8d813efc3357b0e18b701b2c9a498d66a692450bf7051e30",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "b2aa69aba131cbff8cc00252876c7fce9fb8226461cdb25a902029535818a40d",
+      "source_root": "source/django__django-13516",
+      "source_tree_sha256": "022571ba982d95c530bb4b28f813e39a4fa70842da1054b159574f7be87790c2",
+      "test_contract": {
+        "eval_commands": [
+          "sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen && locale-gen",
+          "export LANG=en_US.UTF-8",
+          "export LANGUAGE=en_US:en",
+          "export LC_ALL=en_US.UTF-8"
+        ],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "django",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1",
+        "test_directives": [
+          "user_commands.management.commands.outputwrapper",
+          "user_commands.tests"
+        ]
+      },
+      "test_ids_sha256": "2ab1b287e51085beec6f052a8b0d1a46ffb31da2ff2873f87b3584f3ba829a42",
+      "test_patch_sha256": "a3304598d50dd1efa0dc8f0fbb2017e1875b5b031dc3e0310fca10f6133f503e"
+    },
+    {
+      "base_commit": "d26b2424437dabeeca94d7900b37d2df4410da0c",
+      "fail_to_pass": [
+        "test_ascii_validator (auth_tests.test_validators.UsernameValidatorsTests)",
+        "test_unicode_validator (auth_tests.test_validators.UsernameValidatorsTests)",
+        "test_help_text (auth_tests.test_validators.UserAttributeSimilarityValidatorTest)"
+      ],
+      "gold_files": [
+        "django/contrib/auth/validators.py"
+      ],
+      "gold_patch_sha256": "cf203df5a90df3747f2d9a59cb0d02620d70228c29cb0c3477e5509056c19c09",
+      "graph": {
+        "edges": 100448,
+        "files": 2548,
+        "nodes": 38297,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-11099@sha256:f1aace6a4ae7d79a561487c133b0a37c663c568b1e60299ae07125efd28f16ba",
+      "instance_id": "django__django-11099",
+      "issue_sha256": "b0526bc6d9268fe373bf624621c8d5f560fc6b0ffae7e64b460d84f6726f3ed5",
+      "manifests": {
+        "bash_only": "django__django-11099/manifest-bash-only.yaml",
+        "mcp_one_hop": "django__django-11099/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "django__django-11099/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 19,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 974,
+          "output_bytes": 3874,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": false
+        },
+        "ppr": {
+          "estimated_tokens": 894,
+          "output_bytes": 3558,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": false
+        }
+      },
+      "protected_paths": [
+        "tests/auth_tests/test_validators.py"
+      ],
+      "repo": "django/django",
+      "repo_url": "https://github.com/django/django.git",
+      "snapshot_file_sha256": "879730dde9093586c8e98de3c3ad11f4941bcf7524834c874921cd9ee5ee3ad5",
+      "snapshot_sha256": "4103ec37b06d066fbd8b807527bf191680725d9ce5e37dd1740c6cbd0ef87edf",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "b0526bc6d9268fe373bf624621c8d5f560fc6b0ffae7e64b460d84f6726f3ed5",
+      "source_root": "source/django__django-11099",
+      "source_tree_sha256": "7b9929d91fe0a5fb50e957292a0fecf0f6c3a4adcaa4258dcac52242ad141478",
+      "test_contract": {
+        "eval_commands": [
+          "sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen && locale-gen",
+          "export LANG=en_US.UTF-8",
+          "export LANGUAGE=en_US:en",
+          "export LC_ALL=en_US.UTF-8"
+        ],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "django",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1",
+        "test_directives": [
+          "auth_tests.test_validators"
+        ]
+      },
+      "test_ids_sha256": "60a3a7b4e7680747ac67e819ce574ea1395b3e9d4dc734ded5349431020e236f",
+      "test_patch_sha256": "04959a592788c803778193589f239dfcc5f7caa80597363dca6f2504debfb238"
+    },
+    {
+      "base_commit": "60a7bd89860e504c0c33b02c78edcac87f6d1b5a",
+      "fail_to_pass": [
+        "test_custom_form_saves_many_to_many_field (auth_tests.test_forms.UserCreationFormTest)"
+      ],
+      "gold_files": [
+        "django/contrib/auth/forms.py"
+      ],
+      "gold_patch_sha256": "c4b7770ef756f3a5ab62b68afe57275f518feaff4299c95dd4844be7586d1199",
+      "graph": {
+        "edges": 120576,
+        "files": 2754,
+        "nodes": 44680,
+        "residual_files": 1
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-16333@sha256:bf337dc1394c98a99dbb4ec7f9a0b787ae21d64a55d9f135f6e8fc972e47f3c8",
+      "instance_id": "django__django-16333",
+      "issue_sha256": "603fcbce6271954ca24171d4ae19dcaba962abf158fc04f53d3fd18dbcd20cb3",
+      "manifests": {
+        "bash_only": "django__django-16333/manifest-bash-only.yaml",
+        "mcp_one_hop": "django__django-16333/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "django__django-16333/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 87,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2320,
+          "output_bytes": 9266,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 334,
+          "output_bytes": 1319,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": false
+        }
+      },
+      "protected_paths": [
+        "tests/auth_tests/test_forms.py"
+      ],
+      "repo": "django/django",
+      "repo_url": "https://github.com/django/django.git",
+      "snapshot_file_sha256": "320356f0701c2f30a0d53f78e6d4d36cba285240ecd911737cca46fb2f6a50b7",
+      "snapshot_sha256": "667fd73a00dd0ef5f345fc7f66753fb3f324e13279f245bccd04f211950f1f2a",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "603fcbce6271954ca24171d4ae19dcaba962abf158fc04f53d3fd18dbcd20cb3",
+      "source_root": "source/django__django-16333",
+      "source_tree_sha256": "35e606eb104de3d767c51a7b919ecb4b53a6506ae9a642501fd42a3849ea38ce",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "django",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1",
+        "test_directives": [
+          "auth_tests.test_forms"
+        ]
+      },
+      "test_ids_sha256": "22328f2d8ce44b61fa3ef002a975e69e6d9938c67a7e05092f98e20607418b63",
+      "test_patch_sha256": "fbcff6b103cab413925e7b034f088b36dbdae37a5d39037fe10a12caaac395bb"
+    },
+    {
+      "base_commit": "71e7c8e73712419626f1c2b6ec036e8559a2d667",
+      "fail_to_pass": [
+        "test_rename_field_with_renamed_model (migrations.test_autodetector.AutodetectorTests)"
+      ],
+      "gold_files": [
+        "django/db/migrations/autodetector.py"
+      ],
+      "gold_patch_sha256": "d4f915993e6751298d27fdf35caa088e5be03cf9ba5dc2dd9dd59728e45f7e6b",
+      "graph": {
+        "edges": 116826,
+        "files": 2732,
+        "nodes": 43558,
+        "residual_files": 1
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-15380@sha256:b9a641d2b0eb319619a39d4f26f58aaf7bda0c01a6654c9d183b1f791da44152",
+      "instance_id": "django__django-15380",
+      "issue_sha256": "53100fe4bc9f478124a2d09309952bdae262d1f27673d79613eaea157cf20191",
+      "manifests": {
+        "bash_only": "django__django-15380/manifest-bash-only.yaml",
+        "mcp_one_hop": "django__django-15380/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "django__django-15380/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 133,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2813,
+          "output_bytes": 11249,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 2480,
+          "output_bytes": 9908,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "tests/migrations/test_autodetector.py"
+      ],
+      "repo": "django/django",
+      "repo_url": "https://github.com/django/django.git",
+      "snapshot_file_sha256": "54cf87bd8627d09f59cdba32878571c523a1f630ea9970fe7270db805ee085d9",
+      "snapshot_sha256": "ab96a449eba643c3c7c6a8762c32465fdc2bbf6d3d6d789dcfe678e120fca530",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "53100fe4bc9f478124a2d09309952bdae262d1f27673d79613eaea157cf20191",
+      "source_root": "source/django__django-15380",
+      "source_tree_sha256": "49ada44103892a8a954f81cdc0fd75659f7bc3cd118595be03ce4a05d154cafd",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "django",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1",
+        "test_directives": [
+          "migrations.test_autodetector"
+        ]
+      },
+      "test_ids_sha256": "1e82a5a5c9cbd7e98c9f830071e9b68699d7ae10e7f7776f585974a7dd4cdfa6",
+      "test_patch_sha256": "d8fe20ab149b03ca43ac49745863a22c3957926551dedc6435e106aeeb965173"
+    },
+    {
+      "base_commit": "37c5b8c07be104fd5288cd87f101e48cb7a40298",
+      "fail_to_pass": [
+        "test_inputs (template_tests.filter_tests.test_floatformat.FunctionTests)"
+      ],
+      "gold_files": [
+        "django/template/defaultfilters.py"
+      ],
+      "gold_patch_sha256": "4365d72ea378ade486b73aa06016bee46cd0c3ed122a34404ce4d66fc4c6a1e2",
+      "graph": {
+        "edges": 120074,
+        "files": 2751,
+        "nodes": 44500,
+        "residual_files": 1
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-15863@sha256:f8f1a4227208d6d3fa198ee76315fd10f15d712ba9e927f4dd4a10387087e9c9",
+      "instance_id": "django__django-15863",
+      "issue_sha256": "1ebdb648984e2cfa5ad5cfa36fddb9ee9dc83e08d602602194b729276ee6a3fc",
+      "manifests": {
+        "bash_only": "django__django-15863/manifest-bash-only.yaml",
+        "mcp_one_hop": "django__django-15863/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "django__django-15863/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 9,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2506,
+          "output_bytes": 10009,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 1345,
+          "output_bytes": 5358,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": false
+        }
+      },
+      "protected_paths": [
+        "tests/template_tests/filter_tests/test_floatformat.py"
+      ],
+      "repo": "django/django",
+      "repo_url": "https://github.com/django/django.git",
+      "snapshot_file_sha256": "e7a421dc5cf4bae67f183d61c3ee3c748206d808a9fd7b9bffa3008bd623baa4",
+      "snapshot_sha256": "b4394cc2d844910ffafd93a79e5884b0edf5117ab930b6956a4c12f9ae83be84",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "1ebdb648984e2cfa5ad5cfa36fddb9ee9dc83e08d602602194b729276ee6a3fc",
+      "source_root": "source/django__django-15863",
+      "source_tree_sha256": "f11e2ae6278e0d962d63a37f7895421c5da5d5798ee60c42d6283805a5df0f14",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "django",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1",
+        "test_directives": [
+          "template_tests.filter_tests.test_floatformat"
+        ]
+      },
+      "test_ids_sha256": "35e8c19dca6099482de3e48b14595da6e8451adb31ec5e546adb612c49359af1",
+      "test_patch_sha256": "bc4d2fb542281042679a69cc02a7cc34095f8fd7f6d5ea9cd93c83d010717646"
+    },
+    {
+      "base_commit": "847735553aeda6e6633f2b32e14ba14ba86887a4",
+      "fail_to_pass": [
+        "test_requests.py::RequestsTestCase::test_DIGESTAUTH_QUOTES_QOP_VALUE",
+        "test_requests.py::RequestsTestCase::test_HTTP_200_OK_GET_ALTERNATIVE",
+        "test_requests.py::RequestsTestCase::test_cookie_sent_on_redirect",
+        "test_requests.py::RequestsTestCase::test_custom_content_type",
+        "test_requests.py::RequestsTestCase::test_params_are_merged_case_sensitive",
+        "test_requests.py::RequestsTestCase::test_user_agent_transfers"
+      ],
+      "gold_files": [
+        "requests/auth.py"
+      ],
+      "gold_patch_sha256": "fdf4dc67f564bc801f1fe74b1e6000a3186f19acec083f7585caef1b58671b12",
+      "graph": {
+        "edges": 2279,
+        "files": 76,
+        "nodes": 967,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.psf__requests-1766@sha256:c8f43fcc8f9ac70fce4f57073209d20c6f5f41bd84a343c4f4a1922c84e26fa9",
+      "instance_id": "psf__requests-1766",
+      "issue_sha256": "90d541e87a05a5135b7ee242c82702e5cad1e2cae9e5571fcbc032d7d6d80682",
+      "manifests": {
+        "bash_only": "psf__requests-1766/manifest-bash-only.yaml",
+        "mcp_one_hop": "psf__requests-1766/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "psf__requests-1766/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 79,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 1603,
+          "output_bytes": 6393,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": false
+        },
+        "ppr": {
+          "estimated_tokens": 2271,
+          "output_bytes": 9081,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "test_requests.py"
+      ],
+      "repo": "psf/requests",
+      "repo_url": "https://github.com/psf/requests.git",
+      "snapshot_file_sha256": "ebd00da92fb131338af705680d87c4973aa07ff13c2e6cce8cbcfa31e9bc44f3",
+      "snapshot_sha256": "a543967b0c37cd4fde7230321ef9f5c5fbbeb4075118d33cd34cd6752a7ca7c7",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "90d541e87a05a5135b7ee242c82702e5cad1e2cae9e5571fcbc032d7d6d80682",
+      "source_root": "source/psf__requests-1766",
+      "source_tree_sha256": "4c42d2547b4e2b74440ba029e2ca6a9f5dcf0862f11584d03f75e5385ea22a36",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install .",
+        "log_parser": "pytest_options",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest -rA",
+        "test_directives": [
+          "test_requests.py"
+        ]
+      },
+      "test_ids_sha256": "6e22a9636985f0c1eaec8ee69657d39c952d4fcb21df63c8bbea646fbcd18f2a",
+      "test_patch_sha256": "8104cc2c46abb076affea41d2f19d40a908fbc696aee3115dfffc5b0354662b4"
+    },
+    {
+      "base_commit": "e8c22f6eac7314be8d92590bfff92ced79ee03e2",
+      "fail_to_pass": [
+        "test_issue_24211"
+      ],
+      "gold_files": [
+        "sympy/physics/units/unitsystem.py"
+      ],
+      "gold_patch_sha256": "070dcd3e530c91549a7b8c94bfe90f67457151c961adca4a021803152592b469",
+      "graph": {
+        "edges": 193260,
+        "files": 1555,
+        "nodes": 48593,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sympy__sympy-24213@sha256:1390f93957d4df3142c4980bbac8ccc2b5fcc90aa48a4bc31174e473ca0fc778",
+      "instance_id": "sympy__sympy-24213",
+      "issue_sha256": "c0a033d0e2bea74640854dd6c70c93fb61e042c6e3dcbe9906bba275ccf0b970",
+      "manifests": {
+        "bash_only": "sympy__sympy-24213/manifest-bash-only.yaml",
+        "mcp_one_hop": "sympy__sympy-24213/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "sympy__sympy-24213/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 31,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2006,
+          "output_bytes": 8007,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": false
+        },
+        "ppr": {
+          "estimated_tokens": 1577,
+          "output_bytes": 6292,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "sympy/physics/units/tests/test_quantities.py"
+      ],
+      "repo": "sympy/sympy",
+      "repo_url": "https://github.com/sympy/sympy.git",
+      "snapshot_file_sha256": "a5bebbda28759a5d487dc38a2c8270028821f448a583da6538a88631c7572bd4",
+      "snapshot_sha256": "a558d2237b8a26b7e7912989dd819fe3d4aba798043733b3bf57636103d0b7dc",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "643ce391df54dc5676bb5ccb2bc1f1a1963be8b0f54cee9bc816a1fe1ca2310b",
+      "source_root": "source/sympy__sympy-24213",
+      "source_tree_sha256": "92756fcbbea89a352c3a3b4e61e25de568ee539329bf1087ebc9aeb61c313bef",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "sympy",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "PYTHONWARNINGS='ignore::UserWarning,ignore::SyntaxWarning' bin/test -C --verbose",
+        "test_directives": [
+          "sympy/physics/units/tests/test_quantities.py"
+        ]
+      },
+      "test_ids_sha256": "ddacaf68772543fcee831817152bd7cf65228fc6917509f0cb94078009410aa7",
+      "test_patch_sha256": "64ea4c6ee44904d8464e5923d38043ae8a56692b70363b322496eeb2e3784686"
+    },
+    {
+      "base_commit": "5e7f1ab4bf58e473e5d7f878eb2b499d7deabd29",
+      "fail_to_pass": [
+        "testing/test_setuponly.py::test_show_fixtures_with_parameters[--setup-only]",
+        "testing/test_setuponly.py::test_show_fixtures_with_parameter_ids[--setup-only]",
+        "testing/test_setuponly.py::test_show_fixtures_with_parameter_ids_function[--setup-only]",
+        "testing/test_setuponly.py::test_show_fixtures_with_parameters[--setup-plan]",
+        "testing/test_setuponly.py::test_show_fixtures_with_parameter_ids[--setup-plan]",
+        "testing/test_setuponly.py::test_show_fixtures_with_parameter_ids_function[--setup-plan]",
+        "testing/test_setuponly.py::test_show_fixtures_with_parameters[--setup-show]",
+        "testing/test_setuponly.py::test_show_fixtures_with_parameter_ids[--setup-show]",
+        "testing/test_setuponly.py::test_show_fixtures_with_parameter_ids_function[--setup-show]",
+        "testing/test_setuponly.py::test_show_fixture_action_with_bytes"
+      ],
+      "gold_files": [
+        "src/_pytest/setuponly.py"
+      ],
+      "gold_patch_sha256": "3c49041a5759e3b82c185699eca4abb784bc4c0df2c99677370d2a3f3f6ee4f2",
+      "graph": {
+        "edges": 12380,
+        "files": 210,
+        "nodes": 5770,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pytest-dev__pytest-7205@sha256:2d3474311e9b4c2d2d13fb07a739d4e18188395eefbb62223ef8f232bd370cad",
+      "instance_id": "pytest-dev__pytest-7205",
+      "issue_sha256": "308d9cf2d89c2bedbca682207ae16dd7a1203742bd66373bcd5926bcc638f7ce",
+      "manifests": {
+        "bash_only": "pytest-dev__pytest-7205/manifest-bash-only.yaml",
+        "mcp_one_hop": "pytest-dev__pytest-7205/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "pytest-dev__pytest-7205/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 16,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 1423,
+          "output_bytes": 5677,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": false
+        },
+        "ppr": {
+          "estimated_tokens": 2583,
+          "output_bytes": 10327,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "testing/test_setuponly.py"
+      ],
+      "repo": "pytest-dev/pytest",
+      "repo_url": "https://github.com/pytest-dev/pytest.git",
+      "snapshot_file_sha256": "8fff8c66249c4d6f4ab6a18a2ed660f1419f5358e60bd144a01986b842a1282f",
+      "snapshot_sha256": "811ebc03480c25ba27b65f3cb34b6464064c368a960c5b851f9b793acc0264f4",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "088371cacf194b0c57058002e7701c7ce885d7c4548fa25d6757305fc33d7ed1",
+      "source_root": "source/pytest-dev__pytest-7205",
+      "source_tree_sha256": "ba0b225b8c49404fa382e81880ea535851860a74cae5e8eca30cb67cb82cb182",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "pytest",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest -rA",
+        "test_directives": [
+          "testing/test_setuponly.py"
+        ]
+      },
+      "test_ids_sha256": "54d4ac5e7f55298b1fcf96c4b7e174d3a5db326bd022a25a103178165e76106e",
+      "test_patch_sha256": "c7bcc2ef1cfc5051c19866d9538d8926f0c972c44c48007087a6eb547b616650"
+    },
+    {
+      "base_commit": "a2a1b0a11b993fe5f8fab64b6161e99243a6393c",
+      "fail_to_pass": [
+        "lib/matplotlib/tests/test_category.py::test_no_deprecation_on_empty_data"
+      ],
+      "gold_files": [
+        "lib/matplotlib/category.py"
+      ],
+      "gold_patch_sha256": "4d9894b021f03db20ff4ae1afeedb8934d3640ed88d084f57ddd64e7edeb1217",
+      "graph": {
+        "edges": 39306,
+        "files": 906,
+        "nodes": 14115,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.matplotlib__matplotlib-22719@sha256:6d3cebb1980e1d10fc4cca7856fb355a9491f492e572b792416c86f58632243c",
+      "instance_id": "matplotlib__matplotlib-22719",
+      "issue_sha256": "5adad531db2f56400ae0a4adfecd1705d33b86e38a95a71049e239586345f334",
+      "manifests": {
+        "bash_only": "matplotlib__matplotlib-22719/manifest-bash-only.yaml",
+        "mcp_one_hop": "matplotlib__matplotlib-22719/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "matplotlib__matplotlib-22719/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 68,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2054,
+          "output_bytes": 8202,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": false
+        },
+        "ppr": {
+          "estimated_tokens": 2411,
+          "output_bytes": 9627,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "lib/matplotlib/tests/test_category.py"
+      ],
+      "repo": "matplotlib/matplotlib",
+      "repo_url": "https://github.com/matplotlib/matplotlib.git",
+      "snapshot_file_sha256": "9e47e7832f7c750c8fc1d2123478e7f74a368b911ccdbac736a6ffccda1cd875",
+      "snapshot_sha256": "0c0210196052db87fb0a67bf36cf917d0b4989e0f8fcc3d8734e4f53b327e867",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "2ffeda0f37f0b31f33acc4091c401b2ecdf32fe61756e07d1248ab2095cb77e0",
+      "source_root": "source/matplotlib__matplotlib-22719",
+      "source_tree_sha256": "733b9a81783107e118f0dbf36508e286afdd16b66a72a1c27e0bc4c9bb5bb4eb",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "matplotlib",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest -rA",
+        "test_directives": [
+          "lib/matplotlib/tests/test_category.py"
+        ]
+      },
+      "test_ids_sha256": "9e77d74443b6540e63939c71ba19d5bfda24606b22955e2e180fa483e92593af",
+      "test_patch_sha256": "4901d6d33a7cc448fd42434774e2275bf85cb35fb028b7164b42eef19878df3c"
+    },
+    {
+      "base_commit": "3aefc834dce72e850bff48689bea3c7dff5f3fad",
+      "fail_to_pass": [
+        "sklearn/ensemble/tests/test_iforest.py::test_iforest_warm_start"
+      ],
+      "gold_files": [
+        "sklearn/ensemble/iforest.py"
+      ],
+      "gold_patch_sha256": "01a911f7883efec86adb960ec5819e5d06a75edbc86fee097d00bad123bdec29",
+      "graph": {
+        "edges": 41180,
+        "files": 747,
+        "nodes": 10614,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.scikit-learn__scikit-learn-13496@sha256:aa31b0b4d86e32bfc01c014312c408bc9cd57347fac7d1b65feb9240b49f97a9",
+      "instance_id": "scikit-learn__scikit-learn-13496",
+      "issue_sha256": "a97d98e42e205115e037c80664b18c59dd45d63a51fac6cf294e4e2e6286484a",
+      "manifests": {
+        "bash_only": "scikit-learn__scikit-learn-13496/manifest-bash-only.yaml",
+        "mcp_one_hop": "scikit-learn__scikit-learn-13496/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "scikit-learn__scikit-learn-13496/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 19,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2422,
+          "output_bytes": 9678,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 2457,
+          "output_bytes": 9815,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "sklearn/ensemble/tests/test_iforest.py"
+      ],
+      "repo": "scikit-learn/scikit-learn",
+      "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+      "snapshot_file_sha256": "35ac5c7cb1238e991c7b8dfd4083d93caf68d3ba51ae5008a2c970b69948e56b",
+      "snapshot_sha256": "90ef15af02edd0d5d8bfe917928fc7ee44397881d46931a516ddf16282fd85dc",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "c31f09492b24bb94b8cf334d1de9ab6984ec81b9020a18ea4a738a88012cbaa9",
+      "source_root": "source/scikit-learn__scikit-learn-13496",
+      "source_tree_sha256": "27f94aaee4252bf84cbc9786bba70f893f60ea0542616c07725112af0b1322dd",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -v --no-use-pep517 --no-build-isolation -e .",
+        "log_parser": "pytest_v2",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest -rA",
+        "test_directives": [
+          "sklearn/ensemble/tests/test_iforest.py"
+        ]
+      },
+      "test_ids_sha256": "c59fdcb79d0170a9231b270c0d03598027d7b8b119622dbcc5abd28032cd6889",
+      "test_patch_sha256": "d19944bb26313ad80921a7af040da991ff2f090609271c40b11540e601429b39"
+    },
+    {
+      "base_commit": "50d8a102f0735da8e165a0369bbb994c7d0592a6",
+      "fail_to_pass": [
+        "test_Complement"
+      ],
+      "gold_files": [
+        "sympy/sets/sets.py"
+      ],
+      "gold_patch_sha256": "169ba925d266807e989f33ba0e97c986f431d29f3cc5b074d3f99ae26f11d5d9",
+      "graph": {
+        "edges": 105452,
+        "files": 1186,
+        "nodes": 29683,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sympy__sympy-13615@sha256:f1f29ac61e72cd5ac8a3da39c12774c3040b28f3c3a751e9a5503715bd2ae252",
+      "instance_id": "sympy__sympy-13615",
+      "issue_sha256": "d70a20d757d7a6bbf0febe4713522c645f0deefb17752b3e637a97f71547f795",
+      "manifests": {
+        "bash_only": "sympy__sympy-13615/manifest-bash-only.yaml",
+        "mcp_one_hop": "sympy__sympy-13615/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "sympy__sympy-13615/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 70,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2568,
+          "output_bytes": 10258,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 411,
+          "output_bytes": 1625,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": false
+        }
+      },
+      "protected_paths": [
+        "sympy/sets/tests/test_sets.py"
+      ],
+      "repo": "sympy/sympy",
+      "repo_url": "https://github.com/sympy/sympy.git",
+      "snapshot_file_sha256": "bbef3a636a78e8c549cbdd63567371d833b9eaa49c8024ac7720e3a0eec0357e",
+      "snapshot_sha256": "c4aa92699375dd8717a11851e11a9668d8e85e50de062eed63732790ef3f10e0",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "0104f2ab13e8c9bc42244c2d12fdc0850b05a7c0723f6303e75c9888ae27f5fb",
+      "source_root": "source/sympy__sympy-13615",
+      "source_tree_sha256": "c2cc0f16eda4e239c85fcf4b83798e589a6e2f0e692ee48da63e4cb939d02225",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "sympy",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "PYTHONWARNINGS='ignore::UserWarning,ignore::SyntaxWarning' bin/test -C --verbose",
+        "test_directives": [
+          "sympy/sets/tests/test_sets.py"
+        ]
+      },
+      "test_ids_sha256": "f6b6fc3b35b037bb600d652e5b8c17530ed4a40b79d10a1b497d4499d83a2eb5",
+      "test_patch_sha256": "e1c6f9372df31ef519ac46b3836e80196409a18846f813ea070df95283db1082"
+    },
+    {
+      "base_commit": "64619e53e9d0ed417daba287ac0d3a06943a54d5",
+      "fail_to_pass": [
+        "lib/matplotlib/tests/test_legend.py::test_subfigure_legend"
+      ],
+      "gold_files": [
+        "lib/matplotlib/legend.py"
+      ],
+      "gold_patch_sha256": "c3148dbc6d6758e57d0999dc42b2e1166d836e082da402eba0a688855c4f4e4f",
+      "graph": {
+        "edges": 38009,
+        "files": 887,
+        "nodes": 13668,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.matplotlib__matplotlib-20859@sha256:e12ca64eda80740fe915560956fe2047de82469a9204dc6f8e5a10f15d90750b",
+      "instance_id": "matplotlib__matplotlib-20859",
+      "issue_sha256": "ff4254d8dbb0f8918ff917ec032eb9e227ff9d7b82d8b7884e17d6fe4434f4dd",
+      "manifests": {
+        "bash_only": "matplotlib__matplotlib-20859/manifest-bash-only.yaml",
+        "mcp_one_hop": "matplotlib__matplotlib-20859/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "matplotlib__matplotlib-20859/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 88,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2399,
+          "output_bytes": 9591,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 2348,
+          "output_bytes": 9383,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "lib/matplotlib/tests/test_legend.py"
+      ],
+      "repo": "matplotlib/matplotlib",
+      "repo_url": "https://github.com/matplotlib/matplotlib.git",
+      "snapshot_file_sha256": "81ca548eb8f0ebe0c08b49b27300393e5b7379f67ce3b851b734b74443a5c741",
+      "snapshot_sha256": "e6bf48595d633927f575be9c249849dbc97a6fafe2b885a486539dda6cfcf1ee",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "e164457f11ff826d316c84285ade2b510a4b086fc263d1f948a16ceb84da4d34",
+      "source_root": "source/matplotlib__matplotlib-20859",
+      "source_tree_sha256": "d1248be6f9dde35daa82f94cd9d8115366c557c10f8eaa2ea3f4ccf08a96d5ac",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "matplotlib",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest -rA",
+        "test_directives": [
+          "lib/matplotlib/tests/test_legend.py"
+        ]
+      },
+      "test_ids_sha256": "f388dff7b1d9dd88845b1c03d800bed81fcea5ded3e49454a1d81650eaf52409",
+      "test_patch_sha256": "0f5196acb360dac3aee406dba0d8f61b0739d13248219f5f5ea2256b930c41ef"
+    },
+    {
+      "base_commit": "51d37d1be95547059251076b3fadaa317750aab3",
+      "fail_to_pass": [
+        "xarray/tests/test_coarsen.py::TestCoarsenConstruct::test_coarsen_construct_keeps_all_coords"
+      ],
+      "gold_files": [
+        "xarray/core/rolling.py"
+      ],
+      "gold_patch_sha256": "11c8be55c64eca1e57e450dd2850c0a331806b2e6f0cfa5f7c345047cc41d9b0",
+      "graph": {
+        "edges": 27457,
+        "files": 173,
+        "nodes": 7444,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pydata__xarray-7233@sha256:d8eed78c02c07c4842a55f365ab5fc4ae70b16e9737fa173affa756709f8b39c",
+      "instance_id": "pydata__xarray-7233",
+      "issue_sha256": "a2c81c77d62c056430779751394d46416fed717a8d1bd72fce35d1e5b8277665",
+      "manifests": {
+        "bash_only": "pydata__xarray-7233/manifest-bash-only.yaml",
+        "mcp_one_hop": "pydata__xarray-7233/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "pydata__xarray-7233/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 189,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2251,
+          "output_bytes": 8998,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 2157,
+          "output_bytes": 8622,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "xarray/tests/test_coarsen.py"
+      ],
+      "repo": "pydata/xarray",
+      "repo_url": "https://github.com/pydata/xarray.git",
+      "snapshot_file_sha256": "8e55d11c1384f4b4e98bedb07164e6be7a25287787cb264010daa6021a9bd1b4",
+      "snapshot_sha256": "a2568fd8bc3a27b920e5d75a106ba9d157621c26d59728cc7836085e3f90711f",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "ffb9cebf240efb2d4641ad1dc10e0e38951a8c5f8e9f6bb2a2de8e90acf95b07",
+      "source_root": "source/pydata__xarray-7233",
+      "source_tree_sha256": "685a745ff6082e3cec9119d1f92a9b954c9edfad941b41d1ec5b141a8dbb9c0c",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "pytest",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest -rA",
+        "test_directives": [
+          "xarray/tests/test_coarsen.py"
+        ]
+      },
+      "test_ids_sha256": "054d51a264ba6dfe9c0a22a54670c0dc95c501d8cf40be0fb2d872757d2ad03c",
+      "test_patch_sha256": "96450f3e612129889ac2d7b9526082f78224896415ecf5f32c42675268199ea8"
+    },
+    {
+      "base_commit": "6810dee426943c1a2fe85b5002dd0d4cf2246a05",
+      "fail_to_pass": [
+        "test_ndim_array_initiation"
+      ],
+      "gold_files": [
+        "sympy/tensor/array/dense_ndim_array.py"
+      ],
+      "gold_patch_sha256": "f8b0916e273409afd7da38c1837d5584fade5abbe74f107cc06d52c9b7f9f37d",
+      "graph": {
+        "edges": 158966,
+        "files": 1294,
+        "nodes": 40986,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sympy__sympy-15017@sha256:1c94e43e693c69b76ea91b2642ffddf1e288e1f569e26da4e3115e6ffb381bf8",
+      "instance_id": "sympy__sympy-15017",
+      "issue_sha256": "a617f4c7ebccfbf06bf53d9867d8265fedbc489fb38b887a9573f02706c9c806",
+      "manifests": {
+        "bash_only": "sympy__sympy-15017/manifest-bash-only.yaml",
+        "mcp_one_hop": "sympy__sympy-15017/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "sympy__sympy-15017/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 14,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2263,
+          "output_bytes": 9034,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 2384,
+          "output_bytes": 9530,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "sympy/tensor/array/tests/test_immutable_ndim_array.py"
+      ],
+      "repo": "sympy/sympy",
+      "repo_url": "https://github.com/sympy/sympy.git",
+      "snapshot_file_sha256": "dff7b7c02d61db7c5c031cf9028e131646e4b8f28f23db5700465390b1612698",
+      "snapshot_sha256": "210832d15b03636756138ea8ab916ded09f33fece6f8980fa4251676f1242a6b",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "b106dd1aed96c16195e44e41b0d863086366cf9c597e31787a38816ae04efb2a",
+      "source_root": "source/sympy__sympy-15017",
+      "source_tree_sha256": "b9b47e226fa8e5aa16496462e0df502c4761eeef20450352ddcdf45edf4f3712",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "sympy",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "PYTHONWARNINGS='ignore::UserWarning,ignore::SyntaxWarning' bin/test -C --verbose",
+        "test_directives": [
+          "sympy/tensor/array/tests/test_immutable_ndim_array.py"
+        ]
+      },
+      "test_ids_sha256": "6c61be4375aef731531dc44cd7d688beb1e7131b5266192900e797d0be830193",
+      "test_patch_sha256": "cc6af414f797ec98ba3a613e43f769cf5b4aee6cf060b2e89e1f9c527065d16f"
+    },
+    {
+      "base_commit": "b19bce971e82f2497d67fdacdeca8db08ae0ba56",
+      "fail_to_pass": [
+        "tests/test_ext_autodoc_automodule.py::test_empty_all"
+      ],
+      "gold_files": [
+        "sphinx/ext/autodoc/__init__.py"
+      ],
+      "gold_patch_sha256": "e49e0193e868dbd51b26a9f09163ce7604090ed1676ff719f8dfb038424d6ad9",
+      "graph": {
+        "edges": 22040,
+        "files": 529,
+        "nodes": 8393,
+        "residual_files": 1
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sphinx-doc__sphinx-8595@sha256:a9acd43f02011ca3674a89c35de28d083116e52f2d36be27b5c4b992eda7810a",
+      "instance_id": "sphinx-doc__sphinx-8595",
+      "issue_sha256": "6a2362f4da7a245d39495c595ecbbe562bece7907ccf6af8e734acf6a18851d8",
+      "manifests": {
+        "bash_only": "sphinx-doc__sphinx-8595/manifest-bash-only.yaml",
+        "mcp_one_hop": "sphinx-doc__sphinx-8595/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "sphinx-doc__sphinx-8595/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 0,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2511,
+          "output_bytes": 10036,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 1027,
+          "output_bytes": 4087,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": false
+        }
+      },
+      "protected_paths": [
+        "tests/roots/test-ext-autodoc/target/empty_all.py",
+        "tests/test_ext_autodoc_automodule.py"
+      ],
+      "repo": "sphinx-doc/sphinx",
+      "repo_url": "https://github.com/sphinx-doc/sphinx.git",
+      "snapshot_file_sha256": "aa6e472070451c2b94526cf92fa75115bd6a36ac2d88327c6a55e9d3828fceb5",
+      "snapshot_sha256": "e9e667fff2c5707011496b3083da30ee4e57726b8a68a176124ccb0e2787e08a",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "f5549e64af66510e584758f04371935b8c6c3a5fec4fda812b8571a7bd733be4",
+      "source_root": "source/sphinx-doc__sphinx-8595",
+      "source_tree_sha256": "960785e704291e2dc759e1d711721a1983166a94c93c942c362422373c6f328f",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .[test]",
+        "log_parser": "pytest_v2",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "tox --current-env -epy39 -v --",
+        "test_directives": [
+          "tests/roots/test-ext-autodoc/target/empty_all.py",
+          "tests/test_ext_autodoc_automodule.py"
+        ]
+      },
+      "test_ids_sha256": "2e5f29aca28caf59f26355da8187d794333aeaf0d8a23f89cc1e0053b26cbbfc",
+      "test_patch_sha256": "441f4e2ab16c90acf8161135eea31eb6e46eac4b22d100104fe35b3f9c0a3d4f"
+    },
+    {
+      "base_commit": "6bb2b855498b5c68d7cca8cceb710365d58e6048",
+      "fail_to_pass": [
+        "xarray/tests/test_computation.py::test_polyval[timedelta-False]"
+      ],
+      "gold_files": [
+        "xarray/core/computation.py"
+      ],
+      "gold_patch_sha256": "e0e07b260b2c110dee0e67d86f9009906cdf21a2dbbd6e2b8871052881695464",
+      "graph": {
+        "edges": 26097,
+        "files": 165,
+        "nodes": 7116,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pydata__xarray-6599@sha256:86a89143c6b988699880544d5333cc04dbd5e18ded660c332f13cdbb084212d0",
+      "instance_id": "pydata__xarray-6599",
+      "issue_sha256": "52c9d38c3fb24131d9ed606cd39437e658031b03a16714d717ba33bc55ee4f04",
+      "manifests": {
+        "bash_only": "pydata__xarray-6599/manifest-bash-only.yaml",
+        "mcp_one_hop": "pydata__xarray-6599/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "pydata__xarray-6599/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 264,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2443,
+          "output_bytes": 9767,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 2310,
+          "output_bytes": 9236,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "xarray/tests/test_computation.py"
+      ],
+      "repo": "pydata/xarray",
+      "repo_url": "https://github.com/pydata/xarray.git",
+      "snapshot_file_sha256": "7d68a8491da54b733aa5ee1d02e20d6597de6ddc9ee023464ed15e06467ae070",
+      "snapshot_sha256": "f892c35f26cb4e997f111dc816263c10676110bc42271c9fa43e3d41ef4af0c7",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "96fa37e0c21ff705c55cdf125c413b37779b3ef6566658861e3d00d6cf2fa8c4",
+      "source_root": "source/pydata__xarray-6599",
+      "source_tree_sha256": "f7c59fa9e6261e95fccf0f93ee82d6966da04ea7b997a52ecd8f64c7c962102f",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "pytest",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest -rA",
+        "test_directives": [
+          "xarray/tests/test_computation.py"
+        ]
+      },
+      "test_ids_sha256": "b1f42598763ccdc97cac46725938699d2aedddb70f916692376e2acaa41140e4",
+      "test_patch_sha256": "2a9adc7eb29d7432df899110022760f59276cb71ee66a0bc6781ec243c10416d"
+    },
+    {
+      "base_commit": "40cc2ffd7887959157aaf469e09585ec2be7f528",
+      "fail_to_pass": [
+        "tests/checkers/unittest_similar.py::test_set_duplicate_lines_to_zero"
+      ],
+      "gold_files": [
+        "pylint/checkers/similar.py"
+      ],
+      "gold_patch_sha256": "7eb3a09727133387bf81fa3a1596746a2dcca2c0c9eba95caaa69b65d619dccd",
+      "graph": {
+        "edges": 16133,
+        "files": 867,
+        "nodes": 8096,
+        "residual_files": 11
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pylint-dev__pylint-4970@sha256:c14a9bcb39750a4188f193c38fd6fafdd4c6de0132e5049b72c05cf664d4acc1",
+      "instance_id": "pylint-dev__pylint-4970",
+      "issue_sha256": "befaa393431e7a39b387d361d2660bb427d03a2fb2a2b372526db5d8be64c1c3",
+      "manifests": {
+        "bash_only": "pylint-dev__pylint-4970/manifest-bash-only.yaml",
+        "mcp_one_hop": "pylint-dev__pylint-4970/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "pylint-dev__pylint-4970/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 17,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2706,
+          "output_bytes": 10810,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 1994,
+          "output_bytes": 7962,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": false
+        }
+      },
+      "protected_paths": [
+        "tests/checkers/unittest_similar.py"
+      ],
+      "repo": "pylint-dev/pylint",
+      "repo_url": "https://github.com/pylint-dev/pylint.git",
+      "snapshot_file_sha256": "fe6edddbdd0c12fcb230c32237ccdbbe097f5a108f7532b2096ec24cdc1db6c1",
+      "snapshot_sha256": "123e89f667f97a37fef6998771ec77b4ff6029f38a2dc01427a8bee884003dc2",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "194295749557b085970e22cc0886d8d0d772e77521bf3b3af55f43f90a3d65ee",
+      "source_root": "source/pylint-dev__pylint-4970",
+      "source_tree_sha256": "0e0e9af9eb5309693c4e459610fd8a8ce9d44f9b57e03296eddf39cb91c3a98e",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "pytest_options",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest -rA",
+        "test_directives": [
+          "tests/checkers/unittest_similar.py"
+        ]
+      },
+      "test_ids_sha256": "4003366cf7845c80e931211b042f52f9ff2862559abc738a99f7bd7dd06a7eb2",
+      "test_patch_sha256": "c3c6cf31d76aa8769731b35f87511ff007dddb47a2349f8d4e5da3355ff9cf7b"
+    },
+    {
+      "base_commit": "9988d5ce267bf0df4791770b469431b1fb00dcdd",
+      "fail_to_pass": [
+        "tests/test_ext_autodoc_configs.py::test_autoclass_content_and_docstring_signature_init",
+        "tests/test_ext_autodoc_configs.py::test_autoclass_content_and_docstring_signature_both"
+      ],
+      "gold_files": [
+        "sphinx/ext/autodoc/__init__.py"
+      ],
+      "gold_patch_sha256": "7d37ba7279fb7eb44ea743a104eeeb6d23af1eb0c0cecfdfa6e009cfb8917f58",
+      "graph": {
+        "edges": 20776,
+        "files": 500,
+        "nodes": 7930,
+        "residual_files": 1
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sphinx-doc__sphinx-7748@sha256:d7e2131e3b4b0211ccae67fca2d2b91d2b02bba8fe80f76de4798ddb25bb618d",
+      "instance_id": "sphinx-doc__sphinx-7748",
+      "issue_sha256": "8d2fa20fad9e7875f1cfb475ed77cbdea0daee392ce09045da39a7468b6e1c99",
+      "manifests": {
+        "bash_only": "sphinx-doc__sphinx-7748/manifest-bash-only.yaml",
+        "mcp_one_hop": "sphinx-doc__sphinx-7748/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "sphinx-doc__sphinx-7748/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 12,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 1336,
+          "output_bytes": 5337,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": false
+        },
+        "ppr": {
+          "estimated_tokens": 2749,
+          "output_bytes": 10990,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "tests/roots/test-ext-autodoc/target/docstring_signature.py",
+        "tests/test_ext_autodoc_configs.py"
+      ],
+      "repo": "sphinx-doc/sphinx",
+      "repo_url": "https://github.com/sphinx-doc/sphinx.git",
+      "snapshot_file_sha256": "c999694a97ad41f20e6f50ab6144e38949adbc41691e7918224bffaee3fd6b3d",
+      "snapshot_sha256": "d8a4a97b659333611aeaada3bea2e8b2ff58400682fd0aa8053b20a947269871",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "8d2fa20fad9e7875f1cfb475ed77cbdea0daee392ce09045da39a7468b6e1c99",
+      "source_root": "source/sphinx-doc__sphinx-7748",
+      "source_tree_sha256": "8fcbf97b0c493c9f3f4681c69423e67fbb10bfb146c1a072164be7b0840e89a0",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .[test]",
+        "log_parser": "pytest_v2",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "tox --current-env -epy39 -v --",
+        "test_directives": [
+          "tests/roots/test-ext-autodoc/target/docstring_signature.py",
+          "tests/test_ext_autodoc_configs.py"
+        ]
+      },
+      "test_ids_sha256": "495b44d18883a372980d87123f88b00fc090b4820312c72457d1a1790fa3c086",
+      "test_patch_sha256": "17fb70496e66a38d5d61206ae7907a49ffae28da35e39a3e01a23e70ee177de7"
+    },
+    {
+      "base_commit": "fdbaa58acbead5a254f2e6d597dc1ab3b947f4c6",
+      "fail_to_pass": [
+        "sklearn/svm/tests/test_svm.py::test_sparse_fit_support_vectors_empty"
+      ],
+      "gold_files": [
+        "sklearn/svm/base.py"
+      ],
+      "gold_patch_sha256": "4761f2408ca51dedd1f8fb5cd9b11da16ca593b64a16b14d3d8325d0b4cf1a84",
+      "graph": {
+        "edges": 41092,
+        "files": 755,
+        "nodes": 10363,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.scikit-learn__scikit-learn-14894@sha256:eb687c5581558513fa584a997be7e5a47f941c749033a76bbdc8cad66ba5dc3a",
+      "instance_id": "scikit-learn__scikit-learn-14894",
+      "issue_sha256": "8cd34df360481dd31fe9a0cc13d8b7654534a8554c8987e2898d4e2cc9fd35c6",
+      "manifests": {
+        "bash_only": "scikit-learn__scikit-learn-14894/manifest-bash-only.yaml",
+        "mcp_one_hop": "scikit-learn__scikit-learn-14894/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "scikit-learn__scikit-learn-14894/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 85,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2611,
+          "output_bytes": 10443,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 2430,
+          "output_bytes": 9718,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "sklearn/svm/tests/test_svm.py"
+      ],
+      "repo": "scikit-learn/scikit-learn",
+      "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+      "snapshot_file_sha256": "4623e0a51a158dbbf0319cab6a3f2e6825b5e2bd3ae56014a33de7a8818b52b6",
+      "snapshot_sha256": "69c7dee70355b7e507fc98e7d215b831b95c1bf3b14f2aca7523a8b16192e7cd",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "0cf2009aebab59ce0221a4ccda59465d8506a274a5d76a4f9e35338c5373ced5",
+      "source_root": "source/scikit-learn__scikit-learn-14894",
+      "source_tree_sha256": "446f6e20f0c1f5436ee6ff11daaaf7e92f21330b1f34df2730c80c4dcd8da1dd",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -v --no-use-pep517 --no-build-isolation -e .",
+        "log_parser": "pytest_v2",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest -rA",
+        "test_directives": [
+          "sklearn/svm/tests/test_svm.py"
+        ]
+      },
+      "test_ids_sha256": "c20b829d119038da02888fbff91cf951d8868fba9cc710fb1faaa630ebf82d16",
+      "test_patch_sha256": "4bc796563b0de63ff620d4b65c0c992f39598550100eafc2fa8713d3f33a9dac"
+    },
+    {
+      "base_commit": "8aba863a634f40560e25055d179220f0eefabe9a",
+      "fail_to_pass": [
+        "testing/test_pastebin.py::TestPaste::test_create_new_paste"
+      ],
+      "gold_files": [
+        "src/_pytest/pastebin.py"
+      ],
+      "gold_patch_sha256": "61efb9f46d91358079c84a64a3bed46abf0f1616952b41cbcb9efcd6956e57db",
+      "graph": {
+        "edges": 11882,
+        "files": 198,
+        "nodes": 5448,
+        "residual_files": 1
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pytest-dev__pytest-5809@sha256:b421a19af78053743143d8d3c15ed4dcb336d56b08efea28c9677643a3681ed8",
+      "instance_id": "pytest-dev__pytest-5809",
+      "issue_sha256": "20776f12b83f2d7dae17a3e76379b5f992df718ed91cbc3af8bcc379723a7699",
+      "manifests": {
+        "bash_only": "pytest-dev__pytest-5809/manifest-bash-only.yaml",
+        "mcp_one_hop": "pytest-dev__pytest-5809/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "pytest-dev__pytest-5809/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 3,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 1439,
+          "output_bytes": 5735,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": false
+        },
+        "ppr": {
+          "estimated_tokens": 686,
+          "output_bytes": 2729,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": false
+        }
+      },
+      "protected_paths": [
+        "testing/test_pastebin.py"
+      ],
+      "repo": "pytest-dev/pytest",
+      "repo_url": "https://github.com/pytest-dev/pytest.git",
+      "snapshot_file_sha256": "4c75e0a68b471980ae340e5bf8497c6bf88e544424e8991f93c64bec71bf62bd",
+      "snapshot_sha256": "f33f9feb3f22bd379d3972635c79430de2e1b3b49cb5cdc50eed5aa8e80266c4",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "22a2be85d2560116244c4051221d1ab5109fa7476651aac4e4ee8e26e4b8e6f1",
+      "source_root": "source/pytest-dev__pytest-5809",
+      "source_tree_sha256": "14d4f882b2c440cfea600795bc4603e2baf997dd14cdcd60e9ee535fbb2526c2",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "pytest",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest -rA",
+        "test_directives": [
+          "testing/test_pastebin.py"
+        ]
+      },
+      "test_ids_sha256": "9c0e2339d9a5c0410e21e3136d039631e524f5b76da3a04e9fb8d70a268079cd",
+      "test_patch_sha256": "901d551b0f8a9fb05e3d5440019347ed4d20985a3c898f97210c628504fcfe09"
+    },
+    {
+      "base_commit": "d16bfe05a744909de4b27f5875fe0d4ed41ce607",
+      "fail_to_pass": [
+        "astropy/modeling/tests/test_separable.py::test_separable[compound_model6-result6]",
+        "astropy/modeling/tests/test_separable.py::test_separable[compound_model9-result9]"
+      ],
+      "gold_files": [
+        "astropy/modeling/separable.py"
+      ],
+      "gold_patch_sha256": "0f3e44432ed8540e9526edff4f83793948a2f139fc3971b67c30043c1eb7964a",
+      "graph": {
+        "edges": 67612,
+        "files": 910,
+        "nodes": 21388,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.astropy__astropy-12907@sha256:87fda8f3ae644b986737fad17ca1f05cc4ffdf4d9f11acd4ca70bae12674495c",
+      "instance_id": "astropy__astropy-12907",
+      "issue_sha256": "e5a8ce25595684b5be5fd09fe47d7578868a2dfccddc6493eb5eee95680ef210",
+      "manifests": {
+        "bash_only": "astropy__astropy-12907/manifest-bash-only.yaml",
+        "mcp_one_hop": "astropy__astropy-12907/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "astropy__astropy-12907/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 13,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 1683,
+          "output_bytes": 6716,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": false
+        },
+        "ppr": {
+          "estimated_tokens": 2379,
+          "output_bytes": 9500,
+          "returns_gold_file": true,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "astropy/modeling/tests/test_separable.py"
+      ],
+      "repo": "astropy/astropy",
+      "repo_url": "https://github.com/astropy/astropy.git",
+      "snapshot_file_sha256": "1e3cdcd72725f51ea417d420bc730caddc4a3ab69b97021f58cebef70a142cc9",
+      "snapshot_sha256": "7a5a86b82b95d60a6c558cb212a344119251885fdd7ac45c3e35c677ceb509fd",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "c01334ec1b21a089c650cf2e7b96ab974469076bf1260d23885799e1f0a7551f",
+      "source_root": "source/astropy__astropy-12907",
+      "source_tree_sha256": "085f42c81ab296a0133d3a34cb369245441bd831b5a90840306ad6d81d2d3712",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .[test] --verbose",
+        "log_parser": "pytest_v2",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest -rA",
+        "test_directives": [
+          "astropy/modeling/tests/test_separable.py"
+        ]
+      },
+      "test_ids_sha256": "2e500d5384cad462ce38314ae2b74f4f6765c10e7d9e455a4c83bace76683e07",
+      "test_patch_sha256": "5ef90b640ffce4590bb61ef2ea0e3256416dddf41b45bf4f2c3610a6e8c53718"
+    },
+    {
+      "base_commit": "b16c7d12ccbc7b2d20364b89fb44285bcbfede54",
+      "fail_to_pass": [
+        "astropy/nddata/mixins/tests/test_ndarithmetic.py::test_nddata_bitmask_arithmetic"
+      ],
+      "gold_files": [
+        "astropy/nddata/mixins/ndarithmetic.py"
+      ],
+      "gold_patch_sha256": "370b3ff97b3a0627c29b74cf0b60bae46fe75edcd35a8d121c2dbe0f0421899a",
+      "graph": {
+        "edges": 69404,
+        "files": 899,
+        "nodes": 21734,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.astropy__astropy-14995@sha256:adca9052706170bc3aeab0cead178e25e5b16693f72fd5bb16a22183deff4dce",
+      "instance_id": "astropy__astropy-14995",
+      "issue_sha256": "a66d4875f45256b5246e46fb63d1f8dcd8ac1a19fce318e0ccd4487f6ee81a33",
+      "manifests": {
+        "bash_only": "astropy__astropy-14995/manifest-bash-only.yaml",
+        "mcp_one_hop": "astropy__astropy-14995/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "astropy__astropy-14995/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 179,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2303,
+          "output_bytes": 9199,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 1120,
+          "output_bytes": 4463,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": false
+        }
+      },
+      "protected_paths": [
+        "astropy/nddata/mixins/tests/test_ndarithmetic.py"
+      ],
+      "repo": "astropy/astropy",
+      "repo_url": "https://github.com/astropy/astropy.git",
+      "snapshot_file_sha256": "4874467ad04949e9f46e1f24ba16219eaf75b62e7ec56ae2e0399c468eb0e382",
+      "snapshot_sha256": "137eb9b6f6a79e8b710c6cd63509b988dad2f8662a054d5b9bbb2ec4925f044f",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "2eb1c507dd3ad67acc74872966e4bb5e14d571e20e67f246fc454ed9461f5745",
+      "source_root": "source/astropy__astropy-14995",
+      "source_tree_sha256": "566ea4748032b0ade80e858bd0e27168d1b1bcb8d35db31c137f4346434d38d6",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .[test] --verbose",
+        "log_parser": "pytest_v2",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest -rA",
+        "test_directives": [
+          "astropy/nddata/mixins/tests/test_ndarithmetic.py"
+        ]
+      },
+      "test_ids_sha256": "eac9ec380562c544a1ea87e8e076cce7f8d461aa5b0762f390a6223d06fa5754",
+      "test_patch_sha256": "e3bb402eed057015fbbf5c551110ea264e7fc449174fa11c5c66136c74f5a0a7"
+    },
+    {
+      "base_commit": "7ee9ceb71e868944a46e1ff00b506772a53a4f1d",
+      "fail_to_pass": [
+        "tests/test_blueprints.py::test_empty_name_not_allowed"
+      ],
+      "gold_files": [
+        "src/flask/blueprints.py"
+      ],
+      "gold_patch_sha256": "087d51d66413bfa35111ac0eca31f1db1636572702cfd967c428049b453f451d",
+      "graph": {
+        "edges": 3771,
+        "files": 80,
+        "nodes": 2113,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pallets__flask-5014@sha256:d595721a84348773c69c336baa954a95aae3844b6ef8105e9dc025e705c29417",
+      "instance_id": "pallets__flask-5014",
+      "issue_sha256": "9634630d4a22c5655a4bfdcc0704bab4d67521546a9aa184f196b716d82b6d28",
+      "manifests": {
+        "bash_only": "pallets__flask-5014/manifest-bash-only.yaml",
+        "mcp_one_hop": "pallets__flask-5014/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "pallets__flask-5014/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 59,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2534,
+          "output_bytes": 10127,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 2476,
+          "output_bytes": 9898,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "tests/test_blueprints.py"
+      ],
+      "repo": "pallets/flask",
+      "repo_url": "https://github.com/pallets/flask.git",
+      "snapshot_file_sha256": "1dcd6d09552d00a25810d54d741cbe2ccb10610bf48dd6488dc1fda69e073d90",
+      "snapshot_sha256": "1dab865ba40358a7c324ca11b053e5b68416c817436a34904a6d953ba4c14061",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "f77d8eab7dd608172aa78b3b50dfa7e0e9b3a6a1c52d14a1cb02417eb5a0ab00",
+      "source_root": "source/pallets__flask-5014",
+      "source_tree_sha256": "66cd12f0c2c011f25349fe91ee6032e68ac1fce200df4cda7d62bd60f131ca3e",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .",
+        "log_parser": "pytest",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest -rA",
+        "test_directives": [
+          "tests/test_blueprints.py"
+        ]
+      },
+      "test_ids_sha256": "3d854c4877d5d47dc3ae89a774e36acec1d2fc41c668672e79784e4ab1ff9d59",
+      "test_patch_sha256": "e16f06b260b5169a49397e9d571b5af70317cd23792e1437232fabf718fe8871"
+    },
+    {
+      "base_commit": "22cdfb0c93f8ec78492d87edb810f10cb7f57a31",
+      "fail_to_pass": [
+        "tests/_core/test_plot.py::TestLegend::test_legend_has_no_offset",
+        "tests/test_relational.py::TestRelationalPlotter::test_legend_has_no_offset"
+      ],
+      "gold_files": [
+        "seaborn/_core/scales.py",
+        "seaborn/utils.py"
+      ],
+      "gold_patch_sha256": "578f98370810261561a8936dd7202e8c6644ef8d9ae52a54578a680f3cb4fc1f",
+      "graph": {
+        "edges": 11885,
+        "files": 152,
+        "nodes": 3406,
+        "residual_files": 0
+      },
+      "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.mwaskom__seaborn-3187@sha256:26f5dff01216a3f7fcba53e941718419029f0f221bc3879333bf8a82d838b971",
+      "instance_id": "mwaskom__seaborn-3187",
+      "issue_sha256": "3fbb504a4a9117e3faae220f3ea233c37924cff5b85905ffeb5a98eb55d6e1b1",
+      "manifests": {
+        "bash_only": "mwaskom__seaborn-3187/manifest-bash-only.yaml",
+        "mcp_one_hop": "mwaskom__seaborn-3187/manifest-mcp-one-hop.yaml",
+        "mcp_ppr": "mwaskom__seaborn-3187/manifest-mcp-ppr.yaml"
+      },
+      "pass_to_pass_count": 248,
+      "preflight_current_seed": {
+        "one_hop": {
+          "estimated_tokens": 2411,
+          "output_bytes": 9640,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        },
+        "ppr": {
+          "estimated_tokens": 2185,
+          "output_bytes": 8729,
+          "returns_gold_file": false,
+          "seed_status": "matched",
+          "truncated": true
+        }
+      },
+      "protected_paths": [
+        "tests/_core/test_plot.py",
+        "tests/test_relational.py"
+      ],
+      "repo": "mwaskom/seaborn",
+      "repo_url": "https://github.com/mwaskom/seaborn.git",
+      "snapshot_file_sha256": "3cf8476763ef9c5f4d596614a4b74a1eab73a7ad27e97cbdb6ef50271952a7fd",
+      "snapshot_sha256": "1acc18978836df5425cd019928babcb2ca51775bb53d181f61e73dec1e1e82d8",
+      "snapshot_source_rebuild_matches": true,
+      "source_problem_statement_sha256": "72157e71b5c0ed5d58d66a7eeb30ed7b2fb237374183b9ebee200f5d58abd77b",
+      "source_root": "source/mwaskom__seaborn-3187",
+      "source_tree_sha256": "a602f33185c0667442be2819c1db5545b61ae11e4e8740fc1dc30e7aca15c0aa",
+      "test_contract": {
+        "eval_commands": [],
+        "install_command": "python -m pip install -e .[dev]",
+        "log_parser": "seaborn",
+        "swebench_version": "3.0.17",
+        "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+        "test_command": "pytest --no-header -rA",
+        "test_directives": [
+          "tests/_core/test_plot.py",
+          "tests/test_relational.py"
+        ]
+      },
+      "test_ids_sha256": "eb7337e34dda9594abe20f40558bc106de7c38186380e6fb65c4364daa2b2937",
+      "test_patch_sha256": "580a0ee004bb0143ba24afcaf0e45ec309635fa4610049ed91a8a15f7e9e1fc8"
+    }
+  ]
+}

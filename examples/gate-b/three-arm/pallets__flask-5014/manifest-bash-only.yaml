@@ -1,0 +1,30 @@
+schema_version: 1
+run_id: three-arm-pallets--flask-5014-bash-only
+task:
+  id: pallets__flask-5014
+  repo_url: https://github.com/pallets/flask.git
+  base_commit: 7ee9ceb71e868944a46e1ff00b506772a53a4f1d
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.pallets__flask-5014@sha256:d595721a84348773c69c336baa954a95aae3844b6ef8105e9dc025e705c29417
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: pytest -rA
+  protected_paths:
+  - tests/test_blueprints.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: bash_only

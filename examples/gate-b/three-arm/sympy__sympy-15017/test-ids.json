@@ -1,0 +1,34 @@
+{
+  "eval_commands": [],
+  "fail_to_pass": [
+    "test_ndim_array_initiation"
+  ],
+  "install_command": "python -m pip install -e .",
+  "instance_id": "sympy__sympy-15017",
+  "log_parser": "sympy",
+  "pass_to_pass": [
+    "test_reshape",
+    "test_iterator",
+    "test_sparse",
+    "test_calculation",
+    "test_ndim_array_converting",
+    "test_converting_functions",
+    "test_equality",
+    "test_arithmetic",
+    "test_higher_dimenions",
+    "test_rebuild_immutable_arrays",
+    "test_slices",
+    "test_diff_and_applyfunc",
+    "test_op_priority",
+    "test_symbolic_indexing"
+  ],
+  "repo": "sympy/sympy",
+  "schema_version": 1,
+  "swebench_compatibility": "3.0.17",
+  "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+  "test_command": "PYTHONWARNINGS='ignore::UserWarning,ignore::SyntaxWarning' bin/test -C --verbose",
+  "test_directives": [
+    "sympy/tensor/array/tests/test_immutable_ndim_array.py"
+  ],
+  "version": "1.2"
+}

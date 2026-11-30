@@ -1,0 +1,31 @@
+schema_version: 1
+run_id: three-arm-django--django-16333-bash-only
+task:
+  id: django__django-16333
+  repo_url: https://github.com/django/django.git
+  base_commit: 60a7bd89860e504c0c33b02c78edcac87f6d1b5a
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-16333@sha256:bf337dc1394c98a99dbb4ec7f9a0b787ae21d64a55d9f135f6e8fc972e47f3c8
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel
+    1
+  protected_paths:
+  - tests/auth_tests/test_forms.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: bash_only

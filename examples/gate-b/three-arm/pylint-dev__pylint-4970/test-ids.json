@@ -1,0 +1,37 @@
+{
+  "eval_commands": [],
+  "fail_to_pass": [
+    "tests/checkers/unittest_similar.py::test_set_duplicate_lines_to_zero"
+  ],
+  "install_command": "python -m pip install -e .",
+  "instance_id": "pylint-dev__pylint-4970",
+  "log_parser": "pytest_options",
+  "pass_to_pass": [
+    "tests/checkers/unittest_similar.py::test_ignore_comments",
+    "tests/checkers/unittest_similar.py::test_ignore_docstrings",
+    "tests/checkers/unittest_similar.py::test_ignore_imports",
+    "tests/checkers/unittest_similar.py::test_multiline_imports",
+    "tests/checkers/unittest_similar.py::test_ignore_multiline_imports",
+    "tests/checkers/unittest_similar.py::test_ignore_signatures_fail",
+    "tests/checkers/unittest_similar.py::test_ignore_signatures_pass",
+    "tests/checkers/unittest_similar.py::test_ignore_signatures_class_methods_fail",
+    "tests/checkers/unittest_similar.py::test_ignore_signatures_class_methods_pass",
+    "tests/checkers/unittest_similar.py::test_ignore_signatures_empty_functions_fail",
+    "tests/checkers/unittest_similar.py::test_ignore_signatures_empty_functions_pass",
+    "tests/checkers/unittest_similar.py::test_no_hide_code_with_imports",
+    "tests/checkers/unittest_similar.py::test_ignore_nothing",
+    "tests/checkers/unittest_similar.py::test_lines_without_meaningful_content_do_not_trigger_similarity",
+    "tests/checkers/unittest_similar.py::test_help",
+    "tests/checkers/unittest_similar.py::test_no_args",
+    "tests/checkers/unittest_similar.py::test_get_map_data"
+  ],
+  "repo": "pylint-dev/pylint",
+  "schema_version": 1,
+  "swebench_compatibility": "3.0.17",
+  "swebench_wheel_sha256": "5a2f6c6d6df164d81474e6901275e73802dc5817905c82902438928544c593b3",
+  "test_command": "pytest -rA",
+  "test_directives": [
+    "tests/checkers/unittest_similar.py"
+  ],
+  "version": "2.10"
+}

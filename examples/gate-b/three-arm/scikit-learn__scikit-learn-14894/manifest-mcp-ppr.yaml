@@ -1,0 +1,37 @@
+schema_version: 1
+run_id: three-arm-scikit-learn--scikit-learn-14894-mcp-ppr
+task:
+  id: scikit-learn__scikit-learn-14894
+  repo_url: https://github.com/scikit-learn/scikit-learn.git
+  base_commit: fdbaa58acbead5a254f2e6d597dc1ab3b947f4c6
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.scikit-learn__scikit-learn-14894@sha256:eb687c5581558513fa584a997be7e5a47f941c749033a76bbdc8cad66ba5dc3a
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: pytest -rA
+  protected_paths:
+  - sklearn/svm/tests/test_svm.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: ppr
+  graph:
+    snapshot_file: snapshot.json
+    snapshot_sha256: 69c7dee70355b7e507fc98e7d215b831b95c1bf3b14f2aca7523a8b16192e7cd
+    source_root: ../../../../source/scikit-learn__scikit-learn-14894
+    max_nodes: 12
+    max_lines: 240
+    max_bytes: 24000

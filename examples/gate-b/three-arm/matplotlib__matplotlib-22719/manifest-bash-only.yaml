@@ -1,0 +1,30 @@
+schema_version: 1
+run_id: three-arm-matplotlib--matplotlib-22719-bash-only
+task:
+  id: matplotlib__matplotlib-22719
+  repo_url: https://github.com/matplotlib/matplotlib.git
+  base_commit: a2a1b0a11b993fe5f8fab64b6161e99243a6393c
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.matplotlib__matplotlib-22719@sha256:6d3cebb1980e1d10fc4cca7856fb355a9491f492e572b792416c86f58632243c
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: pytest -rA
+  protected_paths:
+  - lib/matplotlib/tests/test_category.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: bash_only

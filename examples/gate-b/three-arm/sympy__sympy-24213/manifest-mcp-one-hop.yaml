@@ -1,0 +1,38 @@
+schema_version: 1
+run_id: three-arm-sympy--sympy-24213-mcp-one-hop
+task:
+  id: sympy__sympy-24213
+  repo_url: https://github.com/sympy/sympy.git
+  base_commit: e8c22f6eac7314be8d92590bfff92ced79ee03e2
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.sympy__sympy-24213@sha256:1390f93957d4df3142c4980bbac8ccc2b5fcc90aa48a4bc31174e473ca0fc778
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: PYTHONWARNINGS='ignore::UserWarning,ignore::SyntaxWarning' bin/test
+    -C --verbose
+  protected_paths:
+  - sympy/physics/units/tests/test_quantities.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: one_hop
+  graph:
+    snapshot_file: snapshot.json
+    snapshot_sha256: a558d2237b8a26b7e7912989dd819fe3d4aba798043733b3bf57636103d0b7dc
+    source_root: ../../../../source/sympy__sympy-24213
+    max_nodes: 12
+    max_lines: 240
+    max_bytes: 24000

@@ -1,0 +1,38 @@
+schema_version: 1
+run_id: three-arm-sympy--sympy-15017-mcp-ppr
+task:
+  id: sympy__sympy-15017
+  repo_url: https://github.com/sympy/sympy.git
+  base_commit: 6810dee426943c1a2fe85b5002dd0d4cf2246a05
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.sympy__sympy-15017@sha256:1c94e43e693c69b76ea91b2642ffddf1e288e1f569e26da4e3115e6ffb381bf8
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: PYTHONWARNINGS='ignore::UserWarning,ignore::SyntaxWarning' bin/test
+    -C --verbose
+  protected_paths:
+  - sympy/tensor/array/tests/test_immutable_ndim_array.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: ppr
+  graph:
+    snapshot_file: snapshot.json
+    snapshot_sha256: 210832d15b03636756138ea8ab916ded09f33fece6f8980fa4251676f1242a6b
+    source_root: ../../../../source/sympy__sympy-15017
+    max_nodes: 12
+    max_lines: 240
+    max_bytes: 24000

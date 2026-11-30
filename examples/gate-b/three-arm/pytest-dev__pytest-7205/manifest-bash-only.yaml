@@ -1,0 +1,30 @@
+schema_version: 1
+run_id: three-arm-pytest-dev--pytest-7205-bash-only
+task:
+  id: pytest-dev__pytest-7205
+  repo_url: https://github.com/pytest-dev/pytest.git
+  base_commit: 5e7f1ab4bf58e473e5d7f878eb2b499d7deabd29
+  image: ghcr.io/epoch-research/swe-bench.eval.x86_64.pytest-dev__pytest-7205@sha256:2d3474311e9b4c2d2d13fb07a739d4e18188395eefbb62223ef8f232bd370cad
+  workspace: /testbed
+  prompt_file: issue.md
+  test_patch_file: test.patch
+  test_ids_file: test-ids.json
+  test_command: pytest -rA
+  protected_paths:
+  - testing/test_setuponly.py
+model:
+  id: qwen3.7-flash-2026-07-15
+  base_url_env: QWEN_BASE_URL
+  api_key_env: QWEN_API_KEY
+  reasoning_effort: high
+limits:
+  max_steps: 60
+  cost_limit_usd: 1.0
+  agent_timeout_seconds: 1800
+  command_timeout_seconds: 120
+  container_timeout: 30m
+  cpus: 2
+  memory: 4g
+  pids_limit: 512
+experiment:
+  arm: bash_only
