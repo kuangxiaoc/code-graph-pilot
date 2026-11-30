@@ -23,7 +23,7 @@
     },
     "rule": "Exclude Task 16 and Gate A. Within every repository, rank sha256(seed + ':' + instance_id) and select the repository quota. All 12 repositories are represented. Retrieval preflight outcomes do not affect selection.",
     "seed": "20261130-three-arm-v1",
-    "selection_script_sha256": "cbcc3e69e541bf3be4edbef6915cb82a976d12ede5a4f1188b98ea15a67eac7f"
+    "selection_script_sha256": "c3558531222c6c8d60de0283d1694b5520be024e0334b8c1e0b560943e50a5ec"
   },
   "tasks": [
     {
@@ -422,7 +422,9 @@
       "source_root": "source/psf__requests-1766",
       "source_tree_sha256": "4c42d2547b4e2b74440ba029e2ca6a9f5dcf0862f11584d03f75e5385ea22a36",
       "test_contract": {
-        "eval_commands": [],
+        "eval_commands": [
+          "export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt"
+        ],
         "install_command": "python -m pip install .",
         "log_parser": "pytest_options",
         "swebench_version": "3.0.17",
@@ -432,7 +434,7 @@
           "test_requests.py"
         ]
       },
-      "test_ids_sha256": "6e22a9636985f0c1eaec8ee69657d39c952d4fcb21df63c8bbea646fbcd18f2a",
+      "test_ids_sha256": "5ab2509710e5cfd82db21a2c4f9a03409389943d5c6ee84abd7f7c0b72fc3b42",
       "test_patch_sha256": "8104cc2c46abb076affea41d2f19d40a908fbc696aee3115dfffc5b0354662b4"
     },
     {
