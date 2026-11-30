@@ -30,6 +30,8 @@ from codegraph_agent.runtime_config import build_mini_config
 _PATCH_NAME = "patch.diff"
 _PATCH_DESTINATION = "/tmp/codegraph-gate-a.patch"
 _TEST_PATCH_DESTINATION = "/tmp/codegraph-gate-a-tests.patch"
+_TEST_IDS_DESTINATION = "/tmp/codegraph-gate-a-test-ids.json"
+_VERIFICATION_RUNNER_DESTINATION = "/tmp/codegraph-swebench-verify.py"
 _PATCH_PATH = re.compile(r"^(?:---|\+\+\+) ([^\t\n]+)")
 
 
@@ -228,12 +230,30 @@ def destroy_environment(environment: Any | None) -> None:
     environment.container_id = None
 
 
+def _execute_verification_test(
+    environment: Any,
+    command: str,
+    *,
+    timeout_seconds: int,
+) -> dict[str, Any]:
+    config = getattr(environment, "config", None)
+    if not hasattr(config, "timeout"):
+        return environment.execute({"command": command})
+    original_timeout = config.timeout
+    config.timeout = timeout_seconds
+    try:
+        return environment.execute({"command": command})
+    finally:
+        config.timeout = original_timeout
+
+
 def _verify_patch(
     environment: Any,
     *,
     manifest: LoadedManifest,
     patch_path: Path,
     test_patch_path: Path | None,
+    test_ids_path: Path | None,
 ) -> dict[str, Any]:
     baseline = _assert_clean_snapshot(
         environment,
@@ -279,9 +299,29 @@ def _verify_patch(
             verification["test"] = None
             return verification
 
-    test = environment.execute({"command": manifest.task.test_command})
+    test_command = manifest.task.test_command
+    if test_ids_path is not None:
+        copy_patch_to_container(
+            environment,
+            test_ids_path,
+            _TEST_IDS_DESTINATION,
+        )
+        copy_patch_to_container(
+            environment,
+            Path(__file__).with_name("swebench_verify.py"),
+            _VERIFICATION_RUNNER_DESTINATION,
+        )
+        test_command = (
+            f"python {_VERIFICATION_RUNNER_DESTINATION} "
+            f"{_TEST_IDS_DESTINATION}"
+        )
+    test = _execute_verification_test(
+        environment,
+        test_command,
+        timeout_seconds=manifest.limits.agent_timeout_seconds,
+    )
     verification["test"] = {
-        "command": manifest.task.test_command,
+        "command": test_command,
         "returncode": test.get("returncode"),
         "output": test.get("output", ""),
     }
@@ -383,6 +423,13 @@ def run_gate_a(
         ).resolve()
         test_patch_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(manifest.test_patch_path, test_patch_path)
+    test_ids_path: Path | None = None
+    if manifest.test_ids_path is not None:
+        test_ids_path = (
+            run_dir / str(manifest.task.test_ids_file)
+        ).resolve()
+        test_ids_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(manifest.test_ids_path, test_ids_path)
     local_token = secrets.token_urlsafe(32)
     secrets_to_redact = [upstream_api_key, local_token]
     proxy: ModelProxyServer | None = None
@@ -516,6 +563,7 @@ def run_gate_a(
             manifest=manifest,
             patch_path=patch_path,
             test_patch_path=test_patch_path,
+            test_ids_path=test_ids_path,
         )
         if _contains_secret(verification, upstream_api_key):
             secret_leak_detected = True

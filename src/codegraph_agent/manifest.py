@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from pathlib import Path
 from typing import Literal
@@ -43,6 +44,7 @@ class TaskSpec(BaseModel):
     workspace: str = Field(min_length=1)
     prompt_file: str = Field(min_length=1)
     test_patch_file: str | None = None
+    test_ids_file: str | None = None
     test_command: str = Field(min_length=1)
     protected_paths: list[str] = Field(default_factory=lambda: ["tests/"])
 
@@ -89,6 +91,8 @@ class LoadedTask(TaskSpec):
     prompt_sha256: str = Field(exclude=True)
     test_patch: str | None = Field(default=None, exclude=True)
     test_patch_sha256: str | None = Field(default=None, exclude=True)
+    test_ids: dict[str, list[str]] | None = Field(default=None, exclude=True)
+    test_ids_sha256: str | None = Field(default=None, exclude=True)
 
 
 class ModelSpec(BaseModel):
@@ -218,6 +222,12 @@ class LoadedManifest(Manifest):
         return self._manifest_dir / self.task.test_patch_file
 
     @property
+    def test_ids_path(self) -> Path | None:
+        if self.task.test_ids_file is None:
+            return None
+        return self._manifest_dir / self.task.test_ids_file
+
+    @property
     def graph_snapshot_path(self) -> Path | None:
         if self.experiment is None or self.experiment.graph is None:
             return None
@@ -292,6 +302,49 @@ def load_manifest(path: str | Path) -> LoadedManifest:
             test_patch.encode("utf-8")
         ).hexdigest()
 
+    test_ids: dict[str, list[str]] | None = None
+    test_ids_sha256: str | None = None
+    if manifest.task.test_ids_file is not None:
+        test_ids_relative = Path(manifest.task.test_ids_file)
+        if test_ids_relative.is_absolute():
+            raise ManifestError(
+                "test_ids_file must stay inside manifest directory"
+            )
+        try:
+            test_ids_path = (
+                manifest_path.parent / test_ids_relative
+            ).resolve()
+            test_ids_path.relative_to(manifest_path.parent)
+        except (OSError, ValueError) as exc:
+            raise ManifestError(
+                "test_ids_file must stay inside manifest directory"
+            ) from exc
+        try:
+            test_ids_raw = test_ids_path.read_bytes()
+            parsed_test_ids = json.loads(test_ids_raw)
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ManifestError(f"cannot read test_ids_file: {exc}") from exc
+        if (
+            not isinstance(parsed_test_ids, dict)
+            or set(parsed_test_ids) != {"fail_to_pass", "pass_to_pass"}
+        ):
+            raise ManifestError(
+                "test_ids_file must contain fail_to_pass and pass_to_pass"
+            )
+        for key in ("fail_to_pass", "pass_to_pass"):
+            values = parsed_test_ids[key]
+            if (
+                not isinstance(values, list)
+                or any(not isinstance(value, str) or not value for value in values)
+            ):
+                raise ManifestError(
+                    f"test_ids_file {key} must be a list of test IDs"
+                )
+        if not parsed_test_ids["fail_to_pass"]:
+            raise ManifestError("test_ids_file fail_to_pass must not be empty")
+        test_ids = parsed_test_ids
+        test_ids_sha256 = hashlib.sha256(test_ids_raw).hexdigest()
+
     task = LoadedTask.model_validate(
         {
             **manifest.task.model_dump(),
@@ -299,6 +352,8 @@ def load_manifest(path: str | Path) -> LoadedManifest:
             "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
             "test_patch": test_patch,
             "test_patch_sha256": test_patch_sha256,
+            "test_ids": test_ids,
+            "test_ids_sha256": test_ids_sha256,
         }
     )
     loaded = LoadedManifest.model_validate(
@@ -312,6 +367,8 @@ def load_manifest(path: str | Path) -> LoadedManifest:
                 ).hexdigest(),
                 "test_patch": test_patch,
                 "test_patch_sha256": test_patch_sha256,
+                "test_ids": test_ids,
+                "test_ids_sha256": test_ids_sha256,
             },
         }
     )
