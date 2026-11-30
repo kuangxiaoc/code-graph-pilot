@@ -100,6 +100,23 @@ def build_mini_config(
     )
 
 
+def build_verification_mini_config(
+    manifest: LoadedManifest,
+    *,
+    proxy_url: str,
+    proxy_token: str,
+) -> dict:
+    config = build_mini_config(
+        manifest,
+        proxy_url=proxy_url,
+        proxy_token=proxy_token,
+    )
+    run_args = config["environment"]["run_args"]
+    network_index = run_args.index("--network")
+    del run_args[network_index : network_index + 2]
+    return config
+
+
 def build_tool_contract(manifest: LoadedManifest) -> dict:
     from codegraph_agent.tool_protocol import tool_contract
 

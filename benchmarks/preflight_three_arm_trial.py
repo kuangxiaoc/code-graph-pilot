@@ -15,7 +15,7 @@ from benchmarks.run_three_arm_trial import DEFAULT_PROTOCOL, _load_protocol
 from codegraph_agent.artifacts import write_json
 from codegraph_agent.manifest import load_manifest
 from codegraph_agent.runner import _verify_patch, destroy_environment
-from codegraph_agent.runtime_config import build_mini_config
+from codegraph_agent.runtime_config import build_verification_mini_config
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,7 +50,7 @@ def _preflight_one(
     task_output = output / task["instance_id"]
     task_output.mkdir(parents=True, exist_ok=False)
     manifest = load_manifest(manifest_root / task["manifests"]["bash_only"])
-    config = build_mini_config(
+    config = build_verification_mini_config(
         manifest,
         proxy_url="http://127.0.0.1:0/v1",
         proxy_token="preflight-only",

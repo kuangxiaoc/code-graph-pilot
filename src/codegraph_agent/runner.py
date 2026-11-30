@@ -25,7 +25,10 @@ from codegraph_agent.artifacts import (
 from codegraph_agent.manifest import LoadedManifest
 from codegraph_agent.mcp_client import MCPGraphContextClient
 from codegraph_agent.model_proxy import ModelProxyServer
-from codegraph_agent.runtime_config import build_mini_config
+from codegraph_agent.runtime_config import (
+    build_mini_config,
+    build_verification_mini_config,
+)
 
 _PATCH_NAME = "patch.diff"
 _PATCH_DESTINATION = "/tmp/codegraph-gate-a.patch"
@@ -67,6 +70,7 @@ def _assert_clean_snapshot(
     manifest: LoadedManifest,
     *,
     stage: str,
+    reset_tracked_changes: bool = True,
 ) -> dict[str, Any]:
     head = _command(environment, "git rev-parse HEAD", stage=stage)
     actual_commit = str(head.get("output", "")).strip()
@@ -89,17 +93,20 @@ def _assert_clean_snapshot(
             stage=stage,
         )
         pre_reset_diff = str(diff.get("output", ""))
-        _command(environment, "git reset --hard HEAD", stage=stage)
-        normalized_status = _command(
-            environment,
-            "git status --porcelain --untracked-files=no",
-            stage=stage,
-        )
-        if str(normalized_status.get("output", "")).strip():
-            raise GateARunError(stage, "container worktree is not clean")
+        if reset_tracked_changes:
+            _command(environment, "git reset --hard HEAD", stage=stage)
+            normalized_status = _command(
+                environment,
+                "git status --porcelain --untracked-files=no",
+                stage=stage,
+            )
+            if str(normalized_status.get("output", "")).strip():
+                raise GateARunError(stage, "container worktree is not clean")
     return {
         "head": actual_commit,
-        "tracked_changes_reset": bool(pre_reset_status),
+        "tracked_changes_reset": bool(
+            pre_reset_status and reset_tracked_changes
+        ),
         "pre_reset_status": pre_reset_status,
         "pre_reset_diff_sha256": (
             hashlib.sha256(pre_reset_diff.encode("utf-8")).hexdigest()
@@ -263,6 +270,7 @@ def _verify_patch(
         environment,
         manifest,
         stage="verification",
+        reset_tracked_changes=False,
     )
     copy_patch_to_container(environment, patch_path, _PATCH_DESTINATION)
     apply = environment.execute(
@@ -566,8 +574,13 @@ def run_gate_a(
         agent_environment = None
 
         stage = "verification"
+        verification_config = build_verification_mini_config(
+            manifest,
+            proxy_url=proxy_url,
+            proxy_token=proxy_token,
+        )
         verification_environment = get_environment(
-            config["environment"],
+            verification_config["environment"],
             default_type="docker",
         )
         verification = _verify_patch(
