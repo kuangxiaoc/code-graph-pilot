@@ -40,6 +40,13 @@ _SWEBENCH_RESULT_RE = re.compile(
     re.MULTILINE,
 )
 _PATCH_PATH = re.compile(r"^(?:---|\+\+\+) ([^\t\n]+)")
+_TOOL_OUTPUT = re.compile(r"<output>\s*(.*?)\s*</output>", re.DOTALL)
+_PATCH_WRITE = re.compile(
+    r"(?:^|[;&|]\s*)(?:"
+    r"apply_patch\b|git\s+apply\b|patch\s+-|sed\s+-i|"
+    r"perl\s+-p?i|tee\b|python(?:\d+(?:\.\d+)?)?\s+"
+    r")"
+)
 
 
 class GateARunError(RuntimeError):
@@ -367,6 +374,152 @@ def _serialize_trace(agent: Any | None) -> dict[str, Any]:
         }
 
 
+def _patch_files(patch: str) -> list[str]:
+    files = set()
+    for line in patch.splitlines():
+        match = _PATCH_PATH.match(line)
+        if match is None or match.group(1) == "/dev/null":
+            continue
+        path = match.group(1)
+        if path.startswith(("a/", "b/")):
+            path = path[2:]
+        files.add(Path(path).as_posix())
+    return sorted(files)
+
+
+def _graph_observation(content: Any) -> dict[str, Any] | None:
+    if not isinstance(content, str):
+        return None
+    match = _TOOL_OUTPUT.search(content)
+    if match is None:
+        return None
+    try:
+        payload = json.loads(match.group(1))
+    except json.JSONDecodeError:
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def _graph_attribution(
+    raw_trace: dict[str, Any],
+    patch_text: str,
+) -> dict[str, Any]:
+    messages = raw_trace.get("messages", [])
+    if not isinstance(messages, list):
+        messages = []
+
+    actions_by_call: dict[str, tuple[str, dict[str, Any], int]] = {}
+    graph_turns = []
+    first_patch_write_turn = None
+    patch_files = _patch_files(patch_text)
+
+    turn = 0
+    for message in messages:
+        if not isinstance(message, dict):
+            continue
+        actions = message.get("extra", {}).get("actions", [])
+        if not isinstance(actions, list) or not actions:
+            continue
+        turn += 1
+        for action in actions:
+            if not isinstance(action, dict):
+                continue
+            tool = str(action.get("tool", "bash"))
+            call_id = action.get("tool_call_id")
+            if isinstance(call_id, str):
+                actions_by_call[call_id] = (tool, action, turn)
+            if tool == "codegraph_context":
+                graph_turns.append(turn)
+            command = str(action.get("command", ""))
+            if (
+                tool == "bash"
+                and first_patch_write_turn is None
+                and _PATCH_WRITE.search(command)
+                and any(path in command for path in patch_files)
+            ):
+                first_patch_write_turn = turn
+
+    returned_files: set[str] = set()
+    returned_kinds: dict[str, int] = {}
+    format_errors = 0
+    for message in messages:
+        if not isinstance(message, dict) or message.get("role") != "tool":
+            continue
+        action = actions_by_call.get(str(message.get("tool_call_id")))
+        if action is None or action[0] != "codegraph_context":
+            continue
+        payload = _graph_observation(message.get("content"))
+        if payload is None:
+            format_errors += 1
+            continue
+        nodes = payload.get("nodes")
+        if not isinstance(nodes, list):
+            continue
+        for node in nodes:
+            if not isinstance(node, dict):
+                continue
+            file = node.get("file")
+            if isinstance(file, str):
+                returned_files.add(Path(file).as_posix())
+            kind = node.get("kind")
+            if isinstance(kind, str):
+                returned_kinds[kind] = returned_kinds.get(kind, 0) + 1
+
+    tool_errors = 0
+    for event in raw_trace.get("tool_events", []):
+        if (
+            isinstance(event, dict)
+            and event.get("tool") == "codegraph_context"
+            and (
+                event.get("returncode") != 0
+                or event.get("error_type") is not None
+            )
+        ):
+            tool_errors += 1
+
+    hit_files = sorted(returned_files.intersection(patch_files))
+    hit_kinds: dict[str, int] = {}
+    for message in messages:
+        if not isinstance(message, dict) or message.get("role") != "tool":
+            continue
+        action = actions_by_call.get(str(message.get("tool_call_id")))
+        if action is None or action[0] != "codegraph_context":
+            continue
+        payload = _graph_observation(message.get("content"))
+        nodes = payload.get("nodes", []) if payload is not None else []
+        if not isinstance(nodes, list):
+            continue
+        for node in nodes:
+            if (
+                isinstance(node, dict)
+                and node.get("file") in hit_files
+                and isinstance(node.get("kind"), str)
+            ):
+                kind = node["kind"]
+                hit_kinds[kind] = hit_kinds.get(kind, 0) + 1
+
+    first_graph_turn = graph_turns[0] if graph_turns else None
+    called_before_write = None
+    if first_graph_turn is not None and first_patch_write_turn is not None:
+        called_before_write = first_graph_turn < first_patch_write_turn
+    return {
+        "tool_calls": len(graph_turns),
+        "tool_errors": tool_errors,
+        "format_errors": format_errors,
+        "first_call_turn": first_graph_turn,
+        "first_patch_write_turn": first_patch_write_turn,
+        "called_before_first_patch_write": called_before_write,
+        "returned_files": sorted(returned_files),
+        "returned_node_kinds": dict(sorted(returned_kinds.items())),
+        "patch_files": patch_files,
+        "hit_files": hit_files,
+        "hit_node_kinds": dict(sorted(hit_kinds.items())),
+        "context_hit": bool(hit_files),
+        "test_context_returned": returned_kinds.get("test", 0) > 0,
+        "exception_context_returned": returned_kinds.get("exception", 0) > 0,
+    }
+
+
 def _contains_secret(value: Any, secret: str) -> bool:
     if not secret:
         return False
@@ -677,6 +830,10 @@ def run_gate_a(
     if manifest.experiment is not None:
         result["arm"] = manifest.experiment.arm
         if graph_gateway is not None:
+            result["graph_attribution"] = _graph_attribution(
+                raw_trace,
+                patch_text,
+            )
             result["graph_transport"] = "mcp-stdio"
             result["mcp_version"] = graph_gateway.metadata["mcp_version"]
             result["mcp_tool_schema_sha256"] = (
