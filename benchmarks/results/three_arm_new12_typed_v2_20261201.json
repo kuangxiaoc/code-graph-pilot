@@ -1,0 +1,2849 @@
+{
+  "arm_summary": {
+    "bash_only": {
+      "completed": 12,
+      "failed": 6,
+      "failure_messages": {
+        "agent produced an empty patch": 1,
+        "verification test command failed with exit code 1": 5
+      },
+      "failure_stages": {
+        "patch": 1,
+        "verification": 5
+      },
+      "passed": 6,
+      "scheduled": 12,
+      "secret_leaks": 0,
+      "steps_total": 596,
+      "wall_time_seconds_total": 2674.092
+    },
+    "mcp_one_hop": {
+      "completed": 12,
+      "failed": 6,
+      "failure_messages": {
+        "agent produced an empty patch": 1,
+        "verification test command failed with exit code 1": 5
+      },
+      "failure_stages": {
+        "patch": 1,
+        "verification": 5
+      },
+      "passed": 6,
+      "scheduled": 12,
+      "secret_leaks": 0,
+      "steps_total": 536,
+      "wall_time_seconds_total": 2777.863
+    },
+    "mcp_ppr": {
+      "completed": 12,
+      "failed": 5,
+      "failure_messages": {
+        "agent produced an empty patch": 1,
+        "verification test command failed with exit code 1": 4
+      },
+      "failure_stages": {
+        "patch": 1,
+        "verification": 4
+      },
+      "passed": 7,
+      "scheduled": 12,
+      "secret_leaks": 0,
+      "steps_total": 580,
+      "wall_time_seconds_total": 2919.144
+    }
+  },
+  "benchmark": "three_arm_new12_typed_v2",
+  "category_summary": {
+    "exception": {
+      "bash_only": {
+        "completed": 4,
+        "failed": 3,
+        "failure_messages": {
+          "agent produced an empty patch": 1,
+          "verification test command failed with exit code 1": 2
+        },
+        "failure_stages": {
+          "patch": 1,
+          "verification": 2
+        },
+        "passed": 1,
+        "scheduled": 4,
+        "secret_leaks": 0,
+        "steps_total": 203,
+        "wall_time_seconds_total": 1144.013
+      },
+      "mcp_one_hop": {
+        "completed": 4,
+        "failed": 3,
+        "failure_messages": {
+          "agent produced an empty patch": 1,
+          "verification test command failed with exit code 1": 2
+        },
+        "failure_stages": {
+          "patch": 1,
+          "verification": 2
+        },
+        "passed": 1,
+        "scheduled": 4,
+        "secret_leaks": 0,
+        "steps_total": 168,
+        "wall_time_seconds_total": 1053.433
+      },
+      "mcp_ppr": {
+        "completed": 4,
+        "failed": 3,
+        "failure_messages": {
+          "agent produced an empty patch": 1,
+          "verification test command failed with exit code 1": 2
+        },
+        "failure_stages": {
+          "patch": 1,
+          "verification": 2
+        },
+        "passed": 1,
+        "scheduled": 4,
+        "secret_leaks": 0,
+        "steps_total": 206,
+        "wall_time_seconds_total": 1180.116
+      }
+    },
+    "random": {
+      "bash_only": {
+        "completed": 8,
+        "failed": 3,
+        "failure_messages": {
+          "verification test command failed with exit code 1": 3
+        },
+        "failure_stages": {
+          "verification": 3
+        },
+        "passed": 5,
+        "scheduled": 8,
+        "secret_leaks": 0,
+        "steps_total": 393,
+        "wall_time_seconds_total": 1530.079
+      },
+      "mcp_one_hop": {
+        "completed": 8,
+        "failed": 3,
+        "failure_messages": {
+          "verification test command failed with exit code 1": 3
+        },
+        "failure_stages": {
+          "verification": 3
+        },
+        "passed": 5,
+        "scheduled": 8,
+        "secret_leaks": 0,
+        "steps_total": 368,
+        "wall_time_seconds_total": 1724.43
+      },
+      "mcp_ppr": {
+        "completed": 8,
+        "failed": 2,
+        "failure_messages": {
+          "verification test command failed with exit code 1": 2
+        },
+        "failure_stages": {
+          "verification": 2
+        },
+        "passed": 6,
+        "scheduled": 8,
+        "secret_leaks": 0,
+        "steps_total": 374,
+        "wall_time_seconds_total": 1739.028
+      }
+    }
+  },
+  "graph_attribution_summary": {
+    "mcp_one_hop": {
+      "attributed_runs": 12,
+      "called_before_first_patch_write": {
+        "False": 0,
+        "None": 2,
+        "True": 10
+      },
+      "completed_runs": 12,
+      "context_hits": 8,
+      "exception_context_returned": 1,
+      "format_errors_total": 0,
+      "returned_node_kinds": {
+        "class": 2,
+        "exception": 1,
+        "function": 46,
+        "method": 176,
+        "test": 37
+      },
+      "runs_with_tool_calls": 12,
+      "test_context_returned": 9,
+      "tool_calls_total": 27,
+      "tool_errors_total": 0
+    },
+    "mcp_ppr": {
+      "attributed_runs": 12,
+      "called_before_first_patch_write": {
+        "False": 0,
+        "None": 4,
+        "True": 8
+      },
+      "completed_runs": 12,
+      "context_hits": 5,
+      "exception_context_returned": 1,
+      "format_errors_total": 0,
+      "returned_node_kinds": {
+        "class": 2,
+        "exception": 1,
+        "function": 45,
+        "method": 140,
+        "test": 18
+      },
+      "runs_with_tool_calls": 12,
+      "test_context_returned": 5,
+      "tool_calls_total": 21,
+      "tool_errors_total": 0
+    }
+  },
+  "interpretation": {
+    "effect": "The result is descriptive. It does not establish a stable PPR advantage, statistical significance, or SWE-bench population performance.",
+    "engineering": "The three-arm protocol completed and both graph arms used the MCP graph tool on every completed run.",
+    "limitations": [
+      "Twelve fixed tasks with one repetition per task and arm.",
+      "Four tasks form a small exception-focused subset.",
+      "The only discordant task did not record a patch-file context hit.",
+      "The provider did not return a separate itemized bill."
+    ]
+  },
+  "paired_outcomes": {
+    "counts": {
+      "all_fail": 5,
+      "all_pass": 6,
+      "discordant": 1
+    },
+    "discordant_tasks": [
+      "django__django-15161"
+    ]
+  },
+  "runs": [
+    {
+      "arm": "bash_only",
+      "category": "exception",
+      "instance_id": "astropy__astropy-13033",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "bash_only",
+        "base_commit": "298ccb478e6bf092953bca67a3d29dc6c35f6752",
+        "baseline_normalization": {
+          "head": "298ccb478e6bf092953bca67a3d29dc6c35f6752",
+          "pre_reset_diff_sha256": "aef7dcbf70b36aa2cf293808f5a62dd708f0e66043248d707e6a106b11bd7dd6",
+          "pre_reset_status": "M pyproject.toml",
+          "tracked_changes_reset": true
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.astropy__astropy-13033@sha256:9e7c1271c541952b2fbfad1210f945c3fe519d39bd9bd4e431ce8e4164dd2214",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "0e800798ed8dead450869187f33dbb69d7fc7f068872b7a0f4877167e5ce0f1a",
+        "repo_url": "https://github.com/astropy/astropy.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 55,
+        "tests_passed": false,
+        "wall_time_seconds": 407.815
+      },
+      "run_id": "three-arm-astropy--astropy-13033-bash-only",
+      "worker": {
+        "arm": "bash_only",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:38:32.258441+00:00",
+        "instance_id": "astropy__astropy-13033",
+        "run_id": "three-arm-astropy--astropy-13033-bash-only",
+        "sequence": 20,
+        "started_at": "2026-12-01T08:31:27.256334+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "mcp_one_hop",
+      "category": "exception",
+      "instance_id": "astropy__astropy-13033",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "one_hop",
+        "base_commit": "298ccb478e6bf092953bca67a3d29dc6c35f6752",
+        "baseline_normalization": {
+          "head": "298ccb478e6bf092953bca67a3d29dc6c35f6752",
+          "pre_reset_diff_sha256": "aef7dcbf70b36aa2cf293808f5a62dd708f0e66043248d707e6a106b11bd7dd6",
+          "pre_reset_status": "M pyproject.toml",
+          "tracked_changes_reset": true
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "graph_attribution": {
+          "called_before_first_patch_write": null,
+          "context_hit": false,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": null,
+          "format_errors": 0,
+          "hit_files": [],
+          "hit_node_kinds": {},
+          "patch_files": [
+            "astropy/timeseries/core.py"
+          ],
+          "returned_files": [
+            "astropy/io/fits/column.py",
+            "astropy/io/fits/tests/test_diff.py",
+            "astropy/table/table.py",
+            "astropy/timeseries/binned.py",
+            "astropy/timeseries/sampled.py",
+            "astropy/timeseries/tests/test_binned.py",
+            "astropy/timeseries/tests/test_downsample.py"
+          ],
+          "returned_node_kinds": {
+            "method": 16,
+            "test": 8
+          },
+          "test_context_returned": true,
+          "tool_calls": 3,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.astropy__astropy-13033@sha256:9e7c1271c541952b2fbfad1210f945c3fe519d39bd9bd4e431ce8e4164dd2214",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "ce3985dfadfbba6416982f694f87a72b54ea417cf29f839d280168fe2572d88a",
+        "repo_url": "https://github.com/astropy/astropy.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 43,
+        "tests_passed": false,
+        "wall_time_seconds": 299.508
+      },
+      "run_id": "three-arm-astropy--astropy-13033-mcp-one-hop",
+      "worker": {
+        "arm": "mcp_one_hop",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:47:58.399883+00:00",
+        "instance_id": "astropy__astropy-13033",
+        "run_id": "three-arm-astropy--astropy-13033-mcp-one-hop",
+        "sequence": 27,
+        "started_at": "2026-12-01T08:42:45.747739+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "mcp_ppr",
+      "category": "exception",
+      "instance_id": "astropy__astropy-13033",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "ppr",
+        "base_commit": "298ccb478e6bf092953bca67a3d29dc6c35f6752",
+        "baseline_normalization": {
+          "head": "298ccb478e6bf092953bca67a3d29dc6c35f6752",
+          "pre_reset_diff_sha256": "aef7dcbf70b36aa2cf293808f5a62dd708f0e66043248d707e6a106b11bd7dd6",
+          "pre_reset_status": "M pyproject.toml",
+          "tracked_changes_reset": true
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": true,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 47,
+          "format_errors": 0,
+          "hit_files": [
+            "astropy/timeseries/core.py"
+          ],
+          "hit_node_kinds": {
+            "method": 2
+          },
+          "patch_files": [
+            "astropy/timeseries/core.py"
+          ],
+          "returned_files": [
+            "astropy/io/fits/hdu/groups.py",
+            "astropy/io/fits/hdu/table.py",
+            "astropy/table/bst.py",
+            "astropy/table/table.py",
+            "astropy/table/tests/test_info.py",
+            "astropy/timeseries/core.py",
+            "astropy/timeseries/sampled.py"
+          ],
+          "returned_node_kinds": {
+            "class": 1,
+            "function": 1,
+            "method": 14,
+            "test": 2
+          },
+          "test_context_returned": true,
+          "tool_calls": 2,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.astropy__astropy-13033@sha256:9e7c1271c541952b2fbfad1210f945c3fe519d39bd9bd4e431ce8e4164dd2214",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "078382a3f020565c9876f5bb66feead0b78f2e24aed8b645a5b17f18a54b0796",
+        "repo_url": "https://github.com/astropy/astropy.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 54,
+        "tests_passed": false,
+        "wall_time_seconds": 341.614
+      },
+      "run_id": "three-arm-astropy--astropy-13033-mcp-ppr",
+      "worker": {
+        "arm": "mcp_ppr",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:20:03.762693+00:00",
+        "instance_id": "astropy__astropy-13033",
+        "run_id": "three-arm-astropy--astropy-13033-mcp-ppr",
+        "sequence": 8,
+        "started_at": "2026-12-01T08:14:08.039791+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "bash_only",
+      "category": "exception",
+      "instance_id": "django__django-10554",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "bash_only",
+        "base_commit": "14d026cccb144c6877294ba4cd4e03ebf0842498",
+        "baseline_normalization": {
+          "head": "14d026cccb144c6877294ba4cd4e03ebf0842498",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "agent produced an empty patch",
+        "failure_stage": "patch",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-10554@sha256:1d15dc5f4af03997515bdec1d24b7274c817fbda1a0fb2fc050e81c909d383fe",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "",
+        "repo_url": "https://github.com/django/django.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 60,
+        "tests_passed": false,
+        "wall_time_seconds": 226.559
+      },
+      "run_id": "three-arm-django--django-10554-bash-only",
+      "worker": {
+        "arm": "bash_only",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "patch",
+        "finished_at": "2026-12-01T08:42:45.747654+00:00",
+        "instance_id": "django__django-10554",
+        "run_id": "three-arm-django--django-10554-bash-only",
+        "sequence": 25,
+        "started_at": "2026-12-01T08:38:50.022692+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "mcp_one_hop",
+      "category": "exception",
+      "instance_id": "django__django-10554",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "one_hop",
+        "base_commit": "14d026cccb144c6877294ba4cd4e03ebf0842498",
+        "baseline_normalization": {
+          "head": "14d026cccb144c6877294ba4cd4e03ebf0842498",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "agent produced an empty patch",
+        "failure_stage": "patch",
+        "graph_attribution": {
+          "called_before_first_patch_write": null,
+          "context_hit": false,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": null,
+          "format_errors": 0,
+          "hit_files": [],
+          "hit_node_kinds": {},
+          "patch_files": [],
+          "returned_files": [
+            "django/core/management/base.py",
+            "django/db/backends/base/schema.py",
+            "django/db/backends/utils.py",
+            "django/db/models/constraints.py",
+            "django/db/models/query.py",
+            "django/db/models/sql/compiler.py",
+            "django/db/models/sql/query.py",
+            "tests/queries/test_query.py"
+          ],
+          "returned_node_kinds": {
+            "method": 19,
+            "test": 3
+          },
+          "test_context_returned": true,
+          "tool_calls": 2,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-10554@sha256:1d15dc5f4af03997515bdec1d24b7274c817fbda1a0fb2fc050e81c909d383fe",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "",
+        "repo_url": "https://github.com/django/django.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 60,
+        "tests_passed": false,
+        "wall_time_seconds": 337.66
+      },
+      "run_id": "three-arm-django--django-10554-mcp-one-hop",
+      "worker": {
+        "arm": "mcp_one_hop",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "patch",
+        "finished_at": "2026-12-01T08:30:03.211305+00:00",
+        "instance_id": "django__django-10554",
+        "run_id": "three-arm-django--django-10554-mcp-one-hop",
+        "sequence": 16,
+        "started_at": "2026-12-01T08:24:09.847139+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "mcp_ppr",
+      "category": "exception",
+      "instance_id": "django__django-10554",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "ppr",
+        "base_commit": "14d026cccb144c6877294ba4cd4e03ebf0842498",
+        "baseline_normalization": {
+          "head": "14d026cccb144c6877294ba4cd4e03ebf0842498",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "agent produced an empty patch",
+        "failure_stage": "patch",
+        "graph_attribution": {
+          "called_before_first_patch_write": null,
+          "context_hit": false,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": null,
+          "format_errors": 0,
+          "hit_files": [],
+          "hit_node_kinds": {},
+          "patch_files": [],
+          "returned_files": [
+            "tests/admin_ordering/tests.py",
+            "tests/extra_regress/models.py",
+            "tests/queries/test_explain.py",
+            "tests/select_related/models.py"
+          ],
+          "returned_node_kinds": {
+            "class": 1,
+            "method": 7,
+            "test": 4
+          },
+          "test_context_returned": true,
+          "tool_calls": 1,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-10554@sha256:1d15dc5f4af03997515bdec1d24b7274c817fbda1a0fb2fc050e81c909d383fe",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "",
+        "repo_url": "https://github.com/django/django.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 60,
+        "tests_passed": false,
+        "wall_time_seconds": 329.717
+      },
+      "run_id": "three-arm-django--django-10554-mcp-ppr",
+      "worker": {
+        "arm": "mcp_ppr",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "patch",
+        "finished_at": "2026-12-01T08:33:20.135804+00:00",
+        "instance_id": "django__django-10554",
+        "run_id": "three-arm-django--django-10554-mcp-ppr",
+        "sequence": 17,
+        "started_at": "2026-12-01T08:27:35.886993+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "bash_only",
+      "category": "random",
+      "instance_id": "django__django-15161",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "bash_only",
+        "base_commit": "96e7ff5e9ff6362d9a886545869ce4496ca4b0fb",
+        "baseline_normalization": {
+          "head": "96e7ff5e9ff6362d9a886545869ce4496ca4b0fb",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-15161@sha256:60d152397625da8183d1c38e26f6572f12f9ea45270a81c78b9ecab9b528e622",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "528a7c2dc29d37652d9b60239892a149b16aa4baad928dc289127337ff805301",
+        "repo_url": "https://github.com/django/django.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 60,
+        "tests_passed": false,
+        "wall_time_seconds": 179.53
+      },
+      "run_id": "three-arm-django--django-15161-bash-only",
+      "worker": {
+        "arm": "bash_only",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:52:30.110825+00:00",
+        "instance_id": "django__django-15161",
+        "run_id": "three-arm-django--django-15161-bash-only",
+        "sequence": 33,
+        "started_at": "2026-12-01T08:49:22.583555+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "mcp_one_hop",
+      "category": "random",
+      "instance_id": "django__django-15161",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "one_hop",
+        "base_commit": "96e7ff5e9ff6362d9a886545869ce4496ca4b0fb",
+        "baseline_normalization": {
+          "head": "96e7ff5e9ff6362d9a886545869ce4496ca4b0fb",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": false,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 48,
+          "format_errors": 0,
+          "hit_files": [],
+          "hit_node_kinds": {},
+          "patch_files": [
+            "django/db/models/expressions.py"
+          ],
+          "returned_files": [
+            "django/contrib/gis/gdal/geomtype.py",
+            "django/db/migrations/operations/models.py",
+            "django/db/models/constraints.py",
+            "django/db/models/indexes.py",
+            "tests/constraints/tests.py",
+            "tests/expressions/tests.py",
+            "tests/migrations/test_base.py",
+            "tests/migrations/test_operations.py"
+          ],
+          "returned_node_kinds": {
+            "method": 15,
+            "test": 8
+          },
+          "test_context_returned": true,
+          "tool_calls": 2,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-15161@sha256:60d152397625da8183d1c38e26f6572f12f9ea45270a81c78b9ecab9b528e622",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "cb683d5ca1f9ac2bea99719b1f52b0df0956e875904bdbaf16a5a86107e8028d",
+        "repo_url": "https://github.com/django/django.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 60,
+        "tests_passed": false,
+        "wall_time_seconds": 175.152
+      },
+      "run_id": "three-arm-django--django-15161-mcp-one-hop",
+      "worker": {
+        "arm": "mcp_one_hop",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:14:08.039716+00:00",
+        "instance_id": "django__django-15161",
+        "run_id": "three-arm-django--django-15161-mcp-one-hop",
+        "sequence": 5,
+        "started_at": "2026-12-01T08:11:04.070962+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "mcp_ppr",
+      "category": "random",
+      "instance_id": "django__django-15161",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "ppr",
+        "base_commit": "96e7ff5e9ff6362d9a886545869ce4496ca4b0fb",
+        "baseline_normalization": {
+          "head": "96e7ff5e9ff6362d9a886545869ce4496ca4b0fb",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": false,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 40,
+          "format_errors": 0,
+          "hit_files": [],
+          "hit_node_kinds": {},
+          "patch_files": [
+            "django/db/models/expressions.py"
+          ],
+          "returned_files": [
+            "django/contrib/gis/gdal/geomtype.py",
+            "django/db/models/constraints.py",
+            "django/db/models/indexes.py",
+            "tests/expressions/tests.py",
+            "tests/migrations/test_operations.py"
+          ],
+          "returned_node_kinds": {
+            "method": 18,
+            "test": 6
+          },
+          "test_context_returned": true,
+          "tool_calls": 2,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-15161@sha256:60d152397625da8183d1c38e26f6572f12f9ea45270a81c78b9ecab9b528e622",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "429324061c2586e5f289a04c37d9f3c25a96dca96f5fb8df5a1e19b57c69499c",
+        "repo_url": "https://github.com/django/django.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 60,
+        "tests_passed": true,
+        "wall_time_seconds": 234.879
+      },
+      "run_id": "three-arm-django--django-15161-mcp-ppr",
+      "worker": {
+        "arm": "mcp_ppr",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:52:04.585722+00:00",
+        "instance_id": "django__django-15161",
+        "run_id": "three-arm-django--django-15161-mcp-ppr",
+        "sequence": 31,
+        "started_at": "2026-12-01T08:47:58.399931+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "bash_only",
+      "category": "random",
+      "instance_id": "matplotlib__matplotlib-23314",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "bash_only",
+        "base_commit": "97fc1154992f64cfb2f86321155a7404efeb2d8a",
+        "baseline_normalization": {
+          "head": "97fc1154992f64cfb2f86321155a7404efeb2d8a",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.matplotlib__matplotlib-23314@sha256:cb6f17f82beb70de47ddc76823648fed836d099b2333292093cb7b98e6712ae4",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "619f5b47258d6b6af1656af8bb09518a6a4641a51bbd2d1e27a8e5eb2f07b456",
+        "repo_url": "https://github.com/matplotlib/matplotlib.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 44,
+        "tests_passed": true,
+        "wall_time_seconds": 217.692
+      },
+      "run_id": "three-arm-matplotlib--matplotlib-23314-bash-only",
+      "worker": {
+        "arm": "bash_only",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:13:25.613677+00:00",
+        "instance_id": "matplotlib__matplotlib-23314",
+        "run_id": "three-arm-matplotlib--matplotlib-23314-bash-only",
+        "sequence": 4,
+        "started_at": "2026-12-01T08:09:37.734799+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "mcp_one_hop",
+      "category": "random",
+      "instance_id": "matplotlib__matplotlib-23314",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "one_hop",
+        "base_commit": "97fc1154992f64cfb2f86321155a7404efeb2d8a",
+        "baseline_normalization": {
+          "head": "97fc1154992f64cfb2f86321155a7404efeb2d8a",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": false,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 17,
+          "format_errors": 0,
+          "hit_files": [],
+          "hit_node_kinds": {},
+          "patch_files": [
+            "lib/mpl_toolkits/mplot3d/axes3d.py"
+          ],
+          "returned_files": [
+            "lib/matplotlib/artist.py",
+            "lib/matplotlib/layout_engine.py",
+            "lib/matplotlib/widgets.py",
+            "lib/mpl_toolkits/axes_grid1/mpl_axes.py"
+          ],
+          "returned_node_kinds": {
+            "method": 24
+          },
+          "test_context_returned": false,
+          "tool_calls": 2,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.matplotlib__matplotlib-23314@sha256:cb6f17f82beb70de47ddc76823648fed836d099b2333292093cb7b98e6712ae4",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "c743a8610c5a667c2ed31b8dc4e81b19cf17fdb81e84d691e4ed82b7cf279c5b",
+        "repo_url": "https://github.com/matplotlib/matplotlib.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 37,
+        "tests_passed": true,
+        "wall_time_seconds": 214.751
+      },
+      "run_id": "three-arm-matplotlib--matplotlib-23314-mcp-one-hop",
+      "worker": {
+        "arm": "mcp_one_hop",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:11:04.070898+00:00",
+        "instance_id": "matplotlib__matplotlib-23314",
+        "run_id": "three-arm-matplotlib--matplotlib-23314-mcp-one-hop",
+        "sequence": 3,
+        "started_at": "2026-12-01T08:07:19.789770+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "mcp_ppr",
+      "category": "random",
+      "instance_id": "matplotlib__matplotlib-23314",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "ppr",
+        "base_commit": "97fc1154992f64cfb2f86321155a7404efeb2d8a",
+        "baseline_normalization": {
+          "head": "97fc1154992f64cfb2f86321155a7404efeb2d8a",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": true,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 14,
+          "format_errors": 0,
+          "hit_files": [
+            "lib/mpl_toolkits/mplot3d/axes3d.py"
+          ],
+          "hit_node_kinds": {
+            "method": 2
+          },
+          "patch_files": [
+            "lib/mpl_toolkits/mplot3d/axes3d.py"
+          ],
+          "returned_files": [
+            "lib/matplotlib/artist.py",
+            "lib/matplotlib/layout_engine.py",
+            "lib/matplotlib/widgets.py",
+            "lib/mpl_toolkits/axes_grid1/mpl_axes.py",
+            "lib/mpl_toolkits/mplot3d/axes3d.py"
+          ],
+          "returned_node_kinds": {
+            "method": 20
+          },
+          "test_context_returned": false,
+          "tool_calls": 2,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.matplotlib__matplotlib-23314@sha256:cb6f17f82beb70de47ddc76823648fed836d099b2333292093cb7b98e6712ae4",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "619f5b47258d6b6af1656af8bb09518a6a4641a51bbd2d1e27a8e5eb2f07b456",
+        "repo_url": "https://github.com/matplotlib/matplotlib.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 42,
+        "tests_passed": true,
+        "wall_time_seconds": 282.985
+      },
+      "run_id": "three-arm-matplotlib--matplotlib-23314-mcp-ppr",
+      "worker": {
+        "arm": "mcp_ppr",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:43:26.982982+00:00",
+        "instance_id": "matplotlib__matplotlib-23314",
+        "run_id": "three-arm-matplotlib--matplotlib-23314-mcp-ppr",
+        "sequence": 23,
+        "started_at": "2026-12-01T08:38:32.258486+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "bash_only",
+      "category": "random",
+      "instance_id": "pydata__xarray-7393",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "bash_only",
+        "base_commit": "41fef6f1352be994cd90056d47440fe9aa4c068f",
+        "baseline_normalization": {
+          "head": "41fef6f1352be994cd90056d47440fe9aa4c068f",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pydata__xarray-7393@sha256:5cd7edbdcd5421eeb4a592117ce30178e1c6e1734e410a75b263a1d08deeaf72",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "0330afbc8a39e8b640d6a3e6253e6fcc5eb6caae6dae74820f2ff970d488b6ab",
+        "repo_url": "https://github.com/pydata/xarray.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 60,
+        "tests_passed": true,
+        "wall_time_seconds": 197.417
+      },
+      "run_id": "three-arm-pydata--xarray-7393-bash-only",
+      "worker": {
+        "arm": "bash_only",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:31:27.256281+00:00",
+        "instance_id": "pydata__xarray-7393",
+        "run_id": "three-arm-pydata--xarray-7393-bash-only",
+        "sequence": 18,
+        "started_at": "2026-12-01T08:28:01.748784+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "mcp_one_hop",
+      "category": "random",
+      "instance_id": "pydata__xarray-7393",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "one_hop",
+        "base_commit": "41fef6f1352be994cd90056d47440fe9aa4c068f",
+        "baseline_normalization": {
+          "head": "41fef6f1352be994cd90056d47440fe9aa4c068f",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": true,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 31,
+          "format_errors": 0,
+          "hit_files": [
+            "xarray/core/indexing.py"
+          ],
+          "hit_node_kinds": {
+            "class": 1,
+            "method": 3
+          },
+          "patch_files": [
+            "xarray/core/indexing.py"
+          ],
+          "returned_files": [
+            "asv_bench/benchmarks/indexing.py",
+            "xarray/core/accessor_str.py",
+            "xarray/core/alignment.py",
+            "xarray/core/dataarray.py",
+            "xarray/core/dataset.py",
+            "xarray/core/duck_array_ops.py",
+            "xarray/core/groupby.py",
+            "xarray/core/indexes.py",
+            "xarray/core/indexing.py",
+            "xarray/core/variable.py",
+            "xarray/tests/test_indexes.py"
+          ],
+          "returned_node_kinds": {
+            "class": 1,
+            "function": 7,
+            "method": 47,
+            "test": 2
+          },
+          "test_context_returned": true,
+          "tool_calls": 7,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pydata__xarray-7393@sha256:5cd7edbdcd5421eeb4a592117ce30178e1c6e1734e410a75b263a1d08deeaf72",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "e121eefc259a92e6c3311c4feb0be7d4bf13f5efa41606d202cb51f1e7d34eae",
+        "repo_url": "https://github.com/pydata/xarray.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 60,
+        "tests_passed": true,
+        "wall_time_seconds": 388.258
+      },
+      "run_id": "three-arm-pydata--xarray-7393-mcp-one-hop",
+      "worker": {
+        "arm": "mcp_one_hop",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:46:43.369113+00:00",
+        "instance_id": "pydata__xarray-7393",
+        "run_id": "three-arm-pydata--xarray-7393-mcp-one-hop",
+        "sequence": 26,
+        "started_at": "2026-12-01T08:39:59.483867+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "mcp_ppr",
+      "category": "random",
+      "instance_id": "pydata__xarray-7393",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "ppr",
+        "base_commit": "41fef6f1352be994cd90056d47440fe9aa4c068f",
+        "baseline_normalization": {
+          "head": "41fef6f1352be994cd90056d47440fe9aa4c068f",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": true,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 31,
+          "format_errors": 0,
+          "hit_files": [
+            "xarray/core/indexing.py"
+          ],
+          "hit_node_kinds": {
+            "function": 1,
+            "method": 2
+          },
+          "patch_files": [
+            "xarray/core/indexing.py"
+          ],
+          "returned_files": [
+            "xarray/coding/cftime_offsets.py",
+            "xarray/core/accessor_str.py",
+            "xarray/core/coordinates.py",
+            "xarray/core/dataset.py",
+            "xarray/core/indexes.py",
+            "xarray/core/indexing.py",
+            "xarray/tests/__init__.py",
+            "xarray/tests/test_cftimeindex.py",
+            "xarray/tests/test_extensions.py",
+            "xarray/tests/test_indexes.py"
+          ],
+          "returned_node_kinds": {
+            "function": 5,
+            "method": 28,
+            "test": 2
+          },
+          "test_context_returned": true,
+          "tool_calls": 3,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pydata__xarray-7393@sha256:5cd7edbdcd5421eeb4a592117ce30178e1c6e1734e410a75b263a1d08deeaf72",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "dca74b935ebb4fbd6639292d251198cfac9a5f5c7aed509280a66fd6af7c89da",
+        "repo_url": "https://github.com/pydata/xarray.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 60,
+        "tests_passed": true,
+        "wall_time_seconds": 275.951
+      },
+      "run_id": "three-arm-pydata--xarray-7393-mcp-ppr",
+      "worker": {
+        "arm": "mcp_ppr",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:12:07.474047+00:00",
+        "instance_id": "pydata__xarray-7393",
+        "run_id": "three-arm-pydata--xarray-7393-mcp-ppr",
+        "sequence": 2,
+        "started_at": "2026-12-01T08:07:19.789039+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "bash_only",
+      "category": "random",
+      "instance_id": "pylint-dev__pylint-4661",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "bash_only",
+        "base_commit": "1d1619ef913b99b06647d2030bddff4800abdf63",
+        "baseline_normalization": {
+          "head": "1d1619ef913b99b06647d2030bddff4800abdf63",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pylint-dev__pylint-4661@sha256:ce200f68f06e4fca8a2a63f532cefe79dab84fa0e8d6ba418a8e07b166434d52",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "fd04a19d250fdb7db50a60491b4ba353619897b2dc2c9a83729e966c60d77424",
+        "repo_url": "https://github.com/pylint-dev/pylint.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 51,
+        "tests_passed": false,
+        "wall_time_seconds": 207.145
+      },
+      "run_id": "three-arm-pylint-dev--pylint-4661-bash-only",
+      "worker": {
+        "arm": "bash_only",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:24:09.847084+00:00",
+        "instance_id": "pylint-dev__pylint-4661",
+        "run_id": "three-arm-pylint-dev--pylint-4661-bash-only",
+        "sequence": 13,
+        "started_at": "2026-12-01T08:20:33.535481+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "mcp_one_hop",
+      "category": "random",
+      "instance_id": "pylint-dev__pylint-4661",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "one_hop",
+        "base_commit": "1d1619ef913b99b06647d2030bddff4800abdf63",
+        "baseline_normalization": {
+          "head": "1d1619ef913b99b06647d2030bddff4800abdf63",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": true,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 12,
+          "format_errors": 0,
+          "hit_files": [
+            "pylint/config/__init__.py"
+          ],
+          "hit_node_kinds": {
+            "function": 4
+          },
+          "patch_files": [
+            "pylint/config/__init__.py"
+          ],
+          "returned_files": [
+            "pylint/__init__.py",
+            "pylint/config/__init__.py",
+            "tests/lint/unittest_lint.py",
+            "tests/test_self.py"
+          ],
+          "returned_node_kinds": {
+            "function": 7,
+            "method": 3,
+            "test": 2
+          },
+          "test_context_returned": true,
+          "tool_calls": 1,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pylint-dev__pylint-4661@sha256:ce200f68f06e4fca8a2a63f532cefe79dab84fa0e8d6ba418a8e07b166434d52",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "c310d52ff655f681c6ebc16ee1490818254caff70057f4bc825901fd487a7b92",
+        "repo_url": "https://github.com/pylint-dev/pylint.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 39,
+        "tests_passed": false,
+        "wall_time_seconds": 155.416
+      },
+      "run_id": "three-arm-pylint-dev--pylint-4661-mcp-one-hop",
+      "worker": {
+        "arm": "mcp_one_hop",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:22:47.259596+00:00",
+        "instance_id": "pylint-dev__pylint-4661",
+        "run_id": "three-arm-pylint-dev--pylint-4661-mcp-one-hop",
+        "sequence": 12,
+        "started_at": "2026-12-01T08:20:03.762757+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "mcp_ppr",
+      "category": "random",
+      "instance_id": "pylint-dev__pylint-4661",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "ppr",
+        "base_commit": "1d1619ef913b99b06647d2030bddff4800abdf63",
+        "baseline_normalization": {
+          "head": "1d1619ef913b99b06647d2030bddff4800abdf63",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": true,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 21,
+          "format_errors": 0,
+          "hit_files": [
+            "pylint/config/__init__.py"
+          ],
+          "hit_node_kinds": {
+            "function": 6
+          },
+          "patch_files": [
+            "doc/faq.rst",
+            "pylint/config/__init__.py"
+          ],
+          "returned_files": [
+            "pylint/config/__init__.py",
+            "pylint/config/find_default_config_files.py",
+            "pylint/extensions/mccabe.py",
+            "pylint/lint/expand_modules.py",
+            "pylint/lint/pylinter.py",
+            "pylint/pyreverse/main.py",
+            "pylint/pyreverse/writer.py",
+            "tests/functional/m/method_hidden.py",
+            "tests/lint/unittest_lint.py"
+          ],
+          "returned_node_kinds": {
+            "function": 16,
+            "method": 12,
+            "test": 4
+          },
+          "test_context_returned": true,
+          "tool_calls": 3,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pylint-dev__pylint-4661@sha256:ce200f68f06e4fca8a2a63f532cefe79dab84fa0e8d6ba418a8e07b166434d52",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "b74b918451fd78d28e60ee43049869c2db0e3dc4d50c198f6fee3eb998225d72",
+        "repo_url": "https://github.com/pylint-dev/pylint.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 34,
+        "tests_passed": false,
+        "wall_time_seconds": 149.07
+      },
+      "run_id": "three-arm-pylint-dev--pylint-4661-mcp-ppr",
+      "worker": {
+        "arm": "mcp_ppr",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:55:06.244034+00:00",
+        "instance_id": "pylint-dev__pylint-4661",
+        "run_id": "three-arm-pylint-dev--pylint-4661-mcp-ppr",
+        "sequence": 36,
+        "started_at": "2026-12-01T08:52:30.110885+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "bash_only",
+      "category": "random",
+      "instance_id": "pytest-dev__pytest-7432",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "bash_only",
+        "base_commit": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+        "baseline_normalization": {
+          "head": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pytest-dev__pytest-7432@sha256:dc7f13e539bf9b3029954199ed29094f0472469a95d7ebe3e603d9be529d8c37",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "f1352080c31297bbf80873f712b2aacf1cc44004c59464ca977f7cf11525c722",
+        "repo_url": "https://github.com/pytest-dev/pytest.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 36,
+        "tests_passed": true,
+        "wall_time_seconds": 132.101
+      },
+      "run_id": "three-arm-pytest-dev--pytest-7432-bash-only",
+      "worker": {
+        "arm": "bash_only",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:09:37.734746+00:00",
+        "instance_id": "pytest-dev__pytest-7432",
+        "run_id": "three-arm-pytest-dev--pytest-7432-bash-only",
+        "sequence": 1,
+        "started_at": "2026-12-01T08:07:19.788871+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "mcp_one_hop",
+      "category": "random",
+      "instance_id": "pytest-dev__pytest-7432",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "one_hop",
+        "base_commit": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+        "baseline_normalization": {
+          "head": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": true,
+          "exception_context_returned": true,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 14,
+          "format_errors": 0,
+          "hit_files": [
+            "src/_pytest/skipping.py"
+          ],
+          "hit_node_kinds": {
+            "function": 3
+          },
+          "patch_files": [
+            "src/_pytest/skipping.py"
+          ],
+          "returned_files": [
+            "src/_pytest/doctest.py",
+            "src/_pytest/runner.py",
+            "src/_pytest/skipping.py",
+            "src/_pytest/unittest.py"
+          ],
+          "returned_node_kinds": {
+            "exception": 1,
+            "function": 8,
+            "method": 3
+          },
+          "test_context_returned": false,
+          "tool_calls": 1,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pytest-dev__pytest-7432@sha256:dc7f13e539bf9b3029954199ed29094f0472469a95d7ebe3e603d9be529d8c37",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "5340bfabe97673baec9a999b685fff6427afd08db12e18d52216515b93b899f1",
+        "repo_url": "https://github.com/pytest-dev/pytest.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 38,
+        "tests_passed": true,
+        "wall_time_seconds": 184.695
+      },
+      "run_id": "three-arm-pytest-dev--pytest-7432-mcp-one-hop",
+      "worker": {
+        "arm": "mcp_one_hop",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:46:40.369635+00:00",
+        "instance_id": "pytest-dev__pytest-7432",
+        "run_id": "three-arm-pytest-dev--pytest-7432-mcp-one-hop",
+        "sequence": 28,
+        "started_at": "2026-12-01T08:43:26.983030+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "mcp_ppr",
+      "category": "random",
+      "instance_id": "pytest-dev__pytest-7432",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "ppr",
+        "base_commit": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+        "baseline_normalization": {
+          "head": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "graph_attribution": {
+          "called_before_first_patch_write": null,
+          "context_hit": false,
+          "exception_context_returned": true,
+          "first_call_turn": 1,
+          "first_patch_write_turn": null,
+          "format_errors": 0,
+          "hit_files": [],
+          "hit_node_kinds": {},
+          "patch_files": [
+            "src/_pytest/skipping.py"
+          ],
+          "returned_files": [
+            "doc/en/example/nonpython/conftest.py",
+            "src/_pytest/doctest.py",
+            "src/_pytest/runner.py",
+            "src/_pytest/unittest.py"
+          ],
+          "returned_node_kinds": {
+            "exception": 1,
+            "function": 6,
+            "method": 5
+          },
+          "test_context_returned": false,
+          "tool_calls": 1,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.pytest-dev__pytest-7432@sha256:dc7f13e539bf9b3029954199ed29094f0472469a95d7ebe3e603d9be529d8c37",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "9c21be545a84b1e31f1d14df3348ae6cb17583c288a97c70dcb897e2768b0aab",
+        "repo_url": "https://github.com/pytest-dev/pytest.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 32,
+        "tests_passed": true,
+        "wall_time_seconds": 122.387
+      },
+      "run_id": "three-arm-pytest-dev--pytest-7432-mcp-ppr",
+      "worker": {
+        "arm": "mcp_ppr",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:32:11.440776+00:00",
+        "instance_id": "pytest-dev__pytest-7432",
+        "run_id": "three-arm-pytest-dev--pytest-7432-mcp-ppr",
+        "sequence": 19,
+        "started_at": "2026-12-01T08:30:03.211355+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "bash_only",
+      "category": "random",
+      "instance_id": "scikit-learn__scikit-learn-13439",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "bash_only",
+        "base_commit": "a62775e99f2a5ea3d51db7160fad783f6cd8a4c5",
+        "baseline_normalization": {
+          "head": "a62775e99f2a5ea3d51db7160fad783f6cd8a4c5",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.scikit-learn__scikit-learn-13439@sha256:e952d7b41f1872e7350eb054c5af50eb6190f564f5fc8fafb99b10bf43051fc3",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "55928f04fa1371e14822f0138f2ad0f4a76825b7016d3ed3c6fb6d7588a5eb30",
+        "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 22,
+        "tests_passed": true,
+        "wall_time_seconds": 71.589
+      },
+      "run_id": "three-arm-scikit-learn--scikit-learn-13439-bash-only",
+      "worker": {
+        "arm": "bash_only",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:14:40.547963+00:00",
+        "instance_id": "scikit-learn__scikit-learn-13439",
+        "run_id": "three-arm-scikit-learn--scikit-learn-13439-bash-only",
+        "sequence": 7,
+        "started_at": "2026-12-01T08:13:25.613748+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "mcp_one_hop",
+      "category": "random",
+      "instance_id": "scikit-learn__scikit-learn-13439",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "one_hop",
+        "base_commit": "a62775e99f2a5ea3d51db7160fad783f6cd8a4c5",
+        "baseline_normalization": {
+          "head": "a62775e99f2a5ea3d51db7160fad783f6cd8a4c5",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": true,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 9,
+          "format_errors": 0,
+          "hit_files": [
+            "sklearn/pipeline.py"
+          ],
+          "hit_node_kinds": {
+            "method": 3
+          },
+          "patch_files": [
+            "sklearn/pipeline.py"
+          ],
+          "returned_files": [
+            "sklearn/feature_extraction/tests/test_text.py",
+            "sklearn/pipeline.py",
+            "sklearn/tests/test_base.py",
+            "sklearn/tests/test_pipeline.py"
+          ],
+          "returned_node_kinds": {
+            "method": 3,
+            "test": 9
+          },
+          "test_context_returned": true,
+          "tool_calls": 1,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.scikit-learn__scikit-learn-13439@sha256:e952d7b41f1872e7350eb054c5af50eb6190f564f5fc8fafb99b10bf43051fc3",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "b02fcba107ccb10d8073e03fa6e465265865bf339c535cdcfc55e4d28d6712e0",
+        "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 20,
+        "tests_passed": true,
+        "wall_time_seconds": 76.962
+      },
+      "run_id": "three-arm-scikit-learn--scikit-learn-13439-mcp-one-hop",
+      "worker": {
+        "arm": "mcp_one_hop",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:48:01.625544+00:00",
+        "instance_id": "scikit-learn__scikit-learn-13439",
+        "run_id": "three-arm-scikit-learn--scikit-learn-13439-mcp-one-hop",
+        "sequence": 29,
+        "started_at": "2026-12-01T08:46:40.369683+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "mcp_ppr",
+      "category": "random",
+      "instance_id": "scikit-learn__scikit-learn-13439",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "ppr",
+        "base_commit": "a62775e99f2a5ea3d51db7160fad783f6cd8a4c5",
+        "baseline_normalization": {
+          "head": "a62775e99f2a5ea3d51db7160fad783f6cd8a4c5",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": false,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 13,
+          "format_errors": 0,
+          "hit_files": [],
+          "hit_node_kinds": {},
+          "patch_files": [
+            "sklearn/pipeline.py"
+          ],
+          "returned_files": [
+            "sklearn/cluster/optics_.py",
+            "sklearn/preprocessing/data.py"
+          ],
+          "returned_node_kinds": {
+            "function": 2
+          },
+          "test_context_returned": false,
+          "tool_calls": 1,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.scikit-learn__scikit-learn-13439@sha256:e952d7b41f1872e7350eb054c5af50eb6190f564f5fc8fafb99b10bf43051fc3",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "3cbe342cc04820178c9f02ee44c812ea93a4fef3819642c8a5741ab51bba56eb",
+        "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 26,
+        "tests_passed": true,
+        "wall_time_seconds": 81.399
+      },
+      "run_id": "three-arm-scikit-learn--scikit-learn-13439-mcp-ppr",
+      "worker": {
+        "arm": "mcp_ppr",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:39:59.483815+00:00",
+        "instance_id": "scikit-learn__scikit-learn-13439",
+        "run_id": "three-arm-scikit-learn--scikit-learn-13439-mcp-ppr",
+        "sequence": 24,
+        "started_at": "2026-12-01T08:38:33.269550+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "bash_only",
+      "category": "exception",
+      "instance_id": "scikit-learn__scikit-learn-14629",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "bash_only",
+        "base_commit": "4aded39b5663d943f6a4809abacfa9cae3d7fb6a",
+        "baseline_normalization": {
+          "head": "4aded39b5663d943f6a4809abacfa9cae3d7fb6a",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.scikit-learn__scikit-learn-14629@sha256:c21cd90a934f2a1dcafaab09edb9722bdbff7be311b163c766e6b688d58fba89",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "8f5bc52c287ba02bff254cadb84fc153e205eae4085c8d0999da2c8c6422af24",
+        "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 60,
+        "tests_passed": false,
+        "wall_time_seconds": 413.31
+      },
+      "run_id": "three-arm-scikit-learn--scikit-learn-14629-bash-only",
+      "worker": {
+        "arm": "bash_only",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:58:02.948642+00:00",
+        "instance_id": "scikit-learn__scikit-learn-14629",
+        "run_id": "three-arm-scikit-learn--scikit-learn-14629-bash-only",
+        "sequence": 34,
+        "started_at": "2026-12-01T08:50:52.300428+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "mcp_one_hop",
+      "category": "exception",
+      "instance_id": "scikit-learn__scikit-learn-14629",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "one_hop",
+        "base_commit": "4aded39b5663d943f6a4809abacfa9cae3d7fb6a",
+        "baseline_normalization": {
+          "head": "4aded39b5663d943f6a4809abacfa9cae3d7fb6a",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": true,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 31,
+          "format_errors": 0,
+          "hit_files": [
+            "sklearn/model_selection/_validation.py"
+          ],
+          "hit_node_kinds": {
+            "function": 2
+          },
+          "patch_files": [
+            "sklearn/model_selection/_validation.py"
+          ],
+          "returned_files": [
+            "sklearn/base.py",
+            "sklearn/metrics/scorer.py",
+            "sklearn/model_selection/_validation.py",
+            "sklearn/model_selection/tests/test_validation.py",
+            "sklearn/multiclass.py",
+            "sklearn/multioutput.py",
+            "sklearn/neighbors/classification.py",
+            "sklearn/svm/base.py"
+          ],
+          "returned_node_kinds": {
+            "function": 6,
+            "method": 6,
+            "test": 2
+          },
+          "test_context_returned": true,
+          "tool_calls": 2,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.scikit-learn__scikit-learn-14629@sha256:c21cd90a934f2a1dcafaab09edb9722bdbff7be311b163c766e6b688d58fba89",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "50565f487761a4f46c7f0ae7cf1f74707ae2c6724d350e8e11fb221bfe54b509",
+        "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 49,
+        "tests_passed": false,
+        "wall_time_seconds": 340.56
+      },
+      "run_id": "three-arm-scikit-learn--scikit-learn-14629-mcp-one-hop",
+      "worker": {
+        "arm": "mcp_one_hop",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:22:16.970847+00:00",
+        "instance_id": "scikit-learn__scikit-learn-14629",
+        "run_id": "three-arm-scikit-learn--scikit-learn-14629-mcp-one-hop",
+        "sequence": 11,
+        "started_at": "2026-12-01T08:16:21.340404+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "mcp_ppr",
+      "category": "exception",
+      "instance_id": "scikit-learn__scikit-learn-14629",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "ppr",
+        "base_commit": "4aded39b5663d943f6a4809abacfa9cae3d7fb6a",
+        "baseline_normalization": {
+          "head": "4aded39b5663d943f6a4809abacfa9cae3d7fb6a",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "graph_attribution": {
+          "called_before_first_patch_write": null,
+          "context_hit": false,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": null,
+          "format_errors": 0,
+          "hit_files": [],
+          "hit_node_kinds": {},
+          "patch_files": [
+            "sklearn/model_selection/_validation.py"
+          ],
+          "returned_files": [
+            "sklearn/utils/metaestimators.py",
+            "sklearn/utils/validation.py"
+          ],
+          "returned_node_kinds": {
+            "function": 6
+          },
+          "test_context_returned": false,
+          "tool_calls": 2,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.scikit-learn__scikit-learn-14629@sha256:c21cd90a934f2a1dcafaab09edb9722bdbff7be311b163c766e6b688d58fba89",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "4972c9c268d03ef8ff695149c8e98ad8068d3b12adf0bb0eb4de18a5c389fd52",
+        "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 60,
+        "tests_passed": false,
+        "wall_time_seconds": 366.696
+      },
+      "run_id": "three-arm-scikit-learn--scikit-learn-14629-mcp-ppr",
+      "worker": {
+        "arm": "mcp_ppr",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:38:33.269502+00:00",
+        "instance_id": "scikit-learn__scikit-learn-14629",
+        "run_id": "three-arm-scikit-learn--scikit-learn-14629-mcp-ppr",
+        "sequence": 21,
+        "started_at": "2026-12-01T08:32:11.440827+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "bash_only",
+      "category": "random",
+      "instance_id": "sphinx-doc__sphinx-8721",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "bash_only",
+        "base_commit": "82ef497a8c88f0f6e50d84520e7276bfbf65025d",
+        "baseline_normalization": {
+          "head": "82ef497a8c88f0f6e50d84520e7276bfbf65025d",
+          "pre_reset_diff_sha256": "e2448cd24680a456e66c44e1fb65743f5a80db9d151a881fb59f4a8e5578e9d6",
+          "pre_reset_status": "M setup.py\n M tox.ini",
+          "tracked_changes_reset": true
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sphinx-doc__sphinx-8721@sha256:c880675b9190367fea9340d38893145fb09c28820a3d7536c8827cea689079bc",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "361081fa2f1407252a30666e5310ce1b9d5a4ae98b8060c8a3520455edeeabd8",
+        "repo_url": "https://github.com/sphinx-doc/sphinx.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 60,
+        "tests_passed": true,
+        "wall_time_seconds": 286.593
+      },
+      "run_id": "three-arm-sphinx-doc--sphinx-8721-bash-only",
+      "worker": {
+        "arm": "bash_only",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:20:33.535434+00:00",
+        "instance_id": "sphinx-doc__sphinx-8721",
+        "run_id": "three-arm-sphinx-doc--sphinx-8721-bash-only",
+        "sequence": 10,
+        "started_at": "2026-12-01T08:15:35.591466+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "mcp_one_hop",
+      "category": "random",
+      "instance_id": "sphinx-doc__sphinx-8721",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "one_hop",
+        "base_commit": "82ef497a8c88f0f6e50d84520e7276bfbf65025d",
+        "baseline_normalization": {
+          "head": "82ef497a8c88f0f6e50d84520e7276bfbf65025d",
+          "pre_reset_diff_sha256": "e2448cd24680a456e66c44e1fb65743f5a80db9d151a881fb59f4a8e5578e9d6",
+          "pre_reset_status": "M setup.py\n M tox.ini",
+          "tracked_changes_reset": true
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": true,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 39,
+          "format_errors": 0,
+          "hit_files": [
+            "sphinx/ext/viewcode.py"
+          ],
+          "hit_node_kinds": {
+            "function": 10
+          },
+          "patch_files": [
+            "sphinx/ext/viewcode.py"
+          ],
+          "returned_files": [
+            "sphinx/application.py",
+            "sphinx/builders/__init__.py",
+            "sphinx/ext/apidoc.py",
+            "sphinx/ext/viewcode.py",
+            "sphinx/util/__init__.py",
+            "sphinx/util/docutils.py",
+            "sphinx/util/logging.py",
+            "tests/test_ext_apidoc.py"
+          ],
+          "returned_node_kinds": {
+            "class": 1,
+            "function": 15,
+            "method": 13,
+            "test": 1
+          },
+          "test_context_returned": true,
+          "tool_calls": 3,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sphinx-doc__sphinx-8721@sha256:c880675b9190367fea9340d38893145fb09c28820a3d7536c8827cea689079bc",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "fcc5666be0cd644d115d3b27efe57b926a61e797a784aaa172af1ccdc481b9d2",
+        "repo_url": "https://github.com/sphinx-doc/sphinx.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 60,
+        "tests_passed": true,
+        "wall_time_seconds": 330.829
+      },
+      "run_id": "three-arm-sphinx-doc--sphinx-8721-mcp-one-hop",
+      "worker": {
+        "arm": "mcp_one_hop",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:28:01.748731+00:00",
+        "instance_id": "sphinx-doc__sphinx-8721",
+        "run_id": "three-arm-sphinx-doc--sphinx-8721-mcp-one-hop",
+        "sequence": 14,
+        "started_at": "2026-12-01T08:22:16.970954+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "mcp_ppr",
+      "category": "random",
+      "instance_id": "sphinx-doc__sphinx-8721",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "ppr",
+        "base_commit": "82ef497a8c88f0f6e50d84520e7276bfbf65025d",
+        "baseline_normalization": {
+          "head": "82ef497a8c88f0f6e50d84520e7276bfbf65025d",
+          "pre_reset_diff_sha256": "e2448cd24680a456e66c44e1fb65743f5a80db9d151a881fb59f4a8e5578e9d6",
+          "pre_reset_status": "M setup.py\n M tox.ini",
+          "tracked_changes_reset": true
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": false,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 51,
+          "format_errors": 0,
+          "hit_files": [],
+          "hit_node_kinds": {},
+          "patch_files": [
+            "sphinx/ext/viewcode.py"
+          ],
+          "returned_files": [
+            "sphinx/environment/collectors/__init__.py",
+            "sphinx/ext/apidoc.py",
+            "sphinx/util/docutils.py",
+            "tests/test_markup.py"
+          ],
+          "returned_node_kinds": {
+            "function": 6,
+            "method": 6
+          },
+          "test_context_returned": false,
+          "tool_calls": 1,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sphinx-doc__sphinx-8721@sha256:c880675b9190367fea9340d38893145fb09c28820a3d7536c8827cea689079bc",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "b87afaa40b0871f4311b23d3744119c484cf48b32d0ad8dff64910168c505021",
+        "repo_url": "https://github.com/sphinx-doc/sphinx.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 60,
+        "tests_passed": true,
+        "wall_time_seconds": 315.882
+      },
+      "run_id": "three-arm-sphinx-doc--sphinx-8721-mcp-ppr",
+      "worker": {
+        "arm": "mcp_ppr",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:38:50.022646+00:00",
+        "instance_id": "sphinx-doc__sphinx-8721",
+        "run_id": "three-arm-sphinx-doc--sphinx-8721-mcp-ppr",
+        "sequence": 22,
+        "started_at": "2026-12-01T08:33:20.135855+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "bash_only",
+      "category": "exception",
+      "instance_id": "sympy__sympy-13372",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "bash_only",
+        "base_commit": "30379ea6e225e37833a764ac2da7b7fadf5fe374",
+        "baseline_normalization": {
+          "head": "30379ea6e225e37833a764ac2da7b7fadf5fe374",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sympy__sympy-13372@sha256:77fc2096baf7e5c934a04228aec543af41e645a0bf27d419844ff46690b384ae",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "125fd5745e6bb43659a27a4b1d24f000dd4067196de08425813a5082489a4450",
+        "repo_url": "https://github.com/sympy/sympy.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 28,
+        "tests_passed": true,
+        "wall_time_seconds": 96.329
+      },
+      "run_id": "three-arm-sympy--sympy-13372-bash-only",
+      "worker": {
+        "arm": "bash_only",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:16:21.340354+00:00",
+        "instance_id": "sympy__sympy-13372",
+        "run_id": "three-arm-sympy--sympy-13372-bash-only",
+        "sequence": 9,
+        "started_at": "2026-12-01T08:14:40.548048+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "mcp_one_hop",
+      "category": "exception",
+      "instance_id": "sympy__sympy-13372",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "one_hop",
+        "base_commit": "30379ea6e225e37833a764ac2da7b7fadf5fe374",
+        "baseline_normalization": {
+          "head": "30379ea6e225e37833a764ac2da7b7fadf5fe374",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": true,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 7,
+          "format_errors": 0,
+          "hit_files": [
+            "sympy/core/evalf.py"
+          ],
+          "hit_node_kinds": {
+            "function": 2,
+            "method": 1
+          },
+          "patch_files": [
+            "sympy/core/evalf.py"
+          ],
+          "returned_files": [
+            "sympy/assumptions/handlers/order.py",
+            "sympy/core/evalf.py",
+            "sympy/core/expr.py",
+            "sympy/polys/domains/domain.py"
+          ],
+          "returned_node_kinds": {
+            "function": 2,
+            "method": 8
+          },
+          "test_context_returned": false,
+          "tool_calls": 1,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sympy__sympy-13372@sha256:77fc2096baf7e5c934a04228aec543af41e645a0bf27d419844ff46690b384ae",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "125fd5745e6bb43659a27a4b1d24f000dd4067196de08425813a5082489a4450",
+        "repo_url": "https://github.com/sympy/sympy.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 16,
+        "tests_passed": true,
+        "wall_time_seconds": 75.705
+      },
+      "run_id": "three-arm-sympy--sympy-13372-mcp-one-hop",
+      "worker": {
+        "arm": "mcp_one_hop",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:49:22.583501+00:00",
+        "instance_id": "sympy__sympy-13372",
+        "run_id": "three-arm-sympy--sympy-13372-mcp-one-hop",
+        "sequence": 32,
+        "started_at": "2026-12-01T08:48:01.625593+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "mcp_ppr",
+      "category": "exception",
+      "instance_id": "sympy__sympy-13372",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "ppr",
+        "base_commit": "30379ea6e225e37833a764ac2da7b7fadf5fe374",
+        "baseline_normalization": {
+          "head": "30379ea6e225e37833a764ac2da7b7fadf5fe374",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "",
+        "failure_stage": null,
+        "graph_attribution": {
+          "called_before_first_patch_write": null,
+          "context_hit": true,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": null,
+          "format_errors": 0,
+          "hit_files": [
+            "sympy/core/evalf.py"
+          ],
+          "hit_node_kinds": {
+            "function": 1,
+            "method": 2
+          },
+          "patch_files": [
+            "sympy/core/evalf.py"
+          ],
+          "returned_files": [
+            "sympy/core/evalf.py",
+            "sympy/core/function.py",
+            "sympy/polys/domains/domain.py",
+            "sympy/polys/rootoftools.py"
+          ],
+          "returned_node_kinds": {
+            "function": 1,
+            "method": 8
+          },
+          "test_context_returned": false,
+          "tool_calls": 1,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sympy__sympy-13372@sha256:77fc2096baf7e5c934a04228aec543af41e645a0bf27d419844ff46690b384ae",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "125fd5745e6bb43659a27a4b1d24f000dd4067196de08425813a5082489a4450",
+        "repo_url": "https://github.com/sympy/sympy.git",
+        "secret_leak_detected": false,
+        "status": "pass",
+        "steps": 32,
+        "tests_passed": true,
+        "wall_time_seconds": 142.089
+      },
+      "run_id": "three-arm-sympy--sympy-13372-mcp-ppr",
+      "worker": {
+        "arm": "mcp_ppr",
+        "artifact_status": "pass",
+        "command_returncode": 0,
+        "failure_stage": null,
+        "finished_at": "2026-12-01T08:54:34.184596+00:00",
+        "instance_id": "sympy__sympy-13372",
+        "run_id": "three-arm-sympy--sympy-13372-mcp-ppr",
+        "sequence": 35,
+        "started_at": "2026-12-01T08:52:04.585779+00:00",
+        "status": "finished",
+        "tests_passed": true
+      }
+    },
+    {
+      "arm": "bash_only",
+      "category": "random",
+      "instance_id": "sympy__sympy-13798",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "bash_only",
+        "base_commit": "7121bdf1facdd90d05b6994b4c2e5b2865a4638a",
+        "baseline_normalization": {
+          "head": "7121bdf1facdd90d05b6994b4c2e5b2865a4638a",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sympy__sympy-13798@sha256:83f95af962c352e1b78e2e0f384e9f30df806de5777b606c973e992643e997f4",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "7a9becb679c4af3aad8c6a75593e109becd1e08274aefb7327d1f4284ba8b023",
+        "repo_url": "https://github.com/sympy/sympy.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 60,
+        "tests_passed": false,
+        "wall_time_seconds": 238.012
+      },
+      "run_id": "three-arm-sympy--sympy-13798-bash-only",
+      "worker": {
+        "arm": "bash_only",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:50:52.300359+00:00",
+        "instance_id": "sympy__sympy-13798",
+        "run_id": "three-arm-sympy--sympy-13798-bash-only",
+        "sequence": 30,
+        "started_at": "2026-12-01T08:46:43.369165+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "mcp_one_hop",
+      "category": "random",
+      "instance_id": "sympy__sympy-13798",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "one_hop",
+        "base_commit": "7121bdf1facdd90d05b6994b4c2e5b2865a4638a",
+        "baseline_normalization": {
+          "head": "7121bdf1facdd90d05b6994b4c2e5b2865a4638a",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": true,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 38,
+          "format_errors": 0,
+          "hit_files": [
+            "sympy/printing/latex.py"
+          ],
+          "hit_node_kinds": {
+            "method": 3
+          },
+          "patch_files": [
+            "sympy/printing/latex.py"
+          ],
+          "returned_files": [
+            "sympy/assumptions/handlers/ntheory.py",
+            "sympy/assumptions/handlers/order.py",
+            "sympy/assumptions/handlers/sets.py",
+            "sympy/physics/quantum/tests/test_printing.py",
+            "sympy/physics/vector/printing.py",
+            "sympy/polys/polyclasses.py",
+            "sympy/printing/latex.py",
+            "sympy/printing/printer.py"
+          ],
+          "returned_node_kinds": {
+            "function": 1,
+            "method": 19,
+            "test": 2
+          },
+          "test_context_returned": true,
+          "tool_calls": 2,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sympy__sympy-13798@sha256:83f95af962c352e1b78e2e0f384e9f30df806de5777b606c973e992643e997f4",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "9c29b6ef0d2273d23ca660fdead38caa712169858c2b07123c78deaf043c0ce5",
+        "repo_url": "https://github.com/sympy/sympy.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 54,
+        "tests_passed": false,
+        "wall_time_seconds": 198.367
+      },
+      "run_id": "three-arm-sympy--sympy-13798-mcp-one-hop",
+      "worker": {
+        "arm": "mcp_one_hop",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:15:35.591413+00:00",
+        "instance_id": "sympy__sympy-13798",
+        "run_id": "three-arm-sympy--sympy-13798-mcp-one-hop",
+        "sequence": 6,
+        "started_at": "2026-12-01T08:12:07.474140+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    },
+    {
+      "arm": "mcp_ppr",
+      "category": "random",
+      "instance_id": "sympy__sympy-13798",
+      "result": {
+        "agent_version": "2.4.6",
+        "arm": "ppr",
+        "base_commit": "7121bdf1facdd90d05b6994b4c2e5b2865a4638a",
+        "baseline_normalization": {
+          "head": "7121bdf1facdd90d05b6994b4c2e5b2865a4638a",
+          "pre_reset_diff_sha256": "",
+          "pre_reset_status": "",
+          "tracked_changes_reset": false
+        },
+        "failure_message": "verification test command failed with exit code 1",
+        "failure_stage": "verification",
+        "graph_attribution": {
+          "called_before_first_patch_write": true,
+          "context_hit": false,
+          "exception_context_returned": false,
+          "first_call_turn": 1,
+          "first_patch_write_turn": 16,
+          "format_errors": 0,
+          "hit_files": [],
+          "hit_node_kinds": {},
+          "patch_files": [
+            "sympy/printing/latex.py"
+          ],
+          "returned_files": [
+            "sympy/assumptions/handlers/sets.py",
+            "sympy/core/exprtools.py",
+            "sympy/polys/agca/modules.py",
+            "sympy/polys/rings.py",
+            "sympy/printing/printer.py"
+          ],
+          "returned_node_kinds": {
+            "function": 2,
+            "method": 22
+          },
+          "test_context_returned": false,
+          "tool_calls": 2,
+          "tool_errors": 0
+        },
+        "graph_transport": "mcp-stdio",
+        "image": "ghcr.io/epoch-research/swe-bench.eval.x86_64.sympy__sympy-13798@sha256:83f95af962c352e1b78e2e0f384e9f30df806de5777b606c973e992643e997f4",
+        "mcp_listed_tool_schema_sha256": "d8748562fbc51bd2a31d1b78f5a4bb7e9eaba5d816b64d4c64dd15eebc93e084",
+        "mcp_tool_schema_sha256": "398a8ac9b72ff45e00bb9945a573e535cce4ebfd859e02ea193fccb56e04db58",
+        "mcp_version": "2.3.0",
+        "model_id": "qwen3.7-flash-2026-07-15",
+        "patch_sha256": "1785113393fd6bf39edea6425315d4feadc2478ae947f5b338dc23d67c390ab8",
+        "repo_url": "https://github.com/sympy/sympy.git",
+        "secret_leak_detected": false,
+        "status": "fail",
+        "steps": 60,
+        "tests_passed": false,
+        "wall_time_seconds": 276.475
+      },
+      "run_id": "three-arm-sympy--sympy-13798-mcp-ppr",
+      "worker": {
+        "arm": "mcp_ppr",
+        "artifact_status": "fail",
+        "command_returncode": 1,
+        "failure_stage": "verification",
+        "finished_at": "2026-12-01T08:27:35.886939+00:00",
+        "instance_id": "sympy__sympy-13798",
+        "run_id": "three-arm-sympy--sympy-13798-mcp-ppr",
+        "sequence": 15,
+        "started_at": "2026-12-01T08:22:47.259645+00:00",
+        "status": "finished",
+        "tests_passed": false
+      }
+    }
+  ],
+  "runtime": {
+    "agent_version": "2.4.6",
+    "graph_transport": "mcp-stdio",
+    "mcp_version": "2.3.0",
+    "model_id": "qwen3.7-flash-2026-07-15",
+    "repetitions_per_task_arm": 1,
+    "workers": 3
+  },
+  "schema_version": 1,
+  "source": {
+    "git_head": "054a9202abfbad9027fdac50c9208d90f1d3266c",
+    "manifest_path": "examples/gate-b/three-arm-new12/manifest-three-arm.yaml",
+    "manifest_sha256": "592f468803410ec97e75684ff49dfd1ff1fbd0ceb8e51149cd68ea720d52d44a",
+    "repository": "https://github.com/kuangxiaoc/code-graph-pilot.git",
+    "selection_path": "examples/gate-b/three-arm-new12/selection.json",
+    "selection_seed": "20261201-new12-typed-v2",
+    "selection_sha256": "0c34c6f514e4f5183b1b82038b495a3b222ac0080bf18f419fcf51fce400d377",
+    "server_run_root": "/home/nianlong/code-graph-pilot-v1/runs/three-arm-new12-typed-v2-20261201",
+    "source_manifest_path": "examples/gate-b/three-arm-new12/source-three-arm.json",
+    "source_manifest_sha256": "56633abac618130f27be39665c73d9062a9835d7fb9aa92f417ab61b1b608a4f"
+  },
+  "status": {
+    "completed_runs": 36,
+    "incomplete_runs": 0,
+    "scheduled_runs": 36,
+    "state": "completed"
+  },
+  "task_categories": {
+    "astropy__astropy-13033": "exception",
+    "django__django-10554": "exception",
+    "django__django-15161": "random",
+    "matplotlib__matplotlib-23314": "random",
+    "pydata__xarray-7393": "random",
+    "pylint-dev__pylint-4661": "random",
+    "pytest-dev__pytest-7432": "random",
+    "scikit-learn__scikit-learn-13439": "random",
+    "scikit-learn__scikit-learn-14629": "exception",
+    "sphinx-doc__sphinx-8721": "random",
+    "sympy__sympy-13372": "exception",
+    "sympy__sympy-13798": "random"
+  },
+  "task_matrix": {
+    "astropy__astropy-13033": {
+      "arms": {
+        "bash_only": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-astropy--astropy-13033-bash-only",
+          "tests_passed": false
+        },
+        "mcp_one_hop": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-astropy--astropy-13033-mcp-one-hop",
+          "tests_passed": false
+        },
+        "mcp_ppr": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-astropy--astropy-13033-mcp-ppr",
+          "tests_passed": false
+        }
+      },
+      "category": "exception"
+    },
+    "django__django-10554": {
+      "arms": {
+        "bash_only": {
+          "completed": true,
+          "failure_stage": "patch",
+          "run_id": "three-arm-django--django-10554-bash-only",
+          "tests_passed": false
+        },
+        "mcp_one_hop": {
+          "completed": true,
+          "failure_stage": "patch",
+          "run_id": "three-arm-django--django-10554-mcp-one-hop",
+          "tests_passed": false
+        },
+        "mcp_ppr": {
+          "completed": true,
+          "failure_stage": "patch",
+          "run_id": "three-arm-django--django-10554-mcp-ppr",
+          "tests_passed": false
+        }
+      },
+      "category": "exception"
+    },
+    "django__django-15161": {
+      "arms": {
+        "bash_only": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-django--django-15161-bash-only",
+          "tests_passed": false
+        },
+        "mcp_one_hop": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-django--django-15161-mcp-one-hop",
+          "tests_passed": false
+        },
+        "mcp_ppr": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-django--django-15161-mcp-ppr",
+          "tests_passed": true
+        }
+      },
+      "category": "random"
+    },
+    "matplotlib__matplotlib-23314": {
+      "arms": {
+        "bash_only": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-matplotlib--matplotlib-23314-bash-only",
+          "tests_passed": true
+        },
+        "mcp_one_hop": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-matplotlib--matplotlib-23314-mcp-one-hop",
+          "tests_passed": true
+        },
+        "mcp_ppr": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-matplotlib--matplotlib-23314-mcp-ppr",
+          "tests_passed": true
+        }
+      },
+      "category": "random"
+    },
+    "pydata__xarray-7393": {
+      "arms": {
+        "bash_only": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-pydata--xarray-7393-bash-only",
+          "tests_passed": true
+        },
+        "mcp_one_hop": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-pydata--xarray-7393-mcp-one-hop",
+          "tests_passed": true
+        },
+        "mcp_ppr": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-pydata--xarray-7393-mcp-ppr",
+          "tests_passed": true
+        }
+      },
+      "category": "random"
+    },
+    "pylint-dev__pylint-4661": {
+      "arms": {
+        "bash_only": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-pylint-dev--pylint-4661-bash-only",
+          "tests_passed": false
+        },
+        "mcp_one_hop": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-pylint-dev--pylint-4661-mcp-one-hop",
+          "tests_passed": false
+        },
+        "mcp_ppr": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-pylint-dev--pylint-4661-mcp-ppr",
+          "tests_passed": false
+        }
+      },
+      "category": "random"
+    },
+    "pytest-dev__pytest-7432": {
+      "arms": {
+        "bash_only": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-pytest-dev--pytest-7432-bash-only",
+          "tests_passed": true
+        },
+        "mcp_one_hop": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-pytest-dev--pytest-7432-mcp-one-hop",
+          "tests_passed": true
+        },
+        "mcp_ppr": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-pytest-dev--pytest-7432-mcp-ppr",
+          "tests_passed": true
+        }
+      },
+      "category": "random"
+    },
+    "scikit-learn__scikit-learn-13439": {
+      "arms": {
+        "bash_only": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-scikit-learn--scikit-learn-13439-bash-only",
+          "tests_passed": true
+        },
+        "mcp_one_hop": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-scikit-learn--scikit-learn-13439-mcp-one-hop",
+          "tests_passed": true
+        },
+        "mcp_ppr": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-scikit-learn--scikit-learn-13439-mcp-ppr",
+          "tests_passed": true
+        }
+      },
+      "category": "random"
+    },
+    "scikit-learn__scikit-learn-14629": {
+      "arms": {
+        "bash_only": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-scikit-learn--scikit-learn-14629-bash-only",
+          "tests_passed": false
+        },
+        "mcp_one_hop": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-scikit-learn--scikit-learn-14629-mcp-one-hop",
+          "tests_passed": false
+        },
+        "mcp_ppr": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-scikit-learn--scikit-learn-14629-mcp-ppr",
+          "tests_passed": false
+        }
+      },
+      "category": "exception"
+    },
+    "sphinx-doc__sphinx-8721": {
+      "arms": {
+        "bash_only": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-sphinx-doc--sphinx-8721-bash-only",
+          "tests_passed": true
+        },
+        "mcp_one_hop": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-sphinx-doc--sphinx-8721-mcp-one-hop",
+          "tests_passed": true
+        },
+        "mcp_ppr": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-sphinx-doc--sphinx-8721-mcp-ppr",
+          "tests_passed": true
+        }
+      },
+      "category": "random"
+    },
+    "sympy__sympy-13372": {
+      "arms": {
+        "bash_only": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-sympy--sympy-13372-bash-only",
+          "tests_passed": true
+        },
+        "mcp_one_hop": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-sympy--sympy-13372-mcp-one-hop",
+          "tests_passed": true
+        },
+        "mcp_ppr": {
+          "completed": true,
+          "failure_stage": null,
+          "run_id": "three-arm-sympy--sympy-13372-mcp-ppr",
+          "tests_passed": true
+        }
+      },
+      "category": "exception"
+    },
+    "sympy__sympy-13798": {
+      "arms": {
+        "bash_only": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-sympy--sympy-13798-bash-only",
+          "tests_passed": false
+        },
+        "mcp_one_hop": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-sympy--sympy-13798-mcp-one-hop",
+          "tests_passed": false
+        },
+        "mcp_ppr": {
+          "completed": true,
+          "failure_stage": "verification",
+          "run_id": "three-arm-sympy--sympy-13798-mcp-ppr",
+          "tests_passed": false
+        }
+      },
+      "category": "random"
+    }
+  }
+}

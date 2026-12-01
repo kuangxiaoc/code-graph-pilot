@@ -1,0 +1,2095 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Code Graph Pilot · 项目总览与交接手册</title>
+  <style>
+    :root {
+      --bg: #f4f2ec;
+      --paper: #fffdf8;
+      --paper-strong: #ffffff;
+      --ink: #18211d;
+      --muted: #607069;
+      --line: #d7d7cd;
+      --line-strong: #b8beb6;
+      --accent: #176b5b;
+      --accent-soft: #e1f0eb;
+      --blue: #245f86;
+      --blue-soft: #e7f0f6;
+      --warn: #9a5a16;
+      --warn-soft: #f7ead8;
+      --danger: #8d3939;
+      --danger-soft: #f5e4e2;
+      --code: #17201d;
+      --code-ink: #e9f1ed;
+      --radius: 10px;
+      --shadow: 0 8px 24px rgba(25, 35, 30, 0.07);
+      --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: -80px;
+      z-index: 100;
+      padding: 10px 14px;
+      color: white;
+      background: var(--accent);
+      border-radius: 6px;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 22px;
+      border-bottom: 1px solid rgba(184, 190, 182, 0.75);
+      background: rgba(244, 242, 236, 0.94);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: white;
+      background: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .menu-button {
+      display: none;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    .shell {
+      width: min(1500px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 32px;
+      padding: 32px 24px 80px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+      max-height: calc(100vh - 112px);
+      overflow: auto;
+      padding-right: 8px;
+    }
+
+    .sidebar-label {
+      margin: 0 0 10px 12px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .toc {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .toc a {
+      position: relative;
+      display: block;
+      padding: 7px 10px 7px 15px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.35;
+      border-radius: 0 5px 5px 0;
+    }
+
+    .toc a::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: transparent;
+    }
+
+    .toc a:hover,
+    .toc a.active {
+      color: var(--ink);
+      background: rgba(255, 253, 248, 0.72);
+    }
+
+    .toc a.active::before {
+      background: var(--accent);
+    }
+
+    .toc-index {
+      display: inline-block;
+      width: 26px;
+      color: var(--line-strong);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .hero {
+      padding: 34px 38px 32px;
+      color: #f8fbf9;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.055), transparent 46%),
+        var(--code);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 18px;
+      color: #b8d4ca;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(32px, 5vw, 60px);
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+    }
+
+    .hero-lead {
+      max-width: 900px;
+      margin: 22px 0 0;
+      color: #cad8d2;
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.65;
+    }
+
+    .hero-rule {
+      width: 56px;
+      height: 3px;
+      margin-top: 28px;
+      background: #78bda8;
+    }
+
+    .hero-note {
+      margin-top: 20px;
+      color: #93aaa1;
+      font-size: 13px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .metric {
+      padding: 18px 18px 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 3px;
+      font-family: var(--mono);
+      font-size: clamp(25px, 3vw, 36px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section {
+      scroll-margin-top: 82px;
+      margin-top: 22px;
+      padding: 32px 36px 36px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .time {
+      color: var(--muted);
+      font-family: var(--sans);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    h3 {
+      margin: 28px 0 10px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    .lead {
+      max-width: 920px;
+      margin-bottom: 20px;
+      color: #405048;
+      font-size: 17px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .small {
+      font-size: 13px;
+    }
+
+    .grid-2,
+    .grid-3 {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .panel {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper-strong);
+    }
+
+    .panel h3,
+    .panel h4 {
+      margin-top: 0;
+    }
+
+    .panel.accent {
+      border-color: #a8cbbf;
+      background: var(--accent-soft);
+    }
+
+    .panel.blue {
+      border-color: #b8cbd8;
+      background: var(--blue-soft);
+    }
+
+    .panel.warn {
+      border-color: #dfc39f;
+      background: var(--warn-soft);
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 12px 0;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status.ok {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .status.info {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .status.pending {
+      color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .status.no {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 0 14px;
+    }
+
+    .flow-node {
+      min-width: 132px;
+      flex: 1 0 132px;
+      padding: 13px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--paper-strong);
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .flow-node strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 13px;
+    }
+
+    .flow-node small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .flow-node.hot {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .flow-arrow {
+      flex: 0 0 22px;
+      display: grid;
+      place-items: center;
+      color: var(--line-strong);
+      font-family: var(--mono);
+      font-size: 18px;
+    }
+
+    .timeline {
+      position: relative;
+      margin: 22px 0 0 8px;
+      padding-left: 30px;
+      border-left: 2px solid var(--line-strong);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 26px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -37px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border: 3px solid var(--paper);
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .timeline-item time {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .timeline-item h3 {
+      margin: 4px 0 4px;
+    }
+
+    .timeline-item p {
+      margin: 4px 0;
+      color: #45544d;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      background: var(--paper-strong);
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: #39473f;
+      background: #efeee8;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td.num,
+    th.num {
+      text-align: right;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+
+    code {
+      padding: 0.12em 0.35em;
+      color: #183c32;
+      background: #ecefe9;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.92em;
+    }
+
+    pre {
+      position: relative;
+      margin: 12px 0;
+      padding: 17px 48px 17px 17px;
+      overflow: auto;
+      color: var(--code-ink);
+      background: var(--code);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    pre code {
+      padding: 0;
+      color: inherit;
+      background: transparent;
+      font-size: inherit;
+      white-space: pre;
+    }
+
+    .copy {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      padding: 4px 8px;
+      color: #cbd8d2;
+      background: #27332e;
+      border: 1px solid #43534b;
+      border-radius: 5px;
+      font-family: var(--sans);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .copy:hover,
+    .copy:focus-visible {
+      color: white;
+      border-color: #789287;
+      outline: none;
+    }
+
+    .formula {
+      margin: 16px 0;
+      padding: 20px;
+      color: #e9f4ef;
+      background: #202d28;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: clamp(15px, 2vw, 20px);
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .kv {
+      display: grid;
+      grid-template-columns: minmax(120px, 180px) 1fr;
+      gap: 0 14px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    .kv dt {
+      padding: 7px 0;
+      color: var(--muted);
+      font-weight: 650;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kv dd {
+      margin: 0;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .step {
+      counter-increment: step;
+      position: relative;
+      padding: 18px 18px 18px 58px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper-strong);
+    }
+
+    .step::before {
+      content: counter(step);
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--accent);
+      border-radius: 50%;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .step h3 {
+      margin: 0 0 5px;
+    }
+
+    .callout {
+      margin: 18px 0;
+      padding: 15px 17px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 7px 7px 0;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .result-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .result-card {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #faf9f4;
+    }
+
+    .result-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .result-card .score {
+      font-family: var(--mono);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+    }
+
+    .result-card.highlight {
+      border-color: #87b9a9;
+      background: var(--accent-soft);
+    }
+
+    .progress {
+      height: 8px;
+      margin-top: 10px;
+      overflow: hidden;
+      background: #e4e4dc;
+      border-radius: 999px;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: inherit;
+    }
+
+    details {
+      margin: 10px 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper-strong);
+    }
+
+    summary {
+      padding: 14px 16px;
+      cursor: pointer;
+      font-weight: 750;
+    }
+
+    summary:hover {
+      color: var(--accent);
+    }
+
+    details > div {
+      padding: 0 16px 16px;
+      color: #405048;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 27px;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .checklist li.pending::before {
+      content: "→";
+      color: var(--warn);
+    }
+
+    .footer {
+      margin-top: 22px;
+      padding: 28px 8px 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .mono {
+      font-family: var(--mono);
+    }
+
+    @media (max-width: 1050px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 22px;
+      }
+
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 59px 0 auto 0;
+        z-index: 25;
+        max-height: calc(100vh - 59px);
+        padding: 14px 20px 20px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line-strong);
+      }
+
+      .sidebar.open {
+        display: block;
+      }
+
+      .menu-button {
+        display: inline-block;
+      }
+
+      .topbar-meta .hide-mobile {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        padding-inline: 14px;
+      }
+
+      .brand-subtitle {
+        display: none;
+      }
+
+      .shell {
+        padding: 18px 12px 54px;
+      }
+
+      .hero,
+      section {
+        padding: 23px 18px;
+      }
+
+      .metric-grid,
+      .grid-2,
+      .grid-3,
+      .result-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .table-wrap {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+
+      .flow-arrow {
+        height: 20px;
+        transform: rotate(90deg);
+      }
+
+      .flow-node {
+        min-width: 0;
+      }
+
+      .kv {
+        grid-template-columns: 1fr;
+      }
+
+      .kv dt {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .kv dd {
+        padding-top: 2px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .topbar {
+        gap: 8px;
+      }
+
+      .topbar-meta .status {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      :root {
+        --bg: white;
+        --paper: white;
+        --shadow: none;
+      }
+
+      body {
+        background: white;
+      }
+
+      .topbar,
+      .sidebar,
+      .copy,
+      .menu-button {
+        display: none !important;
+      }
+
+      .shell {
+        display: block;
+        width: 100%;
+        padding: 0;
+      }
+
+      .hero,
+      section {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+
+      section {
+        margin-top: 12px;
+      }
+
+      a {
+        color: inherit;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">CGP</span>
+      <span>Code Graph Pilot</span>
+      <span class="brand-subtitle muted">/ 项目总览</span>
+    </div>
+    <div class="topbar-meta">
+      <span class="hide-mobile">更新：2026-12-01</span>
+      <span class="status ok">36 / 36 runs</span>
+      <button class="menu-button" id="menu-button" type="button"
+        aria-controls="sidebar" aria-expanded="false">目录</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="页内目录">
+      <p class="sidebar-label">完整项目阅读路径</p>
+      <nav>
+        <ol class="toc">
+          <li><a href="#overview"><span class="toc-index">00</span>一页结论</a></li>
+          <li><a href="#evolution"><span class="toc-index">01</span>项目演进</a></li>
+          <li><a href="#architecture"><span class="toc-index">02</span>系统架构</a></li>
+          <li><a href="#graph"><span class="toc-index">03</span>AST 异构图</a></li>
+          <li><a href="#retrieval"><span class="toc-index">04</span>Seed 与检索</a></li>
+          <li><a href="#mcp"><span class="toc-index">05</span>MCP 与边界</a></li>
+          <li><a href="#harness"><span class="toc-index">06</span>Agent 与验证</a></li>
+          <li><a href="#experiment"><span class="toc-index">07</span>三臂实验</a></li>
+          <li><a href="#results"><span class="toc-index">08</span>36-run 结果</a></li>
+          <li><a href="#interpretation"><span class="toc-index">09</span>如何解释</a></li>
+          <li><a href="#demo"><span class="toc-index">10</span>完整演示</a></li>
+          <li><a href="#reproduce"><span class="toc-index">11</span>复现入口</a></li>
+          <li><a href="#limits"><span class="toc-index">12</span>边界与后续</a></li>
+          <li><a href="#stop"><span class="toc-index">13</span>停止线</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main">
+      <div class="hero">
+        <div class="eyebrow">
+          <span>MCP × PPR × Coding Agent</span>
+          <span>·</span>
+          <span>Project handoff</span>
+        </div>
+        <h1>为一个真实 Coding Agent<br>提供可审计的代码图上下文</h1>
+        <p class="hero-lead">
+          从固定 Git commit 构建 Python AST 异构图，把 issue、traceback、测试和异常
+          转成 seed，通过 one-hop 或 Personalized PageRank 检索代码上下文，再以
+          MCP stdio 工具交给 mini-SWE-agent。最终 patch 在全新容器中独立验证。
+        </p>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <p class="hero-note">
+          阅读口径：工程可用性已经验证；PPR 的稳定效果仍未被证明。
+        </p>
+      </div>
+
+      <div class="metric-grid" aria-label="关键数字">
+        <div class="metric">
+          <strong>36</strong>
+          <span>真实 Agent run，全部完成</span>
+        </div>
+        <div class="metric">
+          <strong>24 / 24</strong>
+          <span>图臂实际调用 MCP 工具</span>
+        </div>
+        <div class="metric">
+          <strong>48</strong>
+          <span>图工具调用，0 工具错误</span>
+        </div>
+        <div class="metric">
+          <strong>1</strong>
+          <span>三臂间唯一不同结果</span>
+        </div>
+      </div>
+
+      <section id="overview">
+        <div class="section-kicker">
+          <span>00 / Executive summary</span>
+          <span class="time">约 1 分钟</span>
+        </div>
+        <h2>一页结论</h2>
+        <p class="lead">
+          项目主链已经闭合：能建图、能检索、能通过 MCP 被 Agent 调用、能生成 patch、
+          能在全新容器中验证，也能把 36 个 run 的全部结果和失败保留在统一结果集。
+        </p>
+        <p class="small">
+          完整证据：
+          <a href="../knowledge/three-arm-new12-results.md">结果报告</a>
+          ·
+          <a href="../../benchmarks/results/three_arm_new12_typed_v2_20261201.json">机器可读 JSON</a>
+          ·
+          <a href="../knowledge/interview-guide.md">面试问答</a>
+        </p>
+
+        <div class="grid-3">
+          <article class="panel accent">
+            <h3>已经验证</h3>
+            <div class="status-row">
+              <span class="status ok">AST 图</span>
+              <span class="status ok">MCP stdio</span>
+              <span class="status ok">独立验证</span>
+            </div>
+            <p class="small">
+              MCP schema 一致，mini-SWE-agent 真实调用图工具；现有图臂调用均带
+              `transport=mcp-stdio`，无 Secret 泄漏。
+            </p>
+          </article>
+          <article class="panel blue">
+            <h3>初步信号</h3>
+            <div class="status-row">
+              <span class="status info">PPR 7 / 12</span>
+              <span class="status info">基线 6 / 12</span>
+            </div>
+            <p class="small">
+              PPR 比 bash-only 和 one-hop 多通过一个任务，但每臂只有一次，且唯一
+              差异任务没有命中最终 patch 文件。
+            </p>
+          </article>
+          <article class="panel warn">
+            <h3>仍未证明</h3>
+            <div class="status-row">
+              <span class="status pending">PPR 总体优越</span>
+              <span class="status pending">外部 Agent</span>
+            </div>
+            <p class="small">
+              当前没有无预筛大样本、重复运行、BM25/LSP 基线，也没有第三方 Agent
+              实际接入证据。
+            </p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <strong>一句话面试表述</strong>
+          “我完成了 MCP PPR 图检索系统的工程闭环，并用 12 个新任务做了三臂真实
+          Agent 试用；结果支持系统可用性和工具采用，不支持 PPR 稳定优于基线。”
+        </div>
+      </section>
+
+      <section id="evolution">
+        <div class="section-kicker">
+          <span>01 / Project narrative</span>
+          <span class="time">约 1 分钟</span>
+        </div>
+        <h2>项目如何演进到现在</h2>
+        <p class="lead">
+          主线经历了“历史 CKG 原型 → 受控 Agent 实验 → MCP 可复用服务”的两次收束。
+          每次收束都在减少无法归因的实验变量。
+        </p>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <time>归档基线</time>
+            <h3>Python-only Code Knowledge Graph 原型</h3>
+            <p>
+              已有 AST、Neo4j/Cypher、离线 fixture、轨迹指标和 LangGraph 消费原型。
+              它证明图查询概念可行，但不是完整 Coding Agent。
+            </p>
+          </article>
+          <article class="timeline-item">
+            <time>ADR 0006</time>
+            <h3>固定模型、任务、权限与预算</h3>
+            <p>
+              采用 mini-SWE-agent 和 SWE-bench 兼容验证，把研究问题拆成 H1
+              “检索方法”与 H2 “系统工具增量”。Gate A 先证明单任务闭环。
+            </p>
+          </article>
+          <article class="timeline-item">
+            <time>Gate B</time>
+            <h3>建立三臂和统一预算</h3>
+            <p>
+              `bash_only`、`one_hop`、`ppr` 共享任务、模型、提示、步数和验证；
+              one-hop 与 PPR 共享工具 schema、图快照和输出预算。
+            </p>
+          </article>
+          <article class="timeline-item">
+            <time>ADR 0008</time>
+            <h3>从自研网关收束到 MCP stdio</h3>
+            <p>
+              图工具由宿主机独立 server 提供，Agent 使用真实 MCP client。
+              初始化、`tools/list` 和 schema 不一致会使 run 失败，不能静默回退。
+            </p>
+          </article>
+          <article class="timeline-item">
+            <time>2026-12-01</time>
+            <h3>12 任务、三臂、36-run 工程实验</h3>
+            <p>
+              新任务包含 8 个 random 和 4 个 exception；三臂各一次。全部结果完成，
+              图工具 24/24 被采用，PPR 为 7/12，两个基线为 6/12。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <div class="section-kicker">
+          <span>02 / System architecture</span>
+          <span class="time">约 2 分钟</span>
+        </div>
+        <h2>端到端系统架构</h2>
+
+        <div class="flow" aria-label="端到端流程图">
+          <div class="flow-node"><strong>固定 Git checkout</strong><small>repo + commit + clean tree</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>AST 图快照</strong><small>节点、边、文件 hash</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node hot"><strong>MCP server</strong><small>codegraph_context</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>Coding Agent</strong><small>bash + graph tool</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>Patch</strong><small>agent output</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>Fresh verifier</strong><small>apply + official tests</small></div>
+        </div>
+
+        <h3>代码路由</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>模块</th>
+                <th>职责</th>
+                <th>关键边界</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>graph_index.py</code></td>
+                <td>遍历 Python 文件、AST 解析、构建确定性的图快照和残差列表。</td>
+                <td>只解析，不 import 或执行目标仓库代码。</td>
+              </tr>
+              <tr>
+                <td><code>retrieval.py</code></td>
+                <td>抽取 issue 证据、形成 seed、one-hop、文件聚合和源码渲染。</td>
+                <td>`no_seed` 显式返回，不静默 fallback。</td>
+              </tr>
+              <tr>
+                <td><code>ppr.py</code></td>
+                <td>固定参数和边权上的 Personalized PageRank。</td>
+                <td>确定性排序：score 降序，uid 升序。</td>
+              </tr>
+              <tr>
+                <td><code>graph_gateway.py</code></td>
+                <td>把工具请求路由到快照检索并返回统一 envelope。</td>
+                <td>校验 query、source hash、路径与预算。</td>
+              </tr>
+              <tr>
+                <td><code>mcp_server.py</code></td>
+                <td>通过 stdio 发布唯一工具 `codegraph_context`。</td>
+                <td>方法和 manifest 固定，模型不能切换。</td>
+              </tr>
+              <tr>
+                <td><code>mcp_client.py</code></td>
+                <td>启动 MCP server、initialize、`tools/list`、schema 校验和调用。</td>
+                <td>失败不退回进程内网关。</td>
+              </tr>
+              <tr>
+                <td><code>agent.py</code></td>
+                <td>路由 `bash` 与图工具 action，记录轨迹。</td>
+                <td>图 observation 与 bash observation 分离。</td>
+              </tr>
+              <tr>
+                <td><code>runner.py</code></td>
+                <td>创建 Agent/验证容器、收集 patch、资源与安全记录。</td>
+                <td>最终 patch 必须交给独立验证容器。</td>
+              </tr>
+              <tr>
+                <td><code>swebench_verify.py</code></td>
+                <td>应用 patch 和 test patch，运行冻结测试命令。</td>
+                <td>Agent 自报测试不替代独立结果。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="graph">
+        <div class="section-kicker">
+          <span>03 / Graph model</span>
+          <span class="time">约 2 分钟</span>
+        </div>
+        <h2>AST 异构图：把代码关系变成检索路径</h2>
+        <p class="lead">
+          图不是为了“可视化代码”，而是让查询可以从一个可信 seed 沿调用、继承、
+          测试和异常关系扩展，同时保持快照可重建、可审计。
+        </p>
+
+        <div class="grid-2">
+          <article class="panel">
+            <h3>节点类型</h3>
+            <dl class="kv">
+              <dt><code>module</code></dt><dd>Python 模块与文件边界。</dd>
+              <dt><code>class</code></dt><dd>普通类定义。</dd>
+              <dt><code>function</code></dt><dd>模块级函数。</dd>
+              <dt><code>method</code></dt><dd>类作用域内的方法。</dd>
+              <dt><code>test</code></dt><dd>测试文件中的 `test_*`。</dd>
+              <dt><code>exception</code></dt><dd>本地异常类或外部命名异常。</dd>
+              <dt><code>external</code></dt><dd>无法映射到仓库源码的外部符号。</dd>
+            </dl>
+          </article>
+          <article class="panel">
+            <h3>边类型</h3>
+            <dl class="kv">
+              <dt><code>CALLS</code></dt><dd>函数或方法调用。</dd>
+              <dt><code>TESTS</code></dt><dd>测试对被测行为的关联。</dd>
+              <dt><code>RAISES</code></dt><dd>函数显式抛出的异常。</dd>
+              <dt><code>HANDLES</code></dt><dd>异常捕获与处理路径。</dd>
+              <dt><code>INHERITS</code></dt><dd>类继承。</dd>
+              <dt><code>IMPORTS</code></dt><dd>模块依赖。</dd>
+              <dt><code>BELONGS_TO</code></dt><dd>方法属于某个类。</dd>
+              <dt><code>DEFINED_IN</code></dt><dd>符号定义于模块。</dd>
+            </dl>
+          </article>
+        </div>
+
+        <div class="callout">
+          <strong>为什么不直接 import 仓库</strong>
+          目标仓库代码和 issue 都不可信。只做 AST 解析可以避免执行恶意 import、
+          初始化副作用和未固定依赖；语法错误文件进入 residual 列表，不能静默消失。
+        </div>
+
+        <h3>快照契约</h3>
+        <ul class="checklist">
+          <li>绑定 `repo_url`、40 位 `base_commit` 和每个源码文件的 SHA-256。</li>
+          <li>相同输入重复构建必须产生相同 canonical hash。</li>
+          <li>源码在查询时发生漂移，返回 `source_drift`，不读取不可信内容。</li>
+          <li>检索只允许 manifest 绑定的源码根目录和相对 Python 路径。</li>
+        </ul>
+      </section>
+
+      <section id="retrieval">
+        <div class="section-kicker">
+          <span>04 / Retrieval pipeline</span>
+          <span class="time">约 3 分钟</span>
+        </div>
+        <h2>从 issue 到可交给模型的源码上下文</h2>
+
+        <div class="flow" aria-label="检索流程图">
+          <div class="flow-node"><strong>Query</strong><small>issue / traceback / behavior</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>Mentions</strong><small>符号、文件、行号、测试、异常</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node hot"><strong>Seed</strong><small>多源相对分数或 no_seed</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>Rank</strong><small>one-hop / PPR</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>Aggregate</strong><small>span 去重 + 文件轮转</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>Render</strong><small>lines + bytes + tokens</small></div>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel">
+            <h3>Seed 来源</h3>
+            <ul class="checklist">
+              <li>反引号代码、snake_case、CamelCase、点分名称。</li>
+              <li>完整文件路径与 traceback 文件行号。</li>
+              <li>`path.py::test_name` 和异常类型。</li>
+              <li>snapshot span 内的词面证据，使用前校验文件 hash。</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>`no_seed` 的含义</h3>
+            <p>
+              查询没有可信节点时，系统返回空节点列表。它表示 PPR 无法可靠启动，
+              不是 MCP 故障。项目明确禁止无阈值 fallback，避免把无关检索或隐式
+              BM25 结果误算为 PPR 收益。
+            </p>
+          </article>
+        </div>
+
+        <h3>one-hop 与 PPR</h3>
+        <div class="grid-2">
+          <div class="panel">
+            <h4>one-hop</h4>
+            <p>
+              从 seed 沿图边双向扩展一跳；seed 优先，按 `score desc, uid asc`
+              确定性排序。它是传播范围最小的图基线。
+            </p>
+          </div>
+          <div class="panel">
+            <h4>PPR</h4>
+            <p>
+              从 seed 形成的 personalization 分布出发，进行带重启的随机游走。
+              每次以 `1-alpha` 回到 seed，以 `alpha` 沿边继续传播。
+            </p>
+          </div>
+        </div>
+        <div class="formula" aria-label="PPR 公式">
+          r = α · P<sup>T</sup> · r + (1 − α) · p
+        </div>
+        <div class="grid-3">
+          <div class="panel"><strong>α = 0.85</strong><p class="small">Continue probability</p></div>
+          <div class="panel"><strong>max_iter = 100</strong><p class="small">Fixed work budget</p></div>
+          <div class="panel"><strong>tol = 1e-8</strong><p class="small">Deterministic stopping</p></div>
+        </div>
+
+        <h3>固定输出预算</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>限制</th>
+                <th class="num">默认值</th>
+                <th>作用</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>`max_nodes`</td><td class="num">12</td><td>文件聚合后的最大代码块数。</td></tr>
+              <tr><td>`max_lines`</td><td class="num">240</td><td>限制渲染源码总行数。</td></tr>
+              <tr><td>`max_bytes`</td><td class="num">24,000</td><td>限制 MCP observation 的 UTF-8 字节。</td></tr>
+              <tr><td>query bytes</td><td class="num">16,000</td><td>限制单次查询长度。</td></tr>
+              <tr><td>graph call budget</td><td class="num">64</td><td>限制单 run 图调用总次数。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="mcp">
+        <div class="section-kicker">
+          <span>05 / MCP boundary</span>
+          <span class="time">约 2 分钟</span>
+        </div>
+        <h2>MCP stdio：把检索系统变成可复用工具</h2>
+
+        <div class="grid-2">
+          <article class="panel accent">
+            <h3>模型可见契约</h3>
+            <pre><button class="copy" type="button" data-copy-target="tool-json">复制</button><code id="tool-json">{
+  "name": "codegraph_context",
+  "arguments": {
+    "query": "string"
+  }
+}</code></pre>
+            <p class="small">
+              方法、snapshot、源码根目录、commit 和预算都由 manifest 固定。
+            </p>
+          </article>
+          <article class="panel blue">
+            <h3>已验证的传输</h3>
+            <div class="status-row">
+              <span class="status ok">mcp-stdio</span>
+              <span class="status ok">mcp 2.3.0</span>
+              <span class="status ok">schema hash</span>
+            </div>
+            <p class="small">
+              项目内 MCP client、initialize、`tools/list`、共享 schema 和
+              mini-SWE-agent 真实调用已验证。第三方 Agent 的实际接入尚未验证。
+            </p>
+          </article>
+        </div>
+
+        <h3>生命周期</h3>
+        <div class="flow" aria-label="MCP 生命周期">
+          <div class="flow-node"><strong>spawn</strong><small>每 run 独立 server</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>initialize</strong><small>握手与能力协商</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>tools/list</strong><small>只允许一个工具</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node hot"><strong>tools/call</strong><small>固定 query schema</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>shutdown</strong><small>失败即 run 失败</small></div>
+        </div>
+
+        <h3>信任边界</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>组件</th>
+                <th>运行位置</th>
+                <th>允许接触</th>
+                <th>明确禁止</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Agent / bash / tests</td>
+                <td>一次性 Docker</td>
+                <td>固定 commit 代码副本、白名单 observation</td>
+                <td>网络、模型 key、宿主 `.env`、SSH key、Docker socket</td>
+              </tr>
+              <tr>
+                <td>MCP server</td>
+                <td>宿主机</td>
+                <td>只读 snapshot 与绑定源码</td>
+                <td>把图路径和凭据暴露给 Agent</td>
+              </tr>
+              <tr>
+                <td>模型代理</td>
+                <td>宿主机</td>
+                <td>模型 API key、受控请求</td>
+                <td>把 key 传入任务容器</td>
+              </tr>
+              <tr>
+                <td>验证容器</td>
+                <td>全新一次性 Docker</td>
+                <td>base commit、patch、test patch</td>
+                <td>复用 Agent 容器的不可信状态</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="harness">
+        <div class="section-kicker">
+          <span>06 / Harness and verification</span>
+          <span class="time">约 2 分钟</span>
+        </div>
+        <h2>mini-SWE-agent + SWE-bench + 独立验证</h2>
+
+        <div class="flow" aria-label="Agent 与验证流程">
+          <div class="flow-node"><strong>Issue</strong><small>固定任务文本与 hash</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>Agent container</strong><small>network none</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>bash + graph</strong><small>allowlisted tools</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>final patch</strong><small>hash + size</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><strong>fresh verifier</strong><small>base commit</small></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node hot"><strong>official tests</strong><small>PASS / FAIL</small></div>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel">
+            <h3>为什么复用 mini-SWE-agent</h3>
+            <p>
+              通用循环、bash action 和 patch 流程已经成熟。项目把精力集中在图工具、
+              MCP 生命周期、控制面、轨迹和验证，而不是重写 Agent 框架。
+            </p>
+          </article>
+          <article class="panel">
+            <h3>为什么不能相信 Agent 自测</h3>
+            <p>
+              Agent 可能修改测试、错误解释输出或留下不可复现状态。最终 patch
+              必须进入全新验证容器，应用官方 test patch 后执行冻结测试命令。
+            </p>
+          </article>
+        </div>
+
+        <h3>每次 run 的固定输入与证据</h3>
+        <div class="grid-3">
+          <div class="panel">
+            <h4>输入</h4>
+            <p class="small">
+              task id、repo、base commit、镜像 digest、模型快照、prompt hash、
+              manifest、工具 schema、图 snapshot hash、步数与资源预算。
+            </p>
+          </div>
+          <div class="panel">
+            <h4>Agent 轨迹</h4>
+            <p class="small">
+              bash 与图调用参数 hash、返回文件/节点类型、首调用轮次、首次 patch
+              轮次、工具错误、步数、token、wall time。
+            </p>
+          </div>
+          <div class="panel">
+            <h4>独立结果</h4>
+            <p class="small">
+              patch、patch hash、apply 状态、test patch apply 状态、测试命令、
+              返回码、输出和安全审计。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="experiment">
+        <div class="section-kicker">
+          <span>07 / Experiment protocol</span>
+          <span class="time">约 1 分钟</span>
+        </div>
+        <h2>三臂定义与公平性</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>臂</th>
+                <th>模型可见工具</th>
+                <th>内部方法</th>
+                <th>回答的问题</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>bash_only</code></td>
+                <td>`bash`</td>
+                <td>无图工具</td>
+                <td>没有图工具时的系统基线。</td>
+              </tr>
+              <tr>
+                <td><code>mcp_one_hop</code></td>
+                <td>`bash + codegraph_context`</td>
+                <td>one-hop</td>
+                <td>同一工具槽位、不同传播方法。</td>
+              </tr>
+              <tr>
+                <td><code>mcp_ppr</code></td>
+                <td>`bash + codegraph_context`</td>
+                <td>PPR</td>
+                <td>PPR 传播方法及 PPR 工具可用性。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-3">
+          <article class="panel">
+            <h3>8 个 random</h3>
+            <p class="small">
+              排除旧任务后按固定 seed 和 SHA-256 排序选择，每个仓库至多一个；
+              限制在存在冻结 SWE-bench test-command 契约的任务。
+            </p>
+          </article>
+          <article class="panel">
+            <h3>4 个 exception</h3>
+            <p class="small">
+              issue 含 traceback 或异常语义，gold patch 增加 `raise` / `except`
+              路径，用来检查 typed exception 链路。
+            </p>
+          </article>
+          <article class="panel">
+            <h3>每臂每任务 1 次</h3>
+            <p class="small">
+              总数为 12 × 3 = 36。本轮用于工程验证和描述性观察，不用于估计
+              模型方差或统计显著性。
+            </p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <strong>公平性边界</strong>
+          one-hop 与 PPR 使用相同工具名、description、参数 schema、图、seed、
+          预算、renderer 和验证契约。差异只来自 manifest 固定的内部传播方法。
+        </div>
+      </section>
+
+      <section id="results">
+        <div class="section-kicker">
+          <span>08 / Results</span>
+          <span class="time">约 2 分钟</span>
+        </div>
+        <h2>12 个新任务、36 个真实 Agent run</h2>
+
+        <div class="result-strip">
+          <article class="result-card">
+            <h3>bash_only</h3>
+            <div class="score">6 / 12</div>
+            <p class="small">50.0% · 5 验证失败 + 1 空 patch</p>
+            <div class="progress" aria-label="bash_only 通过率 50%"><span style="width:50%"></span></div>
+          </article>
+          <article class="result-card">
+            <h3>mcp_one_hop</h3>
+            <div class="score">6 / 12</div>
+            <p class="small">50.0% · 5 验证失败 + 1 空 patch</p>
+            <div class="progress" aria-label="mcp_one_hop 通过率 50%"><span style="width:50%"></span></div>
+          </article>
+          <article class="result-card highlight">
+            <h3>mcp_ppr</h3>
+            <div class="score">7 / 12</div>
+            <p class="small">58.3% · 4 验证失败 + 1 空 patch</p>
+            <div class="progress" aria-label="mcp_ppr 通过率 58.3%"><span style="width:58.3%"></span></div>
+          </article>
+        </div>
+
+        <h3>任务级矩阵</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>任务</th>
+                <th>类型</th>
+                <th>bash</th>
+                <th>one-hop</th>
+                <th>PPR</th>
+                <th>观察</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>astropy__astropy-13033</code></td><td>exception</td><td>FAIL</td><td>FAIL</td><td>FAIL</td><td>一致</td></tr>
+              <tr><td><code>django__django-10554</code></td><td>exception</td><td>FAIL</td><td>FAIL</td><td>FAIL</td><td>三臂空 patch</td></tr>
+              <tr><td><code>django__django-15161</code></td><td>random</td><td>FAIL</td><td>FAIL</td><td><strong>PASS</strong></td><td><strong>唯一差异</strong></td></tr>
+              <tr><td><code>matplotlib__matplotlib-23314</code></td><td>random</td><td>PASS</td><td>PASS</td><td>PASS</td><td>一致</td></tr>
+              <tr><td><code>pydata__xarray-7393</code></td><td>random</td><td>PASS</td><td>PASS</td><td>PASS</td><td>一致</td></tr>
+              <tr><td><code>pylint-dev__pylint-4661</code></td><td>random</td><td>FAIL</td><td>FAIL</td><td>FAIL</td><td>一致</td></tr>
+              <tr><td><code>pytest-dev__pytest-7432</code></td><td>random</td><td>PASS</td><td>PASS</td><td>PASS</td><td>一致</td></tr>
+              <tr><td><code>scikit-learn__scikit-learn-13439</code></td><td>random</td><td>PASS</td><td>PASS</td><td>PASS</td><td>一致</td></tr>
+              <tr><td><code>scikit-learn__scikit-learn-14629</code></td><td>exception</td><td>FAIL</td><td>FAIL</td><td>FAIL</td><td>一致</td></tr>
+              <tr><td><code>sphinx-doc__sphinx-8721</code></td><td>random</td><td>PASS</td><td>PASS</td><td>PASS</td><td>一致</td></tr>
+              <tr><td><code>sympy__sympy-13372</code></td><td>exception</td><td>PASS</td><td>PASS</td><td>PASS</td><td>一致</td></tr>
+              <tr><td><code>sympy__sympy-13798</code></td><td>random</td><td>FAIL</td><td>FAIL</td><td>FAIL</td><td>一致</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel">
+            <h3>按任务类型</h3>
+            <dl class="kv">
+              <dt>8 random</dt><dd>bash 5/8 · one-hop 5/8 · PPR 6/8</dd>
+              <dt>4 exception</dt><dd>三臂均为 1/4</dd>
+            </dl>
+          </article>
+          <article class="panel">
+            <h3>失败结构</h3>
+            <dl class="kv">
+              <dt>验证失败</dt><dd>14</dd>
+              <dt>空 patch</dt><dd>3</dd>
+              <dt>工具 / 格式错误</dt><dd>0</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section id="interpretation">
+        <div class="section-kicker">
+          <span>09 / Interpretation</span>
+          <span class="time">约 2 分钟</span>
+        </div>
+        <h2>工具采用与结果解释</h2>
+
+        <div class="grid-3">
+          <article class="panel accent">
+            <h3>采用</h3>
+            <div class="score">24 / 24</div>
+            <p class="small">两个图臂的每个 run 都实际调用了 `codegraph_context`。</p>
+          </article>
+          <article class="panel">
+            <h3>调用</h3>
+            <div class="score">48</div>
+            <p class="small">one-hop 27 次，PPR 21 次；0 工具错误，0 格式错误。</p>
+          </article>
+          <article class="panel">
+            <h3>时序</h3>
+            <div class="score">18 / 18</div>
+            <p class="small">可判定样本均在首次 patch 写入前调用；其余 6 个无 patch 写轮次。</p>
+          </article>
+        </div>
+
+        <h3>上下文命中</h3>
+        <p class="small">
+          本页的 `context_hit` 指：工具返回文件与最终 patch 文件存在交集。它只证明返回
+          文件落入了最终修改范围，不证明 Agent 实际阅读、理解或采用了该上下文。
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>臂</th>
+                <th class="num">context_hit</th>
+                <th class="num">返回测试上下文</th>
+                <th class="num">返回异常上下文</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>mcp_one_hop</td><td class="num">8 / 12</td><td class="num">9</td><td class="num">1</td></tr>
+              <tr><td>mcp_ppr</td><td class="num">5 / 12</td><td class="num">5</td><td class="num">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <strong>唯一差异不能归因给 PPR 命中</strong>
+          `django__django-15161` 的 PPR run 通过，但 `context_hit=false`；返回文件不
+          包含最终修改的 `django/db/models/expressions.py`。两臂同时返回了测试上下文。
+          当前没有轨迹证据证明 Agent 是因为哪条图上下文而完成修改。
+        </div>
+
+        <h3>可以说什么，不能说什么</h3>
+        <div class="grid-2">
+          <article class="panel accent">
+            <h3>可以</h3>
+            <ul class="checklist">
+              <li>MCP 接入、schema、调用和工具采用链路可工作。</li>
+              <li>36 个固定 run 均完成并保留结果。</li>
+              <li>PPR 在本批 12 任务上通过 7 次，两个基线各 6 次。</li>
+              <li>这是值得针对差异任务继续验证的初步信号。</li>
+            </ul>
+          </article>
+          <article class="panel warn">
+            <h3>不可以</h3>
+            <ul class="checklist pending">
+              <li class="pending">PPR 稳定优于 bash、one-hop、BM25 或 LSP。</li>
+              <li class="pending">PPR 对异常任务有普遍收益。</li>
+              <li class="pending">结果可外推到 SWE-bench Verified 总体。</li>
+              <li class="pending">第三方 Coding Agent 已完成实际接入。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="demo">
+        <div class="section-kicker">
+          <span>10 / Ten-minute demo</span>
+          <span class="time">约 3 分钟</span>
+        </div>
+        <h2>`prepare-mcp` → `validate-mcp` → 真实 Agent 图调用</h2>
+        <p class="lead">
+          下面演示当前已经验证的项目内链路。`prepare-mcp` 和 `validate-mcp` 可在本地
+          直接重放；真实调用证据来自 mini-SWE-agent run，不需要第三方客户端。
+        </p>
+
+        <div class="steps">
+          <article class="step">
+            <h3>三步快速预检</h3>
+            <p>
+              生成临时小仓库、PPR 图快照、MCP service 与 client 配置，然后完成
+              initialize、`tools/list` 和 schema 校验。
+            </p>
+            <pre><button class="copy" type="button" data-copy-target="demo-short">复制</button><code id="demo-short">./scripts/mcp_demo.sh --keep</code></pre>
+            <p class="small">成功输出必须包含：</p>
+            <pre><code>status: validated-mcp
+transport: mcp-stdio
+mcp_version: 2.3.0
+MCP_DEMO_OK</code></pre>
+          </article>
+
+          <article class="step">
+            <h3>为真实仓库生成 MCP service</h3>
+            <p>
+              目标 checkout 必须是干净 Git 工作树，且 HEAD 与传入的 40 位 commit
+              一致。输出目录不能位于源码目录内部。
+            </p>
+            <pre><button class="copy" type="button" data-copy-target="prepare">复制</button><code id="prepare">uv run --frozen codegraph-agent prepare-mcp \
+  --repo-root /absolute/path/to/clean-checkout \
+  --repo-url https://github.com/example/project.git \
+  --commit &lt;40-character-commit&gt; \
+  --method ppr \
+  --output-dir /absolute/path/to/codegraph-service</code></pre>
+            <p class="small">
+              生成 `snapshot.json`、`service.yaml`、`mcp-config.json` 和
+              `prepare-result.json`，全部绑定 repo、commit 与 hash。
+            </p>
+          </article>
+
+          <article class="step">
+            <h3>校验 MCP 契约</h3>
+            <pre><button class="copy" type="button" data-copy-target="validate">复制</button><code id="validate">uv run --frozen codegraph-agent validate-mcp \
+  --manifest /absolute/path/to/codegraph-service/service.yaml</code></pre>
+            <p>
+              校验结果同时给出 model contract 与 `tools/list` 的 schema hash、
+              snapshot hash、transport 和 MCP 版本。
+            </p>
+          </article>
+
+          <article class="step">
+            <h3>真实 Agent 图调用证据</h3>
+            <p>
+              mini-SWE-agent 在任务循环中看到 `codegraph_context(query)`；模型选择调用后，
+              run 记录工具参数 hash、返回文件、节点类型、调用轮次和 patch 时序。
+            </p>
+            <pre><button class="copy" type="button" data-copy-target="call">复制</button><code id="call">{
+  "tool": "codegraph_context",
+  "query": "Which function validates a display name?"
+}</code></pre>
+            <p class="small">
+              当前 24 个图臂都产生了这样的真实调用。调用返回统一 JSON envelope，
+              并在轨迹中标注 `transport=mcp-stdio` 与 schema hash。
+            </p>
+          </article>
+        </div>
+
+        <div class="callout warn">
+          <strong>第三方 Agent 是后续可选项</strong>
+          仓内已有可交给支持 stdio MCP 客户端使用的 `mcp-config.json` 模板，但当前
+          尚未用 Codex 或 Claude Code 完成实际接入。面试中不要把配置模板表述成已部署。
+        </div>
+      </section>
+
+      <section id="reproduce">
+        <div class="section-kicker">
+          <span>11 / Reproduction</span>
+          <span class="time">约 1 分钟</span>
+        </div>
+        <h2>复现入口</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>目标</th>
+                <th>入口</th>
+                <th>预期证据</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>本地轻量自检</td>
+                <td><code>./scripts/bootstrap.sh</code></td>
+                <td>现有测试 + `MCP_DEMO_OK`</td>
+              </tr>
+              <tr>
+                <td>MCP 最小演示</td>
+                <td><code>./scripts/mcp_demo.sh --keep</code></td>
+                <td>service、client config、validation JSON</td>
+              </tr>
+              <tr>
+                <td>为任意仓库构建服务</td>
+                <td><code>codegraph-agent prepare-mcp</code></td>
+                <td>snapshot + service + mcp config + prepare result</td>
+              </tr>
+              <tr>
+                <td>协议检查</td>
+                <td><code>codegraph-agent validate-mcp</code></td>
+                <td>`validated-mcp` + schema / snapshot hash</td>
+              </tr>
+              <tr>
+                <td>固定检索消融</td>
+                <td><code>python -m benchmarks.real_offline_ablation</code></td>
+                <td>11-query / 22-run 机器报告</td>
+              </tr>
+              <tr>
+                <td>三臂真实 Agent</td>
+                <td><code>python -m benchmarks.run_three_arm_trial</code></td>
+                <td>逐 run result、trace、verification</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>结果记录应包含</h3>
+        <div class="grid-2">
+          <article class="panel">
+            <h4>机器证据</h4>
+            <ul class="checklist">
+              <li>36 个 run 的 arm、task、PASS/FAIL。</li>
+              <li>失败阶段、失败消息、patch hash。</li>
+              <li>图调用、错误、context hit、node kinds。</li>
+              <li>manifest、snapshot、prompt 和 schema hash。</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h4>解释证据</h4>
+            <ul class="checklist">
+              <li>工程结论与效果结论分开。</li>
+              <li>保留有利、持平和不利结果。</li>
+              <li>说明任务选择、重复次数和样本边界。</li>
+              <li>说明未做方向和下一步。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="limits">
+        <div class="section-kicker">
+          <span>12 / Limits and next</span>
+          <span class="time">约 1 分钟</span>
+        </div>
+        <h2>已知问题与未做方向</h2>
+
+        <div class="grid-2">
+          <article class="panel warn">
+            <h3>当前限制</h3>
+            <ul class="checklist pending">
+              <li class="pending">离线集合有 gold-file 预筛偏差。</li>
+              <li class="pending">没有 BM25、`rg`、LSP 对照。</li>
+              <li class="pending">seed 主要是词法与结构匹配，未做语义实体链接。</li>
+              <li class="pending">PPR 命中 patch 文件的次数低于 one-hop。</li>
+              <li class="pending">4 个 exception 任务没有拉开差异。</li>
+              <li class="pending">每臂一次，无法估计模型方差。</li>
+              <li class="pending">第三方 Agent 实际接入未验证。</li>
+              <li class="pending">无增量索引和长期运行 checkpoint。</li>
+            </ul>
+          </article>
+          <article class="panel accent">
+            <h3>下一研究切片</h3>
+            <ul class="checklist">
+              <li>未预筛任务上的 seed coverage、歧义 seed 与 `no_seed`。</li>
+              <li>BM25 / LSP / one-hop / PPR 的文件级公平比较。</li>
+              <li>返回内容 → 后续 bash → patch 的轨迹级使用证据。</li>
+              <li>只对差异任务和 exception 子集做少量重复。</li>
+              <li>诊断后再决定函数摘要、语义 seed 与增量图是否值得做。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout">
+          <strong>当前最重要的判断</strong>
+          下一步价值最高的不是增加更多节点、换模型或重跑大矩阵，而是证明返回的图上下文
+          是否被 Agent 理解和使用，以及在未预筛集合上是否比简单检索更好。
+        </div>
+      </section>
+
+      <section id="stop">
+        <div class="section-kicker">
+          <span>13 / Delivery stop line</span>
+          <span class="time">最终边界</span>
+        </div>
+        <h2>停止继续投入的条件</h2>
+        <p class="lead">
+          达到以下三项就结束本阶段工程投入，把时间转向简历、项目链接和面试。
+        </p>
+
+        <div class="grid-3">
+          <article class="panel accent">
+            <h3>1. Repo 链接</h3>
+            <p>
+              <a href="https://github.com/kuangxiaoc/code-graph-pilot">GitHub 仓库</a>
+              包含代码、结果文档、机器数据、复现命令和证据边界。
+            </p>
+          </article>
+          <article class="panel accent">
+            <h3>2. 一页结果表</h3>
+            <p>三臂数字、唯一差异、工具采用、失败分类和不可宣称结论清楚。</p>
+          </article>
+          <article class="panel accent">
+            <h3>3. 可运行演示</h3>
+            <p>`prepare-mcp`、`validate-mcp` 和 mini-SWE-agent 图调用都有入口与证据。</p>
+          </article>
+        </div>
+
+        <div class="callout danger">
+          <strong>停止线之后</strong>
+          后续新增功能、更多 Agent 批次或模型对比必须由明确研究问题或面试反馈触发。
+          没有新问题时不继续投入。
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Code Graph Pilot · Standalone project handbook ·
+          <span class="mono">2026-12-01</span>
+        </p>
+        <p>工程可用性已验证；PPR 稳定效果尚未证明。</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const menuButton = document.getElementById("menu-button");
+      const sidebar = document.getElementById("sidebar");
+
+      menuButton?.addEventListener("click", () => {
+        const open = sidebar.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(open));
+      });
+
+      document.querySelectorAll(".toc a").forEach((link) => {
+        link.addEventListener("click", () => {
+          sidebar.classList.remove("open");
+          menuButton?.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.querySelectorAll(".copy").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const target = document.getElementById(button.dataset.copyTarget);
+          if (!target) return;
+          const text = target.innerText;
+          try {
+            await navigator.clipboard.writeText(text);
+            const previous = button.textContent;
+            button.textContent = "已复制";
+            window.setTimeout(() => {
+              button.textContent = previous;
+            }, 1200);
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(target);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "请按 ⌘C";
+          }
+        });
+      });
+
+      const links = [...document.querySelectorAll(".toc a")];
+      const sections = links
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((entry) => entry.isIntersecting)
+              .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+            if (!visible.length) return;
+            links.forEach((link) => link.classList.remove("active"));
+            const active = links.find(
+              (link) => link.getAttribute("href") === `#${visible[0].target.id}`
+            );
+            active?.classList.add("active");
+          },
+          { rootMargin: "-15% 0px -70% 0px", threshold: [0, 0.2, 0.5] }
+        );
+        sections.forEach((section) => observer.observe(section));
+      }
+    })();
+  </script>
+</body>
+</html>

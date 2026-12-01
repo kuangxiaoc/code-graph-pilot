@@ -1,5 +1,8 @@
 # Code Graph Pilot
 
+项目仓库：
+[`github.com/kuangxiaoc/code-graph-pilot`](https://github.com/kuangxiaoc/code-graph-pilot)。
+
 本项目已从 Python-only Code Knowledge Graph 原型转入受控 Coding Agent 阶段。
 
 新会话继续工作前先读 [`HANDOFF.md`](HANDOFF.md)，其中记录了当前真实进度、失败实验
@@ -22,6 +25,8 @@
 - 首个 Gate A 切片已固定为 SWE-bench Verified 的 `psf__requests-5414`，
   最终验收清单和证据见
   [`examples/gate-a/psf__requests-5414/README.md`](examples/gate-a/psf__requests-5414/README.md)。
+- 十分钟项目总览：[`docs/demo/index.html`](docs/demo/index.html)。
+- 面试问答：[`docs/knowledge/interview-guide.md`](docs/knowledge/interview-guide.md)。
 
 ## 当前实验状态
 
@@ -71,6 +76,16 @@ manifest commit；使用官方 gold patch 和 test patch 的 fresh-container smo
 `1 passed`。运行器现已记录镜像归一化摘要，并为未进入验证阶段的 run 写入结构化
 `verification.status=not_run`。
 
+2026-12-01 又在 12 个新任务上完成一次冻结的三臂工程验证：
+8 个 random 任务加 4 个 exception 任务，每任务 `bash_only`、`mcp_one_hop`、
+`mcp_ppr` 各运行一次，共 36/36 个 run 完成。三臂通过数分别为 6/12、6/12 和
+7/12；12 个任务中 11 个三臂结果相同，唯一差异是
+`django__django-15161` 只有 `mcp_ppr` 通过。两个图臂的 24 个 run 全部实际调用
+MCP 图工具，共 48 次调用，工具错误和格式错误均为 0。该结果支持 MCP 集成和
+可观测链路已经可用，不支持稳定的 PPR 效果声明。完整矩阵、失败分类、工具采用和
+解释边界见
+[`three-arm-new12-results.md`](docs/knowledge/three-arm-new12-results.md)。
+
 2026-11-30 曾尝试把真实 Agent 试用扩展到 23 个任务、3 个实验臂、共 69 个 run。
 由于 WSL/Docker 生命周期反复中断，该扩展在形成 40 个结果后暂停，剩余 29 个没有
 形成可验证结果。该批次不能构成完整的 69-run 矩阵，也不用于三臂效果比较。终止原因
@@ -102,9 +117,14 @@ ${EDITOR:-vi} .env
 ./scripts/bootstrap.sh --server --prepare-experiment --pull-images
 ```
 
-`bootstrap.sh` 不会自动启动长批次实验。当前三臂扩展仍处于暂停状态。
+`bootstrap.sh` 不会自动启动长批次实验。2026-12-01 的 36-run 三臂工程验证已经
+完成；后续是否增加 Agent 批次由新的证据缺口和停止线单独决定。
 
 ## 通过 MCP 接入外部 Coding Agent
+
+仓库已验证独立 MCP server、`prepare-mcp`、`validate-mcp` 和自研 Mini-SWE
+client 的实际调用。本轮没有使用 Codex、Claude Code 或其他第三方 Agent 完成接入
+smoke，因此不把第三方兼容性写成已验证结论。
 
 外部 Coding Agent 不需要图数据库或模型 API key。准备机器必须具备 Git、Python
 3.12 和本项目环境，并持有目标仓库一个干净、已提交的 checkout。

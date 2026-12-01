@@ -1,16 +1,15 @@
 # Code Graph Pilot 交接
 
-最后更新：2026-11-30
+最后更新：2026-12-01
 
 这份文件用于把当前工作交给新的 Codex/Coding Agent 会话。新会话应先以本文件、
 `AGENTS.md`、`CONSTRAINTS.md` 和 Git 工作树为准，再读取其他设计文档。
 
 ## 一句话状态
 
-MCP PPR 系统的接入链路、离线检索和少量真实 Agent 试用已经完成；更大规模的三臂
-真实 Agent 实验因 WSL/Docker 生命周期不稳定而暂停。当前应把 MCP PPR v1 收束成
-可安装、可预检、可演示的工程交付，不应继续重试 69-run 矩阵，也不能宣称 PPR
-优于 bash 或 one-hop。
+MCP PPR 系统的接入链路、离线检索和真实 Agent 试用已经完成；2026-12-01 的
+12 任务三臂实验 36/36 收口。当前应把结果、总览演示和面试材料固化为求职交付，
+不应继续增加 benchmark 批次，也不能宣称 PPR 稳定优于 bash 或 one-hop。
 
 ## 新会话阅读顺序
 
@@ -23,8 +22,11 @@ MCP PPR 系统的接入链路、离线检索和少量真实 Agent 试用已经�
 7. `docs/decisions/0007-graph-context-tool-boundary.md`：工具边界。
 8. `docs/decisions/0008-mcp-graph-context-transport.md`：MCP 传输决策。
 9. `docs/knowledge/mcp-ppr-v1.md`：MCP 与离线检索的交付证据。
-10. `docs/knowledge/task16-agent-trial-results.md`：16-run 真实 Agent 试用。
-11. `docs/knowledge/three-arm-attempt-2026-11-30.md`：69-run 扩展终止记录。
+10. `docs/knowledge/three-arm-new12-results.md`：最新 36-run 三臂结果。
+11. `docs/knowledge/task16-agent-trial-results.md`：16-run 真实 Agent 试用。
+12. `docs/knowledge/three-arm-attempt-2026-11-30.md`：69-run 扩展终止记录。
+13. `docs/demo/index.html`：完整项目总览、架构、结果和复现演示。
+14. `docs/knowledge/interview-guide.md`：面试口径、证据边界和问答。
 
 `tasks/plan.md` 有较长的历史任务和早期假设。不要把其中过时的 108-run 或“继续扩大
 三臂实验”内容自动视为当前指令；文末 `Immediate Next Action` 已替换为当前顺序。
@@ -35,13 +37,12 @@ MCP PPR 系统的接入链路、离线检索和少量真实 Agent 试用已经�
 
 ```text
 先读取本仓库的 HANDOFF.md、AGENTS.md、CONSTRAINTS.md 和当前 git status。
-当前只执行 HANDOFF.md 中的 M1：收束 MCP PPR v1 的安装、prepare-mcp、
-validate-mcp、演示步骤和结果边界。
+当前只完成 HANDOFF.md 的停止线交付：36-run 结果、总览演示 HTML 和面试问答。
 
-不要继续 69-run、三臂扩展或任何真实 Agent 长批次；不要读取或输出 .env；
+不要继续 69-run、三臂扩展或任何 SWE-bench 模型长批次；不要读取或输出 .env；
 不要回滚当前未提交文档；不要主动新增测试、配置或自动化脚本。
 
-先给出基于现有文件和命令的简短执行清单，然后开始 M1。每一步都要有可检查产物，
+先给出基于现有文件和命令的简短执行清单，然后开始收尾。每一步都要有可检查产物，
 不要重新讨论整个项目历史。
 ```
 
@@ -65,12 +66,27 @@ validate-mcp、演示步骤和结果边界。
 | --- | --- | --- | --- |
 | Gate A Coding Agent 最小闭环 | 完成 | 固定任务生成 patch，fresh container 独立验证 `7 passed` | Agent、patch 和验证闭环可运行 |
 | `one_hop` / `ppr` 离线检索 | 完成 | 6 条 issue + 5 条真实 trace query，共 11-query / 22-run | 固定集合上的内部回归结果 |
-| MCP stdio 接入 | 完成 | `prepare-mcp`、`validate-mcp`、实际 `codegraph_context` 调用 | 外部 Agent 可通过 MCP 接入 |
+| MCP stdio 协议与自研 client | 完成 | `prepare-mcp`、`validate-mcp`、实际 `codegraph_context` 调用 | MCP 协议链路可用；第三方 Agent 本轮未验证 |
 | 12-run MCP 试用 | 完成 | `bash_only` 与 `mcp_ppr` 各 6 个固定 run | MCP 链路可用，效果不确定 |
 | 16-run 真实 Agent 试用 | 完成 | `bash_only` / `mcp_ppr` 各 8 个固定任务 | 系统可用，PPR 未显示稳定优势 |
+| 36-run 三臂工程验证 | 完成 | 12 个新任务 × 3 arms × 1 run | 三臂协议和图工具归因可用，效果仍是描述性 |
 | 23 任务三臂扩展 | 暂停 | 约 40 个结果，29 个未形成可验证结果 | 只能作为工程执行记录 |
 
 ### 已有关键结果
+
+2026-12-01 的 36-run 三臂实验中：
+
+- `bash_only`：6/12；
+- `mcp_one_hop`：6/12；
+- `mcp_ppr`：7/12；
+- 12 个任务中 6 个三臂全通过、5 个三臂全失败、1 个出现差异；
+- 唯一差异是 `django__django-15161` 仅 `mcp_ppr` 通过；
+- 两个图臂的 24 个 run 全部调用图工具，共 48 次，工具和格式错误均为 0；
+- 未检出 Secret 泄漏。
+
+该结果支持 MCP 工具采用和归因链路可用。唯一差异 run 的 `context_hit=false`，
+因此不能把通过归因给 PPR 命中正确文件。完整矩阵和边界见
+`docs/knowledge/three-arm-new12-results.md`。
 
 Task 16 的 16-run 试用中：
 
@@ -122,7 +138,8 @@ WSL 再次返回 `HCS_E_CONNECTION_TIMEOUT`。因此：
 
 - 分支：`main`
 - HEAD：以交付后的 `git rev-parse HEAD` 为准；不要在文档里依赖静态提交号。
-- 交付提交：包含 MCP PPR v1、三臂终止记录、轻量 bootstrap 和服务器命令卡。
+- 交付提交：包含 typed graph、36-run 三臂实验、MCP PPR v1、轻量 bootstrap 和
+  服务器命令卡。
 - 本地 Python：`.venv/bin/python`，版本 `3.12.15`
 - 运行时：`mini-SWE-agent==2.4.6`
 - MCP：`mcp==2.3.0`
@@ -156,6 +173,10 @@ HANDOFF.md
 SERVER_START.md
 docs/RUNBOOK.md
 docs/knowledge/three-arm-attempt-2026-11-30.md
+docs/knowledge/three-arm-new12-results.md
+docs/knowledge/interview-guide.md
+docs/demo/index.html
+benchmarks/results/three_arm_new12_typed_v2_20261201.json
 scripts/
 uv.lock
 tasks/plan.md
@@ -242,34 +263,23 @@ codegraph_context(query: string)
 
 这些目录只读查看。除非用户以后明确批准，不要恢复执行。
 
-## 下一会话的唯一工作起点
+## 当前停止线
 
-下一阶段先做 **MCP PPR v1 交付收束**，不要启动 Agent 长批次。
+后续只收尾以下交付，不再启动 SWE-bench 模型批次：
 
-里程碑 M1：把现有系统整理成别人可以独立运行和理解的展示版本。
+1. 一个可发送的 Git 仓库链接；
+2. 一页结果表和完整机器可读结果；
+3. 一个十分钟的项目总览 HTML，包含 `prepare-mcp`、`validate-mcp` 和真实图工具
+   调用演示；
+4. 面试问答覆盖为什么用 PPR、如何保证公平性、失败模式、效果边界和下一步。
 
-验收条件：
+这些产物齐备后停止继续扩展项目，开始投递。后续出现面试反馈时再决定是否增加研究
+切片，不因“样本还可以更多”继续消耗时间。
 
-1. 文档给出安装、`prepare-mcp`、`validate-mcp` 和 MCP client 配置的完整路径；
-2. 使用 `examples/mcp-service/README.md` 的小仓库示例完成一次预检；
-3. 成功输出必须包含 `status: validated-mcp`、`transport: mcp-stdio`、
-   `mcp_version: 2.3.0` 和工具 schema hash；
-4. 提供一个十分钟演示脚本或演示步骤；
-5. 结果页同时列出 16-run、离线消融、局部 69-run 的允许结论与限制；
-6. 明确写出当前瓶颈是 seed / graph coverage，而非 MCP 传输；
-7. 不新增不必要的框架、抽象或测试体系。
+第三方 Coding Agent 接入（Codex 或 Claude Code）本轮明确取消，未验证，不作为
+交付门或已实现能力对外陈述。
 
-建议直接读取：
-
-- `examples/mcp-service/README.md`
-- `docs/knowledge/mcp-ppr-v1.md`
-- `docs/knowledge/task16-agent-trial-results.md`
-- `src/codegraph_agent/cli.py`
-- `src/codegraph_agent/mcp_service.py`
-
-M1 完成后才开始选择下一研究切片。
-
-## M1 之后的研究顺序
+## 停止线之后的研究顺序
 
 优先做短链路 H1：
 
@@ -294,5 +304,5 @@ H2 端到端 Agent 实验后置。恢复条件：
    checkout；
 2. 交接记录、运行命令和当前改动提交到 Git，并合并到 `main`；
 3. 服务器按 `SERVER_START.md` 从 clone 开始准备；
-4. M1 不恢复 69-run，端到端扩展只在一个稳定 Linux runner 准备好后重新评估；
+4. 停止线交付不恢复 69-run，端到端扩展只在一个稳定 Linux runner 准备好后重新评估；
 5. Neo4j 不重新成为 Gate B 依赖。
