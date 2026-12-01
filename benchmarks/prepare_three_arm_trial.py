@@ -29,6 +29,9 @@ DEFAULT_DATASET = Path("/private/tmp/swe-bench-verified.csv")
 DEFAULT_SOURCE_MANIFEST = (
     ROOT / "examples" / "gate-b" / "pilot" / "source-task16.json"
 )
+CURRENT_SOURCE_MANIFEST = (
+    ROOT / "examples" / "gate-b" / "three-arm" / "source-three-arm.json"
+)
 DEFAULT_OUTPUT = ROOT / "examples" / "gate-b" / "three-arm"
 SELECTION_SEED = "20261130-three-arm-v1"
 QUOTAS = {
@@ -162,8 +165,8 @@ def _git_revision() -> str:
     return completed.stdout.strip()
 
 
-def _rank(instance_id: str) -> str:
-    return _sha(f"{SELECTION_SEED}:{instance_id}")
+def _rank(instance_id: str, seed: str = SELECTION_SEED) -> str:
+    return _sha(f"{seed}:{instance_id}")
 
 
 def _load_rows(path: Path) -> list[dict[str, str]]:
@@ -198,6 +201,59 @@ def select_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     if len(selected) != 24:
         raise ValueError("selection must contain 24 tasks")
     return sorted(selected, key=lambda row: _rank(row["instance_id"]))
+
+
+def _select_frozen_rows(
+    rows: list[dict[str, str]],
+    selection_file: Path,
+) -> tuple[list[dict[str, str]], dict[str, Any]]:
+    selection_file = selection_file.resolve()
+    selection = json.loads(selection_file.read_text(encoding="utf-8"))
+    if selection.get("schema_version") != 1:
+        raise ValueError("selection file schema_version must be 1")
+    entries = selection.get("tasks")
+    if not isinstance(entries, list) or not entries:
+        raise ValueError("selection file must contain a non-empty task list")
+    by_id = {row["instance_id"]: row for row in rows}
+    excluded = {
+        *(task["instance_id"] for task in json.loads(
+            DEFAULT_SOURCE_MANIFEST.read_text(encoding="utf-8")
+        )["tasks"]),
+        *(task["instance_id"] for task in json.loads(
+            CURRENT_SOURCE_MANIFEST.read_text(encoding="utf-8")
+        )["tasks"]),
+        "psf__requests-5414",
+    }
+    selected = []
+    ids = set()
+    category_by_id = {}
+    for entry in entries:
+        instance_id = entry.get("instance_id")
+        category = entry.get("category")
+        if not isinstance(instance_id, str) or not isinstance(category, str):
+            raise ValueError("selection task entries require strings")
+        if instance_id in ids:
+            raise ValueError(f"duplicate selected task: {instance_id}")
+        if instance_id in excluded:
+            raise ValueError(f"selected task was already used: {instance_id}")
+        if instance_id not in by_id:
+            raise ValueError(f"selected task is absent from dataset: {instance_id}")
+        ids.add(instance_id)
+        category_by_id[instance_id] = category
+        selected.append(by_id[instance_id])
+    categories: dict[str, int] = {}
+    for category in category_by_id.values():
+        categories[category] = categories.get(category, 0) + 1
+    metadata = {
+        "file": selection_file.relative_to(ROOT).as_posix(),
+        "sha256": _file_sha(selection_file),
+        "seed": selection["selection_seed"],
+        "purpose": selection["purpose"],
+        "method": selection["selection_method"],
+        "categories": dict(sorted(categories.items())),
+        "category_by_id": category_by_id,
+    }
+    return selected, metadata
 
 
 def _query(row: dict[str, str]) -> str:
@@ -498,6 +554,7 @@ def prepare(
     output: Path,
     source_root: Path,
     archive_root: Path,
+    selection_file: Path | None = None,
 ) -> dict[str, Any]:
     output = output.resolve()
     source_root = source_root.resolve()
@@ -513,10 +570,21 @@ def prepare(
     if dirty:
         raise ValueError("runtime worktree must be clean before freezing")
 
-    rows = select_rows(_load_rows(dataset))
+    dataset_rows = _load_rows(dataset)
+    if selection_file is None:
+        rows = select_rows(dataset_rows)
+        selection_seed = SELECTION_SEED
+        selection_metadata = None
+    else:
+        selection_file = selection_file.resolve()
+        rows, selection_metadata = _select_frozen_rows(
+            dataset_rows,
+            selection_file,
+        )
+        selection_seed = selection_metadata["seed"]
     image_map = json.loads(image_map_path.read_text(encoding="utf-8"))
     if set(image_map) != {row["instance_id"] for row in rows}:
-        raise ValueError("image map must match the selected 24 tasks")
+        raise ValueError("image map must match the selected tasks")
 
     output.mkdir(parents=True, exist_ok=True)
     task_records = []
@@ -635,6 +703,11 @@ def prepare(
                 },
                 "gold_files": gold_files,
                 "protected_paths": protected_paths,
+                "selection_category": (
+                    selection_metadata["category_by_id"][row["instance_id"]]
+                    if selection_metadata is not None
+                    else "default"
+                ),
                 "preflight_current_seed": _preflight(
                     snapshot,
                     source,
@@ -648,15 +721,8 @@ def prepare(
             }
         )
 
-    source_manifest = {
-        "schema_version": 1,
-        "dataset": {
-            "official": "princeton-nlp/SWE-bench_Verified",
-            "mirror": "harrywang/swe-bench-verified",
-            "mirror_version": 1,
-            "csv_sha256": _file_sha(dataset),
-        },
-        "selection": {
+    if selection_metadata is None:
+        selection_record = {
             "seed": SELECTION_SEED,
             "rule": (
                 "Exclude Task 16 and Gate A. Within every repository, rank "
@@ -666,7 +732,26 @@ def prepare(
             ),
             "quotas": QUOTAS,
             "selection_script_sha256": _file_sha(Path(__file__)),
+        }
+    else:
+        selection_record = {
+            "seed": selection_seed,
+            "purpose": selection_metadata["purpose"],
+            "method": selection_metadata["method"],
+            "categories": selection_metadata["categories"],
+            "selection_file": selection_metadata["file"],
+            "selection_file_sha256": selection_metadata["sha256"],
+            "selection_script_sha256": _file_sha(Path(__file__)),
+        }
+    source_manifest = {
+        "schema_version": 1,
+        "dataset": {
+            "official": "princeton-nlp/SWE-bench_Verified",
+            "mirror": "harrywang/swe-bench-verified",
+            "mirror_version": 1,
+            "csv_sha256": _file_sha(dataset),
         },
+        "selection": selection_record,
         "tasks": task_records,
     }
     source_path = output / "source-three-arm.json"
@@ -691,18 +776,23 @@ def prepare(
             )
     run_rows.sort(
         key=lambda row: _sha(
-            f"{SELECTION_SEED}:run-order:{row['instance_id']}:{row['arm']}"
+            f"{selection_seed}:run-order:{row['instance_id']}:{row['arm']}"
         )
     )
     for sequence, row in enumerate(run_rows, 1):
         row["sequence"] = sequence
 
+    purpose = (
+        selection_metadata["purpose"]
+        if selection_metadata is not None
+        else "Engineering validation of bash_only, mcp_one_hop, and mcp_ppr."
+    )
     protocol = {
         "schema_version": 1,
         "status": "frozen_pre_model",
         "runtime_revision": runtime_revision,
-        "purpose": "Engineering validation of bash_only, mcp_one_hop, and mcp_ppr.",
-        "selection_seed": SELECTION_SEED,
+        "purpose": purpose,
+        "selection_seed": selection_seed,
         "source_manifest": source_path.relative_to(ROOT).as_posix(),
         "source_manifest_sha256": _file_sha(source_path),
         "repetitions": 1,
@@ -721,9 +811,9 @@ def prepare(
             "pids_limit": 512,
         },
         "budget": {
-            "tasks": 24,
-            "runs": 72,
-            "total_configured_cap_usd": 72.0,
+            "tasks": len(task_records),
+            "runs": len(run_rows),
+            "total_configured_cap_usd": float(len(run_rows)),
         },
         "verification_contract": (
             "Run the frozen FAIL_TO_PASS list first and, only if it passes, "
@@ -765,6 +855,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
     parser.add_argument("--image-map", type=Path)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--selection-file", type=Path)
     parser.add_argument(
         "--source-root",
         type=Path,
@@ -793,6 +884,7 @@ def main() -> int:
         output=args.output,
         source_root=args.source_root,
         archive_root=args.archive_root,
+        selection_file=args.selection_file,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0

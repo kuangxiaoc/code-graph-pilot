@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "selection_seed": "20261201-new12-typed-v2",
+  "purpose": "New-task engineering trial for typed graph retrieval in mini-SWE-agent.",
+  "selection_method": "Exclude Gate A, Task 16, psf__requests-1766, and all 23 tasks in the current three-arm batch. Restrict random candidates to the frozen SWE-bench test-command contract. Rank by sha256(seed:instance_id), select one random task per repository, then add four tasks whose issue reports a traceback or exception and whose gold patch adds raise or except handling.",
+  "tasks": [
+    {
+      "instance_id": "sympy__sympy-13798",
+      "category": "random"
+    },
+    {
+      "instance_id": "pylint-dev__pylint-4661",
+      "category": "random"
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-13439",
+      "category": "random"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8721",
+      "category": "random"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-23314",
+      "category": "random"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "category": "random"
+    },
+    {
+      "instance_id": "django__django-15161",
+      "category": "random"
+    },
+    {
+      "instance_id": "pydata__xarray-7393",
+      "category": "random"
+    },
+    {
+      "instance_id": "astropy__astropy-13033",
+      "category": "exception"
+    },
+    {
+      "instance_id": "sympy__sympy-13372",
+      "category": "exception"
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-14629",
+      "category": "exception"
+    },
+    {
+      "instance_id": "django__django-10554",
+      "category": "exception"
+    }
+  ]
+}
