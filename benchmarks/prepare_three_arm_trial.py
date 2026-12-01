@@ -382,20 +382,26 @@ def _fetch_source(
     if not archive.is_file():
         partial = archive.with_name(archive.name + ".part")
         url = (
-            f"https://github.com/{row['repo']}/archive/"
-            f"{row['base_commit']}.tar.gz"
+            f"https://codeload.github.com/{row['repo']}/tar.gz/"
+            f"{row['base_commit']}"
         )
         downloaded = subprocess.run(
             [
                 "curl",
                 "--fail",
                 "--location",
+                "--http1.1",
                 "--retry",
                 "3",
+                "--retry-all-errors",
                 "--connect-timeout",
+                "15",
+                "--speed-limit",
+                "1",
+                "--speed-time",
                 "30",
                 "--max-time",
-                "600",
+                "300",
                 "--output",
                 str(partial),
                 url,
