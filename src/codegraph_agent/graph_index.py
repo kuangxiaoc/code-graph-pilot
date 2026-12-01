@@ -9,8 +9,18 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Literal
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 _GIT_SHA = re.compile(r"^[0-9a-f]{40}$")
+_EXCEPTION_SUFFIXES = ("Error", "Exception", "Warning")
+_BUILTIN_EXCEPTIONS = {
+    "BaseExceptionGroup",
+    "ExceptionGroup",
+    "GeneratorExit",
+    "KeyboardInterrupt",
+    "StopAsyncIteration",
+    "StopIteration",
+    "SystemExit",
+}
 _IGNORED_DIRS = {
     ".git",
     ".hg",
@@ -34,7 +44,15 @@ class GraphSnapshotError(ValueError):
 @dataclass(frozen=True)
 class GraphNode:
     uid: str
-    kind: Literal["module", "class", "function", "method", "external"]
+    kind: Literal[
+        "module",
+        "class",
+        "function",
+        "method",
+        "test",
+        "exception",
+        "external",
+    ]
     name: str
     qualname: str
     module: str
@@ -80,6 +98,9 @@ class GraphEdge:
         "IMPORTS",
         "INHERITS",
         "BELONGS_TO",
+        "TESTS",
+        "RAISES",
+        "HANDLES",
     ]
     dst: str
     weight: float = 1.0
@@ -206,6 +227,13 @@ class _Annotation:
     annotation: ast.expr = field(compare=False, repr=False)
 
 
+@dataclass(frozen=True)
+class _ExceptionUse:
+    owner: str
+    name: str
+    relation: Literal["RAISES", "HANDLES"]
+
+
 @dataclass
 class _FileFacts:
     module: str
@@ -217,6 +245,7 @@ class _FileFacts:
     inheritances: list[_Inheritance]
     assignments: list[_Assignment]
     annotations: list[_Annotation]
+    exceptions: list[_ExceptionUse]
 
 
 def _optional_int(value: Any) -> int | None:
@@ -255,10 +284,38 @@ def _dotted_name(expression: ast.expr) -> str | None:
     return None
 
 
+def _is_test_file(file: str) -> bool:
+    path = Path(file)
+    return (
+        path.name.startswith("test_")
+        or path.name.endswith("_test.py")
+        or "tests" in path.parts
+        or "test" in path.parts
+    )
+
+
+def _is_exception_class(expression: ast.expr) -> bool:
+    name = _dotted_name(expression)
+    return bool(name and name.rsplit(".", 1)[-1].endswith(_EXCEPTION_SUFFIXES))
+
+
+def _exception_names(expression: ast.expr) -> list[str]:
+    if isinstance(expression, ast.Tuple):
+        names = []
+        for item in expression.elts:
+            names.extend(_exception_names(item))
+        return names
+    if isinstance(expression, ast.Call):
+        expression = expression.func
+    name = _dotted_name(expression)
+    return [name] if name else []
+
+
 class _Collector(ast.NodeVisitor):
     def __init__(self, module: str, file: str) -> None:
         self.module = module
         self.file = file
+        self.is_test_file = _is_test_file(file)
         self.nodes: list[GraphNode] = []
         self.edges: list[GraphEdge] = []
         self.bindings: dict[str, _Binding] = {}
@@ -266,6 +323,7 @@ class _Collector(ast.NodeVisitor):
         self.inheritances: list[_Inheritance] = []
         self.assignments: list[_Assignment] = []
         self.annotations: list[_Annotation] = []
+        self.exceptions: list[_ExceptionUse] = []
         self._scope: list[tuple[str, str, str]] = []
 
     def facts(self) -> _FileFacts:
@@ -279,6 +337,7 @@ class _Collector(ast.NodeVisitor):
             inheritances=self.inheritances,
             assignments=self.assignments,
             annotations=self.annotations,
+            exceptions=self.exceptions,
         )
 
     def _qualname(self, name: str) -> str:
@@ -305,7 +364,11 @@ class _Collector(ast.NodeVisitor):
         self.nodes.append(
             GraphNode(
                 uid=uid,
-                kind="class",
+                kind=(
+                    "exception"
+                    if any(_is_exception_class(base) for base in node.bases)
+                    else "class"
+                ),
                 name=node.name,
                 qualname=qualname,
                 module=self.module,
@@ -323,12 +386,17 @@ class _Collector(ast.NodeVisitor):
 
     def _visit_function(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> None:
         is_method = any(kind == "class" for kind, _, _ in self._scope)
+        is_test = self.is_test_file and node.name.startswith("test_")
         qualname = self._qualname(node.name)
         uid = self._uid(qualname)
         self.nodes.append(
             GraphNode(
                 uid=uid,
-                kind="method" if is_method else "function",
+                kind=(
+                    "test"
+                    if is_test
+                    else ("method" if is_method else "function")
+                ),
                 name=node.name,
                 qualname=qualname,
                 module=self.module,
@@ -394,6 +462,20 @@ class _Collector(ast.NodeVisitor):
                     func=node.func,
                 )
             )
+        self.generic_visit(node)
+
+    def visit_Raise(self, node: ast.Raise) -> None:
+        owner = self._current_function_uid()
+        if owner is not None and node.exc is not None:
+            for name in _exception_names(node.exc):
+                self.exceptions.append(_ExceptionUse(owner, name, "RAISES"))
+        self.generic_visit(node)
+
+    def visit_ExceptHandler(self, node: ast.ExceptHandler) -> None:
+        owner = self._current_function_uid()
+        if owner is not None and node.type is not None:
+            for name in _exception_names(node.type):
+                self.exceptions.append(_ExceptionUse(owner, name, "HANDLES"))
         self.generic_visit(node)
 
     def visit_Assign(self, node: ast.Assign) -> None:
@@ -575,14 +657,17 @@ def build_graph_snapshot(
     ) -> str | None:
         if isinstance(expression, ast.Name):
             local = symbol_nodes.get((module, expression.id))
-            if local is not None and local.kind == "class":
+            if local is not None and local.kind in {"class", "exception"}:
                 return local.uid
             binding = bindings.get(expression.id)
             if binding is None:
                 return None
             if binding.symbol is not None:
                 target = symbol_nodes.get((binding.module, binding.symbol))
-                if target is not None and target.kind == "class":
+                if target is not None and target.kind in {
+                    "class",
+                    "exception",
+                }:
                     return target.uid
             return None
         dotted = _dotted_name(expression)
@@ -598,7 +683,11 @@ def build_graph_snapshot(
             else binding.module
         )
         target = symbol_nodes.get((target_module, rest.rsplit(".", 1)[-1]))
-        return target.uid if target is not None and target.kind == "class" else None
+        return (
+            target.uid
+            if target is not None and target.kind in {"class", "exception"}
+            else None
+        )
 
     for item in facts:
         for inheritance in item.inheritances:
@@ -692,7 +781,10 @@ def build_graph_snapshot(
                     return found
 
         local_class = symbol_nodes.get((item.module, root))
-        if local_class is not None and local_class.kind == "class":
+        if local_class is not None and local_class.kind in {
+            "class",
+            "exception",
+        }:
             return find_method(local_class.uid, parts[-1])
 
         binding = item.bindings.get(root)
@@ -703,7 +795,7 @@ def build_graph_snapshot(
                     return None
                 return ensure_symbol(target_module, parts[-1])
             target = symbol_nodes.get((binding.module, binding.symbol))
-            if target is not None and target.kind == "class":
+            if target is not None and target.kind in {"class", "exception"}:
                 return find_method(target.uid, parts[-1])
             return ensure_symbol(
                 binding.module,
@@ -715,11 +807,59 @@ def build_graph_snapshot(
             return find_method(variable_type, parts[-1])
         return None
 
+    def ensure_exception(
+        item: _FileFacts,
+        name: str,
+    ) -> str | None:
+        expression = ast.parse(name, mode="eval").body
+        target = resolve_type_expression(
+            expression,
+            item.module,
+            item.bindings,
+        )
+        if target is not None:
+            return target
+
+        leaf = name.rsplit(".", 1)[-1]
+        if "." not in name and not (
+            leaf.endswith(_EXCEPTION_SUFFIXES)
+            or leaf in _BUILTIN_EXCEPTIONS
+        ):
+            return None
+        uid = (
+            f"exception:{name}"
+            if "." in name
+            else f"exception:builtins:{name}"
+        )
+        add_node(
+            GraphNode(
+                uid=uid,
+                kind="exception",
+                name=leaf,
+                qualname=name,
+                module=name.rpartition(".")[0] or "builtins",
+                file=None,
+                lineno=None,
+                end_lineno=None,
+                external=True,
+            )
+        )
+        return uid
+
+    for item in facts:
+        for exception in item.exceptions:
+            target = ensure_exception(item, exception.name)
+            if target is not None:
+                weight = 1.0 if exception.relation == "RAISES" else 0.7
+                add_edge(exception.owner, exception.relation, target, weight)
+
     for item in facts:
         for call in item.calls:
             target = resolve_call(item, call)
             if target is not None:
-                add_edge(call.caller, "CALLS", target, 1.0)
+                caller = nodes[call.caller]
+                relation = "TESTS" if caller.kind == "test" else "CALLS"
+                add_edge(call.caller, relation, target, 1.0)
 
     dangling = {
         endpoint

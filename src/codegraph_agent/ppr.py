@@ -9,6 +9,9 @@ TOL = 1e-8
 
 _EDGE_WEIGHTS = {
     "CALLS": 1.0,
+    "TESTS": 0.9,
+    "RAISES": 0.9,
+    "HANDLES": 0.6,
     "INHERITS": 0.8,
     "BELONGS_TO": 0.6,
     "IMPORTS": 0.3,

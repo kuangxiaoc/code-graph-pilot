@@ -78,6 +78,7 @@ mini-SWE-agent 原有限制。
   "nodes": [
     {
       "uid": "module:qualname",
+      "kind": "function",
       "file": "relative/path.py",
       "symbol": "Class.method",
       "score": 0.0,
@@ -99,6 +100,10 @@ mini-SWE-agent 原有限制。
 
 ## 检索契约
 
+图快照 schema v2 包含 `module`、`class`、`function`、`method`、`test` 和
+`exception` 节点。异常节点可以代表本地异常类或外部命名异常；渲染只输出有源码
+span 的本地节点，外部异常节点用于连接 `RAISES` 和 `HANDLES` 路径。
+
 ### 种子
 
 种子证据合并以下来源：反引号代码、snake_case、CamelCase、点分名称、完整相对
@@ -111,8 +116,9 @@ fallback，也不静默切换方法。
 
 ### one-hop
 
-从种子开始，沿 `CALLS`、`IMPORTS`、`INHERITS`、`BELONGS_TO`、
-`DEFINED_IN` 双向扩展一跳。种子优先；同分按 `score desc, uid asc`。
+从种子开始，沿 `CALLS`、`TESTS`、`RAISES`、`HANDLES`、`IMPORTS`、
+`INHERITS`、`BELONGS_TO`、`DEFINED_IN` 双向扩展一跳。种子优先；同分按
+`score desc, uid asc`。
 
 ### PPR
 
@@ -127,7 +133,8 @@ tol=1e-8
 边权倍数：
 
 ```text
-CALLS=1.0, INHERITS=0.8, BELONGS_TO=0.6, IMPORTS=0.3, DEFINED_IN=0.1
+CALLS=1.0, TESTS=0.9, RAISES=0.9, INHERITS=0.8, HANDLES=0.6,
+BELONGS_TO=0.6, IMPORTS=0.3, DEFINED_IN=0.1
 ```
 
 多 seed 的 personalization 按种子分数归一化。排序按 `score desc, uid asc`。

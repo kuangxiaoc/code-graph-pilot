@@ -368,7 +368,12 @@ def find_seeds(
     real_nodes = [
         node
         for node in snapshot.nodes
-        if not node.external and node.kind != "module"
+        if (
+            not node.external
+            and node.kind != "module"
+            or node.external
+            and node.kind == "exception"
+        )
     ]
     nodes_by_uid = {node.uid: node for node in real_nodes}
     matched: dict[str, Seed] = {}
@@ -465,10 +470,10 @@ def rank_one_hop(
     scores = {
         seed.uid: seed.score
         for seed in seeds.seeds
-        if seed.uid in nodes and not nodes[seed.uid].external
+        if seed.uid in nodes
+        and not nodes[seed.uid].external
+        and nodes[seed.uid].kind != "module"
     }
-    if not scores:
-        return []
 
     adjacency: dict[str, list[tuple[str, float]]] = {}
     for edge in snapshot.edges:
@@ -709,6 +714,7 @@ def render_context(
         rendered.append(
             {
                 "uid": node.uid,
+                "kind": node.kind,
                 "file": node.file,
                 "symbol": node.qualname,
                 "score": round(item.score, 12),

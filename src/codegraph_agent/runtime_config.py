@@ -11,6 +11,39 @@ _GRAPH_MODEL_CLASS = (
 )
 _GRAPH_AGENT_CLASS = "codegraph_agent.agent.ToolRoutingAgent"
 
+_CODE_CONTEXT_GUIDANCE = """\
+## Code localization
+
+If a `codegraph_context` tool is available, use it before broad shell searches
+to locate code related to the issue. Send a focused issue, symbol, or behavior
+query, inspect the returned files and spans, and then use bash to verify and
+edit the code. If the graph result is empty or unhelpful, continue with normal
+shell exploration.
+
+"""
+
+
+def _experiment_instance_template(template: str) -> str:
+    replacements = (
+        (
+            "2. Provide one or more bash tool calls to execute",
+            "2. Provide one or more available tool calls; use bash for shell execution",
+        ),
+        (
+            "Your response MUST include AT LEAST ONE bash tool call.",
+            "Your response MUST include AT LEAST ONE available tool call.",
+        ),
+        (
+            "## Recommended Workflow",
+            _CODE_CONTEXT_GUIDANCE + "## Recommended Workflow",
+        ),
+    )
+    for old, new in replacements:
+        if old not in template:
+            raise ValueError("mini-SWE-agent instance template changed")
+        template = template.replace(old, new, 1)
+    return template
+
 
 def secure_docker_run_args(manifest: LoadedManifest) -> list[str]:
     limits = manifest.limits
@@ -78,6 +111,9 @@ def build_mini_config(
     }
     if experiment is not None:
         agent_config["agent_class"] = _GRAPH_AGENT_CLASS
+        agent_config["instance_template"] = _experiment_instance_template(
+            base["agent"]["instance_template"]
+        )
 
     return _merge(
         base,
