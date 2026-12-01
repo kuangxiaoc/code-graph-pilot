@@ -378,51 +378,6 @@ def _fetch_source(
         return destination
 
     source_root.mkdir(parents=True, exist_ok=True)
-    temporary = Path(
-        tempfile.mkdtemp(
-            prefix=f".{row['instance_id']}-",
-            dir=source_root,
-        )
-    )
-    subprocess.run(
-        ["git", "init", "-q", str(temporary)],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    fetched = subprocess.run(
-        [
-            "git",
-            "-C",
-            str(temporary),
-            "fetch",
-            "--depth=1",
-            f"git@github.com:{row['repo']}.git",
-            row["base_commit"],
-        ],
-        check=False,
-        capture_output=True,
-        text=True,
-    )
-    if fetched.returncode == 0:
-        subprocess.run(
-            [
-                "git",
-                "-C",
-                str(temporary),
-                "checkout",
-                "-q",
-                "--detach",
-                "FETCH_HEAD",
-            ],
-            check=True,
-        )
-        shutil.rmtree(temporary / ".git")
-        _write_source_provenance(temporary, row)
-        os.replace(temporary, destination)
-        return destination
-    shutil.rmtree(temporary)
-
     archive_root.mkdir(parents=True, exist_ok=True)
     archive = archive_root / f"{row['instance_id']}.tar.gz"
     if not archive.is_file():
