@@ -10,7 +10,6 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
-import urllib.request
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -381,16 +380,37 @@ def _fetch_source(
     archive_root.mkdir(parents=True, exist_ok=True)
     archive = archive_root / f"{row['instance_id']}.tar.gz"
     if not archive.is_file():
+        partial = archive.with_name(archive.name + ".part")
         url = (
             f"https://github.com/{row['repo']}/archive/"
             f"{row['base_commit']}.tar.gz"
         )
-        request = urllib.request.Request(
-            url,
-            headers={"User-Agent": "code-graph-pilot-three-arm-trial"},
+        downloaded = subprocess.run(
+            [
+                "curl",
+                "--fail",
+                "--location",
+                "--retry",
+                "3",
+                "--connect-timeout",
+                "30",
+                "--max-time",
+                "600",
+                "--output",
+                str(partial),
+                url,
+            ],
+            check=False,
+            capture_output=True,
+            text=True,
         )
-        with urllib.request.urlopen(request, timeout=180) as response:
-            archive.write_bytes(response.read())
+        if downloaded.returncode != 0:
+            partial.unlink(missing_ok=True)
+            raise RuntimeError(
+                f"source archive download failed for {row['instance_id']}: "
+                f"{downloaded.stderr.strip()}"
+            )
+        os.replace(partial, archive)
 
     temporary = Path(
         tempfile.mkdtemp(
