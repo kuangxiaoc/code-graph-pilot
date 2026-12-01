@@ -381,6 +381,7 @@ def _fetch_source(
     archive = archive_root / f"{row['instance_id']}.tar.gz"
     if not archive.is_file():
         partial = archive.with_name(archive.name + ".part")
+        partial.unlink(missing_ok=True)
         url = (
             f"https://codeload.github.com/{row['repo']}/tar.gz/"
             f"{row['base_commit']}"
@@ -396,8 +397,6 @@ def _fetch_source(
                 "--retry-all-errors",
                 "--retry-delay",
                 "2",
-                "--continue-at",
-                "-",
                 "--connect-timeout",
                 "15",
                 "--speed-limit",
